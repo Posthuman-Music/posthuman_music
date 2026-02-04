@@ -1,0 +1,26 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "static/images/news"
+public_folder: "/images/news"
+
+collections:
+  - name: "news"
+    label: "News"
+    files:
+      - label: "News Items"
+        name: "items"
+        file: "src/lib/data/news.json"
+        format: "json"
+        fields:
+          - name: "items"
+            label: "Items"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.date}}"
+            fields:
+              - { name: "title", label: "Title", widget: "string" }
+              - { name: "date", label: "Date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+              - { name: "text", label: "Text", widget: "text" }
+              - { name: "image", label: "Image", widget: "image", required: false }
+              - { name: "tags", label: "Tags", widget: "list", required: false }

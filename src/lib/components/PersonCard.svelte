@@ -1,0 +1,159 @@
+<script>
+	let { person, layout = 'standard' } = $props();
+	const initials = person.name
+		.split(' ')
+		.filter(Boolean)
+		.map((part) => part[0])
+		.slice(0, 2)
+		.join('');
+</script>
+
+<article
+	class="card person-card anim-surface anim-static"
+	class:standard={layout === 'standard'}
+	class:advisory={layout === 'advisory'}
+>
+	<div class="portrait">
+		{#if person.photo}
+			<img src={person.photo} alt={person.name} />
+		{:else}
+			<div class="placeholder" aria-hidden="true">{initials}</div>
+		{/if}
+	</div>
+	<div class="info">
+		<h3>{person.name}</h3>
+		<p class="role">{person.role}</p>
+		{#if layout !== 'advisory'}
+			<p class="bio">{person.bio}</p>
+			{#if person.focus && person.focus.length}
+				<div class="tags">
+					{#each person.focus as item (item)}
+						<span>{item}</span>
+					{/each}
+				</div>
+			{/if}
+		{/if}
+	</div>
+	{#if layout === 'advisory'}
+		<div class="bio advisory">
+			<p>{person.bio}</p>
+			{#if person.focus && person.focus.length}
+				<div class="tags">
+					{#each person.focus as item (item)}
+						<span>{item}</span>
+					{/each}
+				</div>
+			{/if}
+		</div>
+	{/if}
+</article>
+
+<style>
+	.person-card {
+		display: grid;
+		grid-template-columns: 160px 1fr;
+		gap: 22px 24px;
+		align-items: start;
+		color: var(--panel-text);
+	}
+
+	.person-card.standard {
+		grid-template-columns: 220px 1fr;
+	}
+
+	.portrait {
+		width: 160px;
+		height: 160px;
+		border-radius: 0;
+		overflow: hidden;
+		border: none;
+		background: var(--panel-fill);
+		display: grid;
+		place-items: center;
+	}
+
+	.portrait img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: none;
+	}
+
+	.person-card.standard .portrait {
+		width: 220px;
+		height: 220px;
+	}
+
+	.placeholder {
+		font-family: var(--display);
+		font-size: 1.6rem;
+		color: var(--panel-text);
+	}
+
+	.info {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.role {
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: var(--panel-muted-2);
+	}
+
+	.bio {
+		color: var(--panel-muted);
+		font-size: 0.95rem;
+	}
+
+	.bio.advisory {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.bio.advisory p {
+		margin: 0;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		font-family: var(--mono);
+		font-size: 0.62rem;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--panel-text);
+	}
+
+	.tags span {
+		border: none;
+		border-radius: 0;
+		padding: 4px 10px;
+	}
+
+	@media (max-width: 640px) {
+		.person-card {
+			grid-template-columns: 1fr;
+		}
+
+		.portrait {
+			width: 160px;
+			height: 160px;
+		}
+
+		.person-card.standard .portrait {
+			width: 180px;
+			height: 180px;
+		}
+
+		.bio.advisory {
+			grid-column: 1;
+		}
+	}
+</style>

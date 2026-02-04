@@ -1,0 +1,99 @@
+export const people = [
+	{
+		id: 'pi-paulo-de-assis',
+		name: 'Paulo de Assis',
+		role: 'Principal Investigator',
+		bio:
+			'Paulo de Assis is an artist-researcher in music with expertise in piano, experimental performance practices, composition, and music philosophy. He is a Senior Research Fellow at Orpheus Institute (Ghent), where he leads a research group on experimental creative practices at the intersection of performance, composition, AI & blockchain, music and contemporary philosophy. Additionally, he is an elected member of the Research Council at the Swiss National Foundation for Science (2022-2030). After studies in Germany and Italy, he has held academic positions in Lisbon, Toulouse and Madrid. Between 2013-2018 he was a Principal Investigator of the ERC Starting Grant MusicExperiment21. In addition to his artistic practice, Paulo de Assis has published extensively, including the monograph Logic of Experimentation (2018), several articles on novel concepts, such as \"hypermusic\", \"music 2.0\", and \"posthuman music\", the co-edited volume Decentralized Music: Exploring Blockchain for Artistic Research (2024), and multiple edited volumes on assemblage theory for artistic research.',
+		photo: '/images/people/deassis.png',
+		focus: ['Project lead', 'Composition', 'Music philosophy']
+	},
+	{
+		id: 'postdoc-1',
+		name: 'Martin Zeilinger',
+		role: 'Postdoctoral Researcher',
+		bio:
+			'Martin Zeilinger is a researcher, curator, and creative practitioner based in Dundee, Scotland, where he is Reader in Computational Arts & Technology at Abertay University. His work moves between artistic experimentation with emerging technologies (including AI and blockchain) and low-tech or analog counterpoints to computation, with a sustained interest in permacomputing, posthumanism and distributed agency, intellectual property in digital culture, experimental videogame culture, and critical cycling studies. He is the author of Tactical Entanglements (meson press, 2021, Open Access), a monograph on AI art, creative agency, posthumanism, copyright theory, and the digital commons, and Structures of Belonging (Aksioma Postscriptum Series, 2023), a shorter text that re-imagines blockchain technologies beyond digital property enclosures. His curatorial work includes Vector Festival (Toronto, 2014–2020) and the 2018 MoneyLab symposium in London. His writing appears in books such as Artists Re:Thinking the Blockchain and MoneyLab Reader 2, in journals including Leonardo, Philosophy & Technology, Culture Machine, and Media Theory, and in art magazines such as Spike Art Magazine and Outland. Since 2024, he has co-organised Wet Tech, an experimental sound and moving-image art event in Dundee, UK.',
+		photo: '/images/people/zeilinger.png',
+		focus: ['RS2', 'Digital media', 'AI art']
+	},
+	{
+		id: 'postdoc-2',
+		name: 'Adam Łukawski',
+		role: 'Postdoctoral Researcher',
+		bio:
+			'Adam Łukawski is a composer, computer programmer, and artistic researcher. He received his PhD from Leiden University, where he developed the conceptual framework of the Decentralised Creative Network: a compositional infrastructure for collective performative intelligence in which humans and AI agents can build transparently on interoperable creative contributions. Łukawski developed the course \"Posthuman Creativity Labs: Artificial Intelligence and Blockchain in Music\", taught in multiple formats at institutions including the Conservatorium van Amsterdam and the Iceland University of the Arts. He co-edited (with Paulo de Assis) Decentralized Music: Exploring Blockchain for Artistic Research (CRC Press/Taylor & Francis). He has written for ensembles including Exaudi Vocal Ensemble, Ensemble Modelo62, Trio Con Brio Copenhagen, Marmen Quartet, and Maat Saxophone Quartet. His practice frequently involves MIDI-controlled acoustic instruments, digital-native formats such as generative music NFTs, web-based artworks, and interdisciplinary collaborations. He studied composition at the Conservatorium van Amsterdam and the Guildhall School of Music & Drama in London, with Richard Ayres, Willem Jeths, and Julian Anderson. As a software developer, he has worked with several startups and at the Polish Information Processing Society.',
+		photo: '/images/people/lukawski.jpg',
+		focus: ['RS3', 'Compositional tools', 'Workflow design']
+	},
+	{
+		id: 'phd-1',
+		name: 'PhD Candidate (TBA)',
+		role: 'Doctoral Researcher',
+		bio: 'TBA.',
+		photo: '',
+		focus: ['Ontology', 'Assemblage theory']
+	},
+	{
+		id: 'phd-2',
+		name: 'PhD Candidate (TBA)',
+		role: 'Doctoral Researcher',
+		bio: 'TBA.',
+		photo: '',
+		focus: ['Creative lab', 'Smart contracts']
+	},
+	{
+		id: 'advisory-cathy-mulligan',
+		name: 'Catherine Mulligan',
+		role: 'Resonance Board Member',
+		bio:
+			'Brings high-level expertise in blockchain and digital cooperation with strong links to policy and industry ecosystems. This helps stress-test the project’s assumptions about decentralised infrastructure, governance, and long-term sustainability, and translate technical design into credible institutional and policy-facing frameworks.',
+		photo: '/images/people/mulligan.jpeg',
+		focus: ['Blockchain policy', 'Governance']
+	},
+	{
+		id: 'advisory-giuseppe-torre',
+		name: 'Giuseppe Torre',
+		role: 'Resonance Board Member',
+		bio:
+			'Contributes domain-specific knowledge from computer music and digital arts, including direct engagement with blockchain topics in contemporary music research and communities. This keeps the project grounded in compositional practice and toolchains, and strengthens its standing within the computer-music field.',
+		photo: '/images/people/torre.png',
+		focus: ['Computer music', 'Digital arts']
+	},
+	{
+		id: 'advisory-eva-jaeger',
+		name: 'Eva Jäger',
+		role: 'Resonance Board Member',
+		bio:
+			'Adds cultural-institution and commissioning expertise at the intersection of arts technologies and creative AI. This connects the project’s research and prototypes to real-world artistic workflows, public-facing outcomes, and responsible creative-AI practices around data use, authorship, and institutional stewardship.',
+		photo: '/images/people/jager.jpg',
+		focus: ['Creative AI', 'Commissioning']
+	},
+	{
+		id: 'advisory-victoria-ivanova',
+		name: 'Victoria Ivanova',
+		role: 'Resonance Board Member',
+		bio:
+			'Brings deep experience in cultural R&D programmes and infrastructure thinking around art and advanced technologies, including work on collective data governance and trusted-intermediary models. This directly supports the project’s need to design workable governance structures and stewardship frameworks.',
+		photo: '/images/people/ivanova.jpeg',
+		focus: ['Cultural R&D', 'Data governance']
+	},
+	{
+		id: 'advisory-primavera-de-filippi',
+		name: 'Primavera de Filippi',
+		role: 'Resonance Board Member',
+		bio:
+			'Provides leading legal and governance expertise in blockchain and smart contracts, increasingly at the blockchain–AI intersection. This ensures the project’s approach to rights, compliance, and governance is robust, and helps translate contractual/technical mechanisms into enforceable, institutionally legible frameworks.',
+		photo: '/images/people/defilippi.jpg',
+		focus: ['Legal & governance', 'Smart contracts']
+	},
+	{
+		id: 'advisory-tba',
+		name: '(TBA)',
+		role: 'Resonance Board Member',
+		bio:
+			'Reserved advisory seat to be confirmed, bringing critical perspectives from media art and posthuman aesthetics to connect experimental practice with broader cultural discourse around emergent technologies.',
+		photo: '',
+		focus: ['Media art', 'Posthuman aesthetics']
+	}
+];

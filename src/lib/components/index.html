@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Full-screen Wave + Phrases (Center Rectangle Exclusion)</title>
+
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #0b0f14;
+        overflow: hidden;
+      }
+
+      /* Full-screen background canvas */
+      #bg {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        display: block;
+        z-index: 0;
+      }
+
+      /* Independent center content layer (optional demo) */
+      .center {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        z-index: 1;
+        pointer-events: auto;
+      }
+
+      .card {
+        text-align: center;
+        padding: 28px 34px;
+        border-radius: 18px;
+        background: rgba(11, 15, 20, 0.55);
+        border: 1px solid rgba(230, 240, 255, 0.12);
+        backdrop-filter: blur(7px);
+        max-width: 880px;
+        margin: 0 18px;
+      }
+
+      .card h1 {
+        margin: 0 0 10px 0;
+        font: 700 44px/1.1 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        color: rgba(230, 240, 255, 0.92);
+        letter-spacing: 0.3px;
+      }
+
+      .card p {
+        margin: 0;
+        font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        color: rgba(230, 240, 255, 0.72);
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <script>
+      // ============================================================
+      // 0) CONFIG — tweak these first
+      // ============================================================
+
+      // Rectangle exclusion zone in the center (in CSS pixels).
+      // Increase width/height to reserve more clean space for your title.
+      const HOLE_RECT_WIDTH_PX = 760; // How wide the empty rectangle is.
+      const HOLE_RECT_HEIGHT_PX = 260; // How tall the empty rectangle is.
+
+      // Wave movement speed (lower = slower).
+      const WAVE_SPEED = 0.38; // Controls how fast the wave animates over time.
+
+      // Semantic tape drift speed (lower = slower).
+      const TAPE_SCROLL_SPEED = 0.20; // Controls how fast phrase tape scrolls along rows.
+
+      // Semantic update cadence (higher = slower / more readable).
+      const TEXT_UPDATE_MS = 340; // Milliseconds between semantic layer steps.
+
+      // Which ramp character is replaced by semantic phrase content.
+      const REPLACE_CHAR = ":"; // The wave will reveal semantic text only where baseChar == this.
+
+      // Mouse “viewpoint shift” intensity (lower = subtler parallax).
+      const MOUSE_WARP = 0.16; // How strongly mouse movement warps the wave sampling.
+
+      // Mild per-reload variation toggle.
+      const RANDOMIZE_ON_RELOAD = true; // If true, slight wave parameter variations are applied.
+
+      // ============================================================
+      // 1) Canvas setup
+      // ============================================================
+
+      const canvas = document.getElementById("bg"); // Get the canvas element.
+      const ctx = canvas.getContext("2d"); // Get a 2D drawing context.
+
+      let W = 0; // Canvas width in CSS pixels.
+      let H = 0; // Canvas height in CSS pixels.
+      let DPR = 1; // Device pixel ratio (for retina crispness).
+
+      // Character grid metrics (computed on resize).
+      let fontSize = 14; // Font size in pixels.
+      let lineHeight = 16; // Line height in pixels.
+      let cellW = 8; // Width of one monospace cell in pixels.
+      let cellH = 16; // Height of one monospace cell in pixels.
+      let cols = 0; // Number of columns in the grid.
+      let rows = 0; // Number of rows in the grid.
+
+      // ============================================================
+      // 2) Two-layer wave ramp + colors (contrast)
+      // ============================================================
+
+      const RAMP = " .:-=+*#%@"; // Density ramp from faint to dense.
+
+      const BASE_COLOR = "rgba(230,240,255,0.28)"; // Color for the wave-only layer.
+      const SEM_COLOR = "rgba(230,240,255,0.78)"; // Color for semantic-revealed layer.
+
+      // ============================================================
+      // 3) Phrase tape + semantic pool (no non-phrase randomness)
+      // ============================================================
+
+      const PHRASES = [
+        "posthuman music",
+        "music philosophy × AI × blockchain",
+        "assemblage theory in musical practice",
+        "critical creativity reconsidered",
+        "agency redistributed",
+        "authorship reconfigured",
+        "ontology of the artwork",
+        "nature of musical works",
+        "human–nonhuman collaboration",
+        "practice-based research",
+        "composer-researchers in the core team",
+        "new conceptual frameworks",
+        "emerging creative practices",
+        "bridging theory and practice",
+        "taxonomies for human–AI collaboration",
+        "creative potential of blockchain",
+        "smart contracts as creative material",
+        "ethical discourse on posthuman creativity",
+        "aesthetic discourse on posthuman creativity",
+        "decentralized notions of ownership",
+        "decentralized notions of authorship",
+        "decentralized creative agency",
+        "novel posthuman musical expression",
+        "analysis + experimental prototyping",
+        "digital media frameworks",
+        "innovative compositional tools",
+        "smart contracts in music",
+        "experimental Creative Lab",
+        "new works and prototypes",
+        "digital performances",
+        "NFTs and on-chain artifacts",
+        "experimental toolkits",
+        "a dedicated web platform",
+        "four research strands",
+        "RS1: ontological consequences",
+        "RS2: media frameworks",
+        "RS3: compositional tools",
+        "RS4: Creative Lab experiments",
+        "frameworks that travel",
+        "tools as arguments",
+        "human–AI co-creation",
+        "distributed creativity",
+        "distributed agency",
+        "distributed authorship",
+        "rethinking ownership",
+        "rethinking the work concept",
+        "infrastructures as compositional spaces",
+        "composing with protocols",
+        "music research at the frontier",
+      ]; // Phrase list used as the only semantic source.
+
+      const TAPE_SEPARATOR = "  |  "; // Separator between phrases.
+      const TAPE = PHRASES.join(TAPE_SEPARATOR); // Continuous tape of phrases.
+
+      const POOL_CHARS = (() => {
+        const set = new Set(); // Use a Set to keep unique characters.
+        for (const p of PHRASES) for (const ch of p) set.add(ch); // Add every character from every phrase.
+        set.add(" "); // Ensure spaces exist.
+        set.add("|"); // Ensure separator characters exist.
+        return Array.from(set); // Convert Set to array for sampling.
+      })(); // Pool contains only phrase-derived characters.
+
+      // ============================================================
+      // 4) Semantic buffers (tape fill + burst overlays)
+      // ============================================================
+
+      let semantic = []; // 2D array: semantic[y][x] -> character.
+      let rowOffsets = []; // Per-row tape offsets for scrolling.
+      let lastMaskIndices = []; // Linear indices where the semantic layer was visible last frame.
+
+      // ============================================================
+      // 5) Phrase morph bursts (phrase → scramble → resolve)
+      // ============================================================
+
+      const bursts = []; // Active burst objects.
+      const BURST_MAX_ACTIVE = 6; // Maximum number of bursts at once.
+
+      const BURST_SPAWN_GAP_MIN = 0.35; // Minimum seconds between burst spawns.
+      const BURST_SPAWN_GAP_MAX = 0.80; // Maximum seconds between burst spawns.
+
+      const BURST_HOLD_MIN = 0.45; // Minimum readable hold time.
+      const BURST_HOLD_MAX = 0.95; // Maximum readable hold time.
+
+      const BURST_SCRAMBLE_MIN = 0.45; // Minimum scramble time.
+      const BURST_SCRAMBLE_MAX = 1.00; // Maximum scramble time.
+
+      const BURST_RESOLVE_MIN = 0.75; // Minimum resolve time.
+      const BURST_RESOLVE_MAX = 1.70; // Maximum resolve time.
+
+      const SCRAMBLE_RATE = 0.32; // Fraction of chars mutated per scramble tick.
+      const RESOLVE_RATE = 0.22; // Fraction of remaining unlocked chars locked per resolve tick.
+
+      let nextBurstAt = 0; // Next scheduled burst spawn time (seconds).
+
+      // ============================================================
+      // 6) Mouse-based viewpoint shift (parallax-like warp)
+      // ============================================================
+
+      let mouseNX = 0; // Mouse X normalized to [-1, 1].
+      let mouseNY = 0; // Mouse Y normalized to [-1, 1].
+
+      window.addEventListener("mousemove", (e) => {
+        mouseNX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1; // Normalize x.
+        mouseNY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1; // Normalize y.
+      }); // Mouse movement warps the sampling coordinates.
+
+      // ============================================================
+      // 7) Mild randomization per reload (small variations)
+      // ============================================================
+
+      function randCentered() {
+        return Math.random() * 2 - 1; // Uniform random in [-1, 1].
+      } // Helper: centered random.
+
+      const VAR = RANDOMIZE_ON_RELOAD
+        ? {
+            // Slight frequency variations.
+            F1: 3.1 + randCentered() * 0.35, // Wave 1 frequency.
+            F2: 4.0 + randCentered() * 0.45, // Wave 2 frequency.
+            F3: 2.6 + randCentered() * 0.30, // Wave 3 frequency.
+
+            // Slight speed multipliers.
+            S1: 1.00 + randCentered() * 0.12, // Wave 1 time factor.
+            S2: 0.78 + randCentered() * 0.10, // Wave 2 time factor.
+            S3: 0.66 + randCentered() * 0.10, // Wave 3 time factor.
+
+            // Phase offsets.
+            P1: Math.random() * Math.PI * 2, // Wave 1 phase.
+            P2: Math.random() * Math.PI * 2, // Wave 2 phase.
+            P3: Math.random() * Math.PI * 2, // Wave 3 phase.
+
+            // Weight variations (keep near 1).
+            W1: 1.0 + randCentered() * 0.10, // Wave 1 weight.
+            W2: 1.0 + randCentered() * 0.10, // Wave 2 weight.
+            W3: 1.0 + randCentered() * 0.10, // Wave 3 weight.
+
+            // Small, static “grain” amount.
+            GRAIN: 0.12 + Math.random() * 0.10, // Grain strength.
+          }
+        : {
+            F1: 3.1,
+            F2: 4.0,
+            F3: 2.6,
+            S1: 1.0,
+            S2: 0.78,
+            S3: 0.66,
+            P1: 0,
+            P2: 0,
+            P3: 0,
+            W1: 1.0,
+            W2: 1.0,
+            W3: 1.0,
+            GRAIN: 0.16,
+          }; // Fallback defaults when randomization is disabled.
+
+      // ============================================================
+      // 8) Utility helpers
+      // ============================================================
+
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v)); // Clamp v into [lo, hi].
+      } // Clamp helper.
+
+      function randInt(n) {
+        return Math.floor(Math.random() * n); // Integer in [0, n).
+      } // Random integer helper.
+
+      function randChoice(arr) {
+        return arr[randInt(arr.length)]; // Pick a random element.
+      } // Random choice helper.
+
+      function randPoolChar() {
+        return POOL_CHARS[randInt(POOL_CHARS.length)]; // Pick a char from the semantic pool.
+      } // Semantic pool char helper.
+
+      // Deterministic “grain” noise per cell (static across frames for a given reload).
+      function grainNoise(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7 + VAR.P1) * 43758.5453; // Hash-like sine noise.
+        return (n - Math.floor(n)) * 2 - 1; // Map fractional part to [-1, 1].
+      } // Static noise per grid coordinate.
+
+      // ============================================================
+      // 9) Resize: compute grid and allocate buffers
+      // ============================================================
+
+      function resize() {
+        DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1)); // Clamp DPR for performance.
+        W = window.innerWidth; // Update canvas width.
+        H = window.innerHeight; // Update canvas height.
+
+        canvas.width = Math.floor(W * DPR); // Set backing width.
+        canvas.height = Math.floor(H * DPR); // Set backing height.
+        canvas.style.width = `${W}px`; // Set CSS width.
+        canvas.style.height = `${H}px`; // Set CSS height.
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0); // Draw in CSS pixels.
+
+        fontSize = clamp(Math.floor(W / 120), 12, 16); // Choose a responsive font size.
+        lineHeight = Math.floor(fontSize * 1.15); // Set line height proportionally.
+
+        ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`; // Set font.
+
+        cellW = ctx.measureText("M").width; // Measure monospace cell width.
+        cellH = lineHeight; // Use line height for cell height.
+
+        cols = Math.max(60, Math.floor(W / cellW)); // Compute columns.
+        rows = Math.max(24, Math.floor(H / cellH)); // Compute rows.
+
+        semantic = new Array(rows); // Allocate semantic rows.
+        for (let y = 0; y < rows; y++) {
+          semantic[y] = new Array(cols).fill(" "); // Fill each row with spaces.
+        }
+
+        rowOffsets = new Array(rows); // Allocate per-row offsets.
+        for (let y = 0; y < rows; y++) {
+          rowOffsets[y] = randInt(TAPE.length); // Random start offset per row.
+        }
+
+        lastMaskIndices = []; // Clear mask indices (rebuilt each frame).
+      } // Resize function.
+
+      window.addEventListener("resize", resize); // Recompute layout when window changes.
+
+      // ============================================================
+      // 10) Semantic tape fill
+      // ============================================================
+
+      function fillSemanticFromTape(nowSec) {
+        for (let y = 0; y < rows; y++) {
+          const wobble = Math.sin(nowSec * 0.55 + y * 0.22) * 0.18; // Small speed wobble per row.
+          rowOffsets[y] = (rowOffsets[y] + TAPE_SCROLL_SPEED + wobble) % TAPE.length; // Advance row offset.
+
+          const base = Math.floor(rowOffsets[y]); // Integer base index.
+          for (let x = 0; x < cols; x++) {
+            const idx = (base + x) % TAPE.length; // Wrap tape index.
+            semantic[y][x] = TAPE[idx]; // Copy tape char into semantic grid.
+          }
+        }
+      } // Fill semantic grid.
+
+      // ============================================================
+      // 11) Bursts (spawn + update + apply)
+      // ============================================================
+
+      function spawnBurst(nowSec) {
+        if (bursts.length >= BURST_MAX_ACTIVE) return; // Respect max active bursts.
+        if (lastMaskIndices.length === 0) return; // Need visible semantic zones to land on.
+
+        const lin = lastMaskIndices[randInt(lastMaskIndices.length)]; // Choose a visible semantic cell.
+        const x0 = lin % cols; // Burst start column.
+        const y0 = Math.floor(lin / cols); // Burst start row.
+
+        const from = randChoice(PHRASES); // Source phrase.
+        let to = randChoice(PHRASES); // Target phrase.
+        while (to === from && PHRASES.length > 1) to = randChoice(PHRASES); // Avoid identical morph.
+
+        const L = Math.min(Math.max(from.length, to.length), cols); // Burst length constrained to row width.
+
+        const fromArr = Array.from(from.padEnd(L, " ")); // Source padded.
+        const toArr = Array.from(to.padEnd(L, " ")); // Target padded.
+        const curArr = fromArr.slice(); // Current characters start as source.
+        const locked = new Array(L).fill(false); // Track locked target positions.
+
+        const hold = BURST_HOLD_MIN + Math.random() * (BURST_HOLD_MAX - BURST_HOLD_MIN); // Hold time.
+        const scramble = BURST_SCRAMBLE_MIN + Math.random() * (BURST_SCRAMBLE_MAX - BURST_SCRAMBLE_MIN); // Scramble time.
+        const resolve = BURST_RESOLVE_MIN + Math.random() * (BURST_RESOLVE_MAX - BURST_RESOLVE_MIN); // Resolve time.
+
+        bursts.push({
+          x0,
+          y0,
+          L,
+          fromArr,
+          toArr,
+          curArr,
+          locked,
+          age: 0,
+          hold,
+          scramble,
+          resolve,
+        }); // Store the burst.
+
+        const gap = BURST_SPAWN_GAP_MIN + Math.random() * (BURST_SPAWN_GAP_MAX - BURST_SPAWN_GAP_MIN); // Next gap.
+        nextBurstAt = nowSec + gap; // Schedule next burst.
+      } // Spawn burst.
+
+      function updateBursts(dtSec, nowSec) {
+        if (nowSec >= nextBurstAt) spawnBurst(nowSec); // Spawn on schedule.
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i]; // Current burst.
+          b.age += dtSec; // Advance age.
+
+          const tHoldEnd = b.hold; // Hold phase end.
+          const tScrambleEnd = b.hold + b.scramble; // Scramble phase end.
+          const tResolveEnd = b.hold + b.scramble + b.resolve; // Resolve phase end.
+
+          if (b.age <= tHoldEnd) {
+            // Hold: keep full phrase intact.
+          } else if (b.age <= tScrambleEnd) {
+            const mutCount = Math.max(1, Math.floor(b.L * SCRAMBLE_RATE)); // Mutations per tick.
+            for (let k = 0; k < mutCount; k++) {
+              const p = randInt(b.L); // Choose a position.
+              const r = Math.random(); // Random decision value.
+              if (r < 0.45) b.curArr[p] = b.fromArr[p]; // Snap to source.
+              else if (r < 0.80) b.curArr[p] = b.toArr[p]; // Preview target.
+              else b.curArr[p] = randPoolChar(); // Otherwise pool char (still phrase-derived).
+            }
+          } else if (b.age <= tResolveEnd) {
+            const unlocked = []; // Collect remaining unlocked positions.
+            for (let p = 0; p < b.L; p++) if (!b.locked[p]) unlocked.push(p); // Add unlocked.
+
+            const lockCount = Math.max(1, Math.floor(unlocked.length * RESOLVE_RATE)); // Lock fraction.
+            for (let k = 0; k < lockCount; k++) {
+              if (unlocked.length === 0) break; // Stop if none remain.
+              const idx = randInt(unlocked.length); // Pick an unlocked index.
+              const p = unlocked[idx]; // Position to lock.
+              unlocked.splice(idx, 1); // Remove it.
+              b.locked[p] = true; // Mark locked.
+              b.curArr[p] = b.toArr[p]; // Set target char.
+            }
+
+            const wiggle = Math.max(1, Math.floor(b.L * 0.06)); // Residual motion count.
+            for (let k = 0; k < wiggle; k++) {
+              const p = randInt(b.L); // Choose a position.
+              if (b.locked[p]) continue; // Skip locked positions.
+              b.curArr[p] = Math.random() < 0.7 ? b.toArr[p] : randPoolChar(); // Nudge toward target.
+            }
+          } else {
+            bursts.splice(i, 1); // Remove finished burst.
+          }
+        }
+      } // Update bursts.
+
+      function applyBurstsToSemantic() {
+        for (const b of bursts) {
+          const y = clamp(b.y0, 0, rows - 1); // Clamp y into grid.
+          for (let i = 0; i < b.L; i++) {
+            const x = (b.x0 + i) % cols; // Wrap within row.
+            semantic[y][x] = b.curArr[i]; // Override semantic cell with burst char.
+          }
+        }
+      } // Apply bursts.
+
+      // ============================================================
+      // 12) Rectangle exclusion helper
+      // ============================================================
+
+      function isInsideCenterRect(px, py) {
+        const cx = W * 0.5; // Screen center x.
+        const cy = H * 0.5; // Screen center y.
+
+        const left = cx - HOLE_RECT_WIDTH_PX * 0.5; // Left edge of rectangle.
+        const right = cx + HOLE_RECT_WIDTH_PX * 0.5; // Right edge of rectangle.
+        const top = cy - HOLE_RECT_HEIGHT_PX * 0.5; // Top edge of rectangle.
+        const bottom = cy + HOLE_RECT_HEIGHT_PX * 0.5; // Bottom edge of rectangle.
+
+        return px >= left && px <= right && py >= top && py <= bottom; // True if inside.
+      } // Center-rectangle test.
+
+      // ============================================================
+      // 13) Main loop (full-screen wave draw)
+      // ============================================================
+
+      let lastNowSec = 0; // Store last time in seconds for dt.
+      let textAccMs = 0; // Accumulator for semantic updates.
+
+      function frame(nowMs) {
+        const nowSec = nowMs / 1000; // Convert time to seconds.
+        const dtSec = clamp(nowSec - (lastNowSec || nowSec - 1 / 60), 0.001, 0.05); // Stable dt.
+        lastNowSec = nowSec; // Store for next frame.
+
+        // Update semantic layer more slowly than the wave.
+        textAccMs += dtSec * 1000; // Accumulate ms since last semantic update.
+        if (textAccMs >= TEXT_UPDATE_MS) {
+          textAccMs = 0; // Reset accumulator.
+          fillSemanticFromTape(nowSec); // Refill semantic tape.
+          updateBursts(dtSec, nowSec); // Update burst states.
+          applyBurstsToSemantic(); // Apply bursts on top of tape.
+        } else {
+          updateBursts(dtSec, nowSec); // Still age bursts between text ticks.
+        }
+
+        // Clear background.
+        ctx.clearRect(0, 0, W, H); // Clear.
+        ctx.fillStyle = "#0b0f14"; // Background color.
+        ctx.fillRect(0, 0, W, H); // Fill.
+
+        // Set font and text layout.
+        ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`; // Font.
+        ctx.textAlign = "left"; // Left align by cell.
+        ctx.textBaseline = "top"; // Top baseline aligns to cell y.
+
+        lastMaskIndices = []; // Reset mask indices for this frame.
+
+        // Precompute a slow time factor for the wave.
+        const t = nowSec * WAVE_SPEED; // Time variable for wave equations.
+
+        // Compute a subtle mouse “warp” offset.
+        const mx = mouseNX * MOUSE_WARP; // Mouse x warp factor.
+        const my = mouseNY * MOUSE_WARP; // Mouse y warp factor.
+
+        // Draw the grid.
+        for (let gy = 0; gy < rows; gy++) {
+          const y = gy * cellH; // Cell top y in pixels.
+
+          for (let gx = 0; gx < cols; gx++) {
+            const x = gx * cellW; // Cell left x in pixels.
+
+            // Cell center in pixels (used for exclusion rectangle test).
+            const px = x + cellW * 0.5; // Pixel center x.
+            const py = y + cellH * 0.5; // Pixel center y.
+
+            // Skip drawing inside the center rectangle, so the hero text stays clean.
+            if (isInsideCenterRect(px, py)) continue; // Exclude center rectangle.
+
+            // Normalize grid coords into [-1, 1] range.
+            const nx = (gx / Math.max(1, cols - 1)) * 2 - 1; // Normalized x.
+            const ny = (gy / Math.max(1, rows - 1)) * 2 - 1; // Normalized y.
+
+            // Apply mouse warp so the field shifts perspective slightly.
+            const wx = nx + mx; // Warped x.
+            const wy = ny + my; // Warped y.
+
+            // Add a small static grain term (changes on reload, not per-frame).
+            const g = grainNoise(gx, gy) * VAR.GRAIN; // Grain contribution.
+
+            // Three coupled sine waves + mild grain.
+            const a =
+              VAR.W1 * Math.sin(wx * VAR.F1 + t * VAR.S1 + VAR.P1) +
+              VAR.W2 * Math.sin(wy * VAR.F2 - t * VAR.S2 + VAR.P2) +
+              VAR.W3 * Math.sin((wx + wy) * VAR.F3 + t * VAR.S3 + VAR.P3) +
+              g; // Combined wave signal.
+
+            // Normalize signal into [0, 1].
+            const wSum = VAR.W1 + VAR.W2 + VAR.W3; // Total weight.
+            const v = clamp(a / (2 * wSum) + 0.5, 0, 1); // Map to [0,1] and clamp.
+
+            // Map brightness to ramp character.
+            const rampIndex = Math.floor(v * (RAMP.length - 1)); // Choose ramp index.
+            const baseChar = RAMP[rampIndex]; // Base wave character.
+
+            // Decide what to draw.
+            let ch = baseChar; // Default draw is the base wave char.
+            let color = BASE_COLOR; // Default color.
+
+            // Reveal semantic layer only where the base wave hits the mask char.
+            if (baseChar === REPLACE_CHAR) {
+              ch = semantic[gy][gx]; // Semantic char from tape/bursts.
+              color = SEM_COLOR; // Semantic color.
+              lastMaskIndices.push(gy * cols + gx); // Record mask cell for future burst placement.
+            }
+
+            // Draw the character.
+            ctx.fillStyle = color; // Set fill color.
+            ctx.fillText(ch, x, y); // Draw at cell top-left.
+          }
+        }
+
+        requestAnimationFrame(frame); // Schedule next frame.
+      } // Frame loop.
+
+      // ============================================================
+      // 14) Boot
+      // ============================================================
+
+      resize(); // Initialize canvas and buffers.
+      fillSemanticFromTape(0); // Pre-fill semantic layer.
+      nextBurstAt = 0; // Allow immediate burst.
+      requestAnimationFrame(frame); // Start animation.
+    </script>
+  </body>
+</html>

@@ -1,0 +1,232 @@
+<script>
+  import AboutSection from "$lib/sections/AboutSection.svelte";
+  import ResearchStrandsSection from "$lib/sections/ResearchStrandsSection.svelte";
+  import TeamSection from "$lib/sections/TeamSection.svelte";
+  import AdvisoryBoardSection from "$lib/sections/AdvisoryBoardSection.svelte";
+  import EventsSection from "$lib/sections/EventsSection.svelte";
+  import EthicsSection from "$lib/sections/EthicsSection.svelte";
+  import { onMount } from "svelte";
+  import { activeSection } from "$lib/stores/scrollSections.js";
+
+  let titleWidth = $state(0);
+  let autoScrolled = $state(false);
+
+  onMount(() => {
+    if (typeof window === "undefined") return;
+    const sections = Array.from(document.querySelectorAll("section[data-section]"));
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("data-section");
+            if (id) activeSection.set(id);
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  });
+
+  onMount(() => {
+    if (typeof window === "undefined") return;
+    const about = document.getElementById("about");
+    if (!about) return;
+
+    const scrollToAbout = () => {
+      if (autoScrolled) return;
+      autoScrolled = true;
+      about.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    const handleWheel = (event) => {
+      if (autoScrolled) return;
+      if (window.scrollY > 2) {
+        scrollToAbout();
+        return;
+      }
+      if (event.deltaY > 0) {
+        event.preventDefault();
+        scrollToAbout();
+      }
+    };
+
+    const handleScroll = () => {
+      if (autoScrolled) return;
+      if (window.scrollY > 4) {
+        scrollToAbout();
+      }
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  });
+
+  onMount(() => {
+    if (typeof window === "undefined") return;
+    const sections = Array.from(document.querySelectorAll("section[data-section]"));
+    if (!sections.length) return;
+
+    let snapTimeout;
+    let snapping = false;
+
+    const snapToNearest = () => {
+      const current = window.scrollY;
+      const research = document.getElementById("research-strands");
+      const researchTop = research ? research.offsetTop : Number.POSITIVE_INFINITY;
+      if (current >= researchTop - 2) return;
+
+      const snapTargets = sections.filter(
+        (section) => section.offsetTop < researchTop + 1
+      );
+      if (!snapTargets.length) return;
+
+      let closest = snapTargets[0];
+      let closestDist = Math.abs(snapTargets[0].offsetTop - current);
+      snapTargets.forEach((section) => {
+        const dist = Math.abs(section.offsetTop - current);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closest = section;
+        }
+      });
+      snapping = true;
+      window.scrollTo({ top: closest.offsetTop, behavior: "smooth" });
+      window.setTimeout(() => {
+        snapping = false;
+      }, 450);
+    };
+
+    const handleSnapScroll = () => {
+      if (snapping) return;
+      window.clearTimeout(snapTimeout);
+      snapTimeout = window.setTimeout(snapToNearest, 120);
+    };
+
+    window.addEventListener("scroll", handleSnapScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleSnapScroll);
+      window.clearTimeout(snapTimeout);
+    };
+  });
+</script>
+
+<section id="home" data-section="home" class="hero container section-box anim-surface">
+  <div class="hero-text">
+    <h1 class="display">
+      <span class="title-measure" bind:clientWidth={titleWidth}
+        >Posthuman Music</span
+      >
+    </h1>
+    <p class="subtitle">Creative Practices after AI and Blockchain</p>
+    <div class="hero-logos" aria-label="Project partners">
+      <img class="logo-erc" src="/images/LOGO_ERC-FLAG_EU.png" alt="ERC logo" />
+      <img class="logo-orpheus" src="/images/logo_full_dark.png" alt="Orpheus Institute logo" />
+    </div>
+  </div>
+</section>
+
+<section id="about" data-section="about">
+  <AboutSection />
+</section>
+
+<section id="research-strands" data-section="research-strands">
+  <ResearchStrandsSection />
+</section>
+
+<section id="team" data-section="team">
+  <TeamSection />
+</section>
+
+<section id="advisory-board" data-section="advisory-board">
+  <AdvisoryBoardSection />
+</section>
+
+<section id="events" data-section="events">
+  <EventsSection />
+</section>
+
+<section id="ethics" data-section="ethics">
+  <EthicsSection />
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 100vh;
+    justify-content: center;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero .eyebrow {
+    font-size: clamp(0.85rem, 1.6vw, 1.1rem);
+  }
+
+  .hero .display {
+    font-size: clamp(3.1rem, 7vw, 5.8rem);
+  }
+
+  .hero .subtitle {
+    margin-top: -15px;
+    font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+    white-space: nowrap;
+  }
+
+  .title-measure {
+    display: inline-block;
+  }
+
+  .hero-logos {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    justify-content: center;
+  }
+
+  .hero-logos img {
+    height: 134px;
+    width: auto;
+    filter: none;
+    background-color: #fdfdfd;
+    padding: 10px 14px;
+    display: block;
+    box-sizing: border-box;
+  }
+
+  .hero-logos .logo-erc {
+    padding-bottom: 15px;
+  }
+
+  .hero-logos .logo-orpheus {
+    height: 150px;
+  }
+
+
+  @media (max-width: 900px) {
+    .hero {
+      padding-top: clamp(70px, 14vw, 120px);
+    }
+  }
+</style>
