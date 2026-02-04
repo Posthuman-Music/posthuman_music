@@ -1,3 +1,17 @@
 {
-  "items": []
+  "items": [
+    {
+      "title": "Test news item!",
+      "date": "2026-02-05",
+      "text": "I had so much fun at the conference in Malta!",
+      "image": "/images/news/5776b23f-4ae1-4bdd-89f2-20f58556fa63_1_105_c.jpeg",
+      "tags": [
+        "malta",
+        "conference",
+        "ai",
+        "blockchain",
+        "posthumanmusic"
+      ]
+    }
+  ]
 }
