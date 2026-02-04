@@ -18,7 +18,7 @@
       <p class="eyebrow">Contact</p>
       <p class="footer-text">paulo.deassis@orpheusinstituut.be</p>
       {#if showCms}
-        <a class="footer-link" href="/admin">CMS login</a>
+        <a class="footer-link" href="/admin/">CMS login</a>
       {/if}
     </div>
   </div>
