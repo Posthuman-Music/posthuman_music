@@ -120,6 +120,69 @@
       window.clearTimeout(snapTimeout);
     };
   });
+
+  onMount(() => {
+    if (typeof window === "undefined") return;
+    const heroText = document.querySelector("#home .hero-text");
+    if (!heroText) return;
+
+    let ticking = false;
+
+    const updateScale = () => {
+      const max = window.innerHeight || 1;
+      const y = Math.min(Math.max(window.scrollY, 0), max);
+      const t = y / max;
+      const scale = 1 - 0.16 * t;
+      heroText.style.transform = `scale(${scale})`;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateScale);
+    };
+
+    updateScale();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  });
+
+  onMount(() => {
+    if (typeof window === "undefined") return;
+    const aboutSection = document.getElementById("about");
+    if (!aboutSection) return;
+    const aboutPanel = aboutSection.querySelector(".section-box");
+    if (!aboutPanel) return;
+
+    let ticking = false;
+
+    const updateScale = () => {
+      const start = aboutSection.offsetTop;
+      const max = window.innerHeight || 1;
+      const y = Math.min(Math.max(window.scrollY - start, 0), max);
+      const t = y / max;
+      const scale = 1 - 0.12 * t;
+      aboutPanel.style.transform = `scale(${scale})`;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateScale);
+    };
+
+    updateScale();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  });
 </script>
 
 <section id="home" data-section="home" class="hero container section-box anim-surface">
@@ -161,6 +224,14 @@
   <EthicsSection />
 </section>
 
+<div class="post-ethics-actions container">
+  <div class="action-stack">
+    <a class="button anim-surface anim-static" href="/news">News</a>
+    <a class="button anim-surface anim-static" href="/foundations">Foundations</a>
+    <a class="button anim-surface anim-static" href="/glossary">Glossary</a>
+  </div>
+</div>
+
 <style>
   .hero {
     display: flex;
@@ -176,6 +247,13 @@
     gap: 18px;
     align-items: center;
     text-align: center;
+    transform-origin: center top;
+    will-change: transform;
+  }
+
+  #about .section-box {
+    transform-origin: center top;
+    will-change: transform;
   }
 
   .hero .eyebrow {
@@ -227,6 +305,46 @@
   @media (max-width: 900px) {
     .hero {
       padding-top: clamp(70px, 14vw, 120px);
+    }
+  }
+
+  .post-ethics-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+    margin-bottom: clamp(18px, 4.5vw, 44px);
+  }
+
+  .action-stack {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .post-ethics-actions .button {
+    font-size: 1.1rem;
+    padding: 16px 22px;
+    box-shadow: 8px 8px 0 var(--panel-text);
+    background: var(--panel-fill);
+    color: var(--panel-text);
+    border-color: var(--panel-text);
+  }
+
+  .post-ethics-actions .button:hover {
+    box-shadow: 6px 6px 0 var(--panel-text);
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    .post-ethics-actions {
+      justify-content: center;
+    }
+
+    .action-stack {
+      justify-content: center;
+      align-items: center;
     }
   }
 </style>

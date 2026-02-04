@@ -2,6 +2,9 @@
   import newsData from "$lib/data/news.json";
 
   let activeTag = $state("All");
+  let pageIndex = $state(1);
+  const perPage = 10;
+
   const newsItems = $derived.by(() => newsData.items ?? newsData ?? []);
 
   const sortedItems = $derived.by(() => {
@@ -23,6 +26,15 @@
     return sortedItems.filter((item) => (item.tags || []).includes(activeTag));
   });
 
+  const totalPages = $derived.by(() =>
+    Math.max(1, Math.ceil(filteredItems.length / perPage))
+  );
+
+  const pagedItems = $derived.by(() => {
+    const start = (pageIndex - 1) * perPage;
+    return filteredItems.slice(start, start + perPage);
+  });
+
   const formatDate = (date) => {
     if (!date) return "";
     const parsed = new Date(date);
@@ -33,14 +45,15 @@
       day: "numeric",
     }).format(parsed);
   };
+
+  $effect(() => {
+    activeTag;
+    pageIndex = 1;
+  });
 </script>
 
 <section class="container news-panel section-box anim-surface">
   <h1 class="display">News</h1>
-  <p class="subtitle">
-    Updates from the project. Add new items in
-    <span class="inline-code">src/lib/data/news.json</span>.
-  </p>
 
   {#if tags.length > 1}
     <div class="news-filters">
@@ -61,7 +74,7 @@
     <p class="news-empty">No news items yet.</p>
   {:else}
     <div class="news-list">
-      {#each filteredItems as item (item.title)}
+      {#each pagedItems as item (item.title)}
         <article class="news-card anim-surface anim-static">
           {#if item.image}
             <img
@@ -86,6 +99,30 @@
         </article>
       {/each}
     </div>
+
+    {#if totalPages > 1}
+      <div class="news-pagination">
+        <button
+          class="page-button"
+          type="button"
+          onclick={() => (pageIndex = Math.max(1, pageIndex - 1))}
+          disabled={pageIndex === 1}
+        >
+          Previous
+        </button>
+        <div class="page-indicator">
+          {pageIndex} / {totalPages}
+        </div>
+        <button
+          class="page-button"
+          type="button"
+          onclick={() => (pageIndex = Math.min(totalPages, pageIndex + 1))}
+          disabled={pageIndex === totalPages}
+        >
+          Next
+        </button>
+      </div>
+    {/if}
   {/if}
 </section>
 
@@ -124,6 +161,7 @@
   .news-list {
     display: grid;
     gap: 20px;
+    width: 100%;
   }
 
   .news-card {
@@ -132,11 +170,12 @@
     padding: clamp(16px, 2.5vw, 26px);
     display: grid;
     gap: 16px;
+    width: 100%;
   }
 
   .news-image {
     width: 100%;
-    height: auto;
+    height: clamp(180px, 28vw, 360px);
     object-fit: cover;
     border-radius: 4px;
   }
@@ -178,8 +217,31 @@
     font-size: 1.05rem;
   }
 
-  .inline-code {
+  .news-pagination {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
     font-family: var(--mono);
-    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.6rem;
+  }
+
+  .page-button {
+    border: 1px solid var(--panel-text);
+    background: transparent;
+    color: var(--panel-text);
+    padding: 6px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    cursor: pointer;
+  }
+
+  .page-button:disabled {
+    opacity: 0.4;
+    cursor: default;
   }
 </style>

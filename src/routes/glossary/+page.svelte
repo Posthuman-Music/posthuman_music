@@ -77,7 +77,16 @@
     </div>
   </section>
   <div class="container glossary-actions">
-    <a class="button glossary-button anim-surface anim-static" href="#top">Back to top</a>
+    <a
+      class="button glossary-button anim-surface anim-static"
+      href="#top"
+      onclick={(event) => {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }}
+    >
+      Back to top
+    </a>
   </div>
 </div>
 
@@ -141,8 +150,8 @@
   }
 
   .glossary-actions .glossary-button {
-    font-size: 1.2rem;
-    padding: 18px 26px;
+    font-size: 1rem;
+    padding: 14px 22px;
     box-shadow: 8px 8px 0 var(--panel-text);
     background: var(--panel-fill);
     color: var(--panel-text);

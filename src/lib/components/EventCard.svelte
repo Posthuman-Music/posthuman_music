@@ -115,14 +115,14 @@
 	}
 
 	.event-card .button {
-		border-color: var(--panel-text);
+		box-shadow: 8px 8px 0 var(--panel-text);
+		background: var(--panel-fill);
 		color: var(--panel-text);
-		box-shadow: 6px 6px 0 var(--panel-text);
+		border-color: var(--panel-text);
 	}
 
 	.event-card .button:hover {
-		background: var(--panel-text);
-		color: var(--panel-contrast);
-		box-shadow: 4px 4px 0 var(--panel-text);
+		box-shadow: 6px 6px 0 var(--panel-text);
+		transform: none;
 	}
 </style>
