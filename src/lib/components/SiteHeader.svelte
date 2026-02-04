@@ -19,7 +19,9 @@
       const target = document.getElementById(item.section);
       if (target) {
         event.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const offset = window.matchMedia("(max-width: 900px)").matches ? 56 : 0;
+        const top = Math.max(0, target.offsetTop - offset);
+        window.scrollTo({ top, behavior: "smooth" });
         closeMenu();
         return;
       }

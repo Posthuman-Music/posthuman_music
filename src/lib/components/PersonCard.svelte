@@ -106,7 +106,7 @@
 
 	.bio {
 		color: var(--panel-muted);
-		font-size: 0.95rem;
+		font-size: 1.05rem;
 	}
 
 	.bio.advisory {
@@ -137,19 +137,17 @@
 		padding: 4px 10px;
 	}
 
-	@media (max-width: 640px) {
-		.person-card {
+	@media (max-width: 900px) {
+		.person-card,
+		.person-card.standard {
 			grid-template-columns: 1fr;
 		}
 
-		.portrait {
-			width: 160px;
-			height: 160px;
-		}
-
+		.portrait,
 		.person-card.standard .portrait {
-			width: 180px;
-			height: 180px;
+			width: min(240px, 70vw);
+			height: auto;
+			aspect-ratio: 1 / 1;
 		}
 
 		.bio.advisory {

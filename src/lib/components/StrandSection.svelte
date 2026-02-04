@@ -46,13 +46,13 @@
 
 	.strand-section :global(.eyebrow) {
 		color: var(--panel-text);
-		font-size: 0.82rem;
+		font-size: 0.9rem;
 		letter-spacing: 0.22em;
 	}
 
 	.strand-title {
 		overflow-wrap: anywhere;
-		font-size: clamp(1.5rem, 3vw, 2.45rem);
+		font-size: clamp(1.7rem, 3.4vw, 2.8rem);
 	}
 
 	.strand-columns {
@@ -70,7 +70,7 @@
 
 	.lead-label {
 		font-family: var(--mono);
-		font-size: 0.76rem;
+		font-size: 0.84rem;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
 		color: var(--panel-muted-2);
@@ -78,7 +78,7 @@
 
 	.lead-name {
 		font-family: var(--display);
-		font-size: 1.32rem;
+		font-size: 1.5rem;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		font-weight: 400;
@@ -86,7 +86,7 @@
 
 	.summary {
 		color: var(--panel-text);
-		font-size: 1.02rem;
+		font-size: 1.15rem;
 	}
 
 	.strand-body {
@@ -99,13 +99,13 @@
 	.description {
 		max-width: 56ch;
 		color: var(--panel-text);
-		font-size: 1.02rem;
+		font-size: 1.15rem;
 	}
 
 	.questions {
 		display: grid;
 		gap: 12px;
-		font-size: 1.02rem;
+		font-size: 1.15rem;
 		color: var(--panel-text);
 	}
 

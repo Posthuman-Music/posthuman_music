@@ -236,7 +236,11 @@
 
   @media (max-width: 700px) {
     .rs-buttons {
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rs-buttons .button:first-child {
+      grid-column: 1 / -1;
     }
   }
 </style>

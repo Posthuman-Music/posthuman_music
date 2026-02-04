@@ -11,6 +11,11 @@
   let titleWidth = $state(0);
   let autoScrolled = $state(false);
 
+  const getMobileOffset = () => {
+    if (typeof window === "undefined") return 0;
+    return window.matchMedia("(max-width: 900px)").matches ? 56 : 0;
+  };
+
   onMount(() => {
     if (typeof window === "undefined") return;
     const sections = Array.from(document.querySelectorAll("section[data-section]"));
@@ -41,7 +46,9 @@
     const scrollToAbout = () => {
       if (autoScrolled) return;
       autoScrolled = true;
-      about.scrollIntoView({ behavior: "smooth", block: "start" });
+      const offset = getMobileOffset();
+      const targetTop = Math.max(0, about.offsetTop - offset);
+      window.scrollTo({ top: targetTop, behavior: "smooth" });
     };
 
     const handleWheel = (event) => {
@@ -101,7 +108,9 @@
         }
       });
       snapping = true;
-      window.scrollTo({ top: closest.offsetTop, behavior: "smooth" });
+      const offset = getMobileOffset();
+      const targetTop = Math.max(0, closest.offsetTop - offset);
+      window.scrollTo({ top: targetTop, behavior: "smooth" });
       window.setTimeout(() => {
         snapping = false;
       }, 450);

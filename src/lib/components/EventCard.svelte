@@ -112,6 +112,7 @@
 
 	.summary {
 		color: var(--panel-muted);
+		font-size: 1.05rem;
 	}
 
 	.event-card .button {
