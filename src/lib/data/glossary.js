@@ -1,4 +1,4 @@
-import glossary from '$lib/data/glossary.json';
+import glossaryData from '$lib/data/glossary.json';
 
 const slugify = (value) =>
 	value
@@ -6,6 +6,10 @@ const slugify = (value) =>
 		.replace(/&/g, 'and')
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/(^-|-$)/g, '');
+
+const glossary = Array.isArray(glossaryData)
+	? glossaryData
+	: glossaryData.items ?? [];
 
 export const glossaryTerms = glossary
 	.map((entry) => ({

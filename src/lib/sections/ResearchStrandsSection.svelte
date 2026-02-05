@@ -120,10 +120,18 @@
 
   .strand-tone {
     background: transparent;
+    display: flex;
   }
 
   .strand-tone :global(.strand-section) {
-    background: inherit;
+    background-color: inherit;
+    background-image: none;
+    flex: 1;
+  }
+
+  .strand-tone :global(.strand-section)::before,
+  .strand-tone :global(.strand-section)::after {
+    display: none;
   }
 
   .tone-rs1 {
@@ -140,6 +148,12 @@
 
   .tone-rs4 {
     background: rgb(246 232 201);
+  }
+
+  @media (min-width: 900px) {
+    .strand-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .rs-media {

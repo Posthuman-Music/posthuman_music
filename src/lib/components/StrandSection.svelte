@@ -7,21 +7,11 @@
 		<p class="eyebrow">Research Strand {strand.id}</p>
 		<h2 class="title strand-title">{strand.title}</h2>
 	</div>
-	<div class="strand-columns">
-		<div class="strand-meta">
-			<p class="lead-label">Lead researcher</p>
-			<p class="lead-name">{strand.lead}</p>
-			<p class="summary">{strand.summary}</p>
-		</div>
-		<div class="strand-body">
-			<p class="description">{strand.description}</p>
-			<ul class="questions">
-				{#each strand.questions as question (question)}
-					<li>{question}</li>
-				{/each}
-			</ul>
-		</div>
+	<div class="strand-meta">
+		<p class="lead-label">Lead researcher</p>
+		<p class="lead-name">{strand.lead}</p>
 	</div>
+	<p class="description">{strand.description}</p>
 </section>
 
 <style>
@@ -55,13 +45,6 @@
 		font-size: clamp(1.7rem, 3.4vw, 2.8rem);
 	}
 
-	.strand-columns {
-		display: grid;
-		grid-template-columns: minmax(220px, 1fr) minmax(320px, 2fr);
-		gap: clamp(20px, 4vw, 48px);
-		align-items: start;
-	}
-
 	.strand-meta {
 		display: flex;
 		flex-direction: column;
@@ -84,50 +67,8 @@
 		font-weight: 400;
 	}
 
-	.summary {
-		color: var(--panel-text);
-		font-size: 1.15rem;
-	}
-
-	.strand-body {
-		display: flex;
-		flex-direction: column;
-		gap: 18px;
-		color: var(--panel-text);
-	}
-
 	.description {
-		max-width: 56ch;
 		color: var(--panel-text);
 		font-size: 1.15rem;
-	}
-
-	.questions {
-		display: grid;
-		gap: 12px;
-		font-size: 1.15rem;
-		color: var(--panel-text);
-	}
-
-	.questions li {
-		padding-left: 18px;
-		position: relative;
-	}
-
-	.questions li::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 0.55em;
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--panel-text);
-	}
-
-	@media (max-width: 900px) {
-		.strand-columns {
-			grid-template-columns: 1fr;
-		}
 	}
 </style>

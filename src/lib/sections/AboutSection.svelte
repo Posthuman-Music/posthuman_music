@@ -2,24 +2,24 @@
   <h1 class="display about-title">About</h1>
   <div class="intro-text">
     <p>
-      Artificial Intelligence and blockchain technologies are becoming
-      increasingly intertwined with human creativity, leading to novel forms of
-      posthuman musical expression that decentralise traditional notions of
-      creative agency, authorship, ownership, and the ontology of the artwork.
-      This poses unprecedented challenges and opportunities for new creative
-      practices that need to be investigated, both scholarly and artistically.
+      Artificial Intelligence and blockchain become increasingly intertwined
+      with human creativity, leading to novel forms of expression that
+      decentralise traditional notions of creative agency, authorship,
+      ownership, and the ontology of the artwork. <b>Posthuman Music</b> investigates
+      what happens to music, creativity, and artistic practice when we decenter the
+      human, embrace technological agency, and think in terms of assemblages rather
+      than works.
     </p>
     <p>
-      This project, operating at the intersection of music philosophy and
-      emerging technologies, incorporates perspectives from posthumanism and
-      assemblage theory to bridge the gap between theoretical discourse and
-      emerging creative practices, develop new taxonomies for musical works that
-      reflect human-AI collaboration, explore the creative potential of
-      blockchain through the creative investigation of smart contracts, and
-      contribute to the ethical and aesthetic discourse surrounding posthuman
-      creativity.
+      Combining philosophical perspectives from posthumanism and assemblage
+      theory with artistic research on composition with these technologies, the
+      project bridges the gap between theory and practice. The project will
+      generate new musical objects, develop new taxonomies for musical works
+      that reflect human-AI collaboration, explore the creative potential of
+      blockchain through smart contracts, and contribute to the ethical and
+      aesthetic discourse surrounding posthuman creativity.
     </p>
-    <p>
+    <p class="grant-note">
       Posthuman Music is an ERC Advanced Grant led by Paulo de Assis and funded
       by the European Research Council under the EU Horizon Europe research and
       innovation programme (Grant Agreement No. 101200558).
@@ -57,5 +57,11 @@
   .intro-text p {
     font-size: 1.3rem;
     color: var(--panel-muted);
+  }
+
+  .intro-text .grant-note {
+    font-size: 1.05rem;
+    font-style: italic;
+    margin-top: 10px;
   }
 </style>

@@ -24,7 +24,7 @@
 		<h3>{person.name}</h3>
 		<p class="role">{person.role}</p>
 		{#if layout !== 'advisory'}
-			<p class="bio">{person.bio}</p>
+			<p class="bio">{@html person.bio}</p>
 			{#if person.focus && person.focus.length}
 				<div class="tags">
 					{#each person.focus as item (item)}
@@ -36,7 +36,7 @@
 	</div>
 	{#if layout === 'advisory'}
 		<div class="bio advisory">
-			<p>{person.bio}</p>
+			<p>{@html person.bio}</p>
 			{#if person.focus && person.focus.length}
 				<div class="tags">
 					{#each person.focus as item (item)}

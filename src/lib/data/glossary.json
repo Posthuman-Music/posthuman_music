@@ -1,4 +1,5 @@
-[
+{
+  "items": [
 	{
 		"term": "Agency (human, non-human, posthuman)",
 		"definition": "Agency denotes the ability of individuals or entities - be they human, non-human, or posthuman - to operate autonomously and make independent choices. Within the human scope, it highlights the capability of individuals to impact and shape their surroundings. Non-human agency extends this concept to animals, plants, or even inanimate objects, recognizing their ability to cause effects in the world. Posthuman agency expands further to include technological or artificial intelligences, suggesting that future entities may possess the ability to make decisions and impact their surroundings beyond traditional biological constraints."
@@ -232,4 +233,5 @@
 		"definition": "Often confused with Web3, Web 3.0 refers to the semantic web and the evolution of web utilization and interaction. It emphasizes machine-readable information and data connectivity through technologies like AI and natural language processing, aiming to make the internet more intelligent and intuitive in understanding human requests."
 	}
 
-]
+  ]
+}
