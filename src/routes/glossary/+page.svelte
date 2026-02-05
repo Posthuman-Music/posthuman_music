@@ -98,6 +98,12 @@
     max-width: var(--max-width);
   }
 
+  @media (max-width: 900px) {
+    .glossary-panel {
+      padding-top: clamp(70px, 14vw, 120px);
+    }
+  }
+
   .glossary-stack {
     display: flex;
     flex-direction: column;

@@ -4,7 +4,7 @@
     <p>
       Artificial Intelligence and blockchain technologies are becoming
       increasingly intertwined with human creativity, leading to novel forms of
-      ‘posthuman’ musical expression that decentralise traditional notions of
+      posthuman musical expression that decentralise traditional notions of
       creative agency, authorship, ownership, and the ontology of the artwork.
       This poses unprecedented challenges and opportunities for new creative
       practices that need to be investigated, both scholarly and artistically.

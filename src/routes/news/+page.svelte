@@ -168,6 +168,12 @@
     max-width: var(--max-width);
   }
 
+  @media (max-width: 900px) {
+    .news-panel {
+      padding-top: clamp(70px, 14vw, 120px);
+    }
+  }
+
   .news-filters {
     display: flex;
     flex-wrap: wrap;

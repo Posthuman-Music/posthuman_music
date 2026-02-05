@@ -117,6 +117,7 @@
     };
 
     const handleSnapScroll = () => {
+      if (window.matchMedia("(max-width: 900px)").matches) return;
       if (snapping) return;
       window.clearTimeout(snapTimeout);
       snapTimeout = window.setTimeout(snapToNearest, 120);

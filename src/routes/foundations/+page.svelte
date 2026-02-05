@@ -10,4 +10,10 @@
     gap: 16px;
     max-width: var(--max-width);
   }
+
+  @media (max-width: 900px) {
+    .foundations-panel {
+      padding-top: clamp(70px, 14vw, 120px);
+    }
+  }
 </style>
