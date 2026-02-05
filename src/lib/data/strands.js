@@ -18,7 +18,7 @@ export const strands = [
 	{
 		id: '02',
 		slug: 'rs2-decentralized-creativity',
-		title: 'Decentralized Creativity: Algorithmic Agency',
+		title: 'Decentralised Creativity: Algorithmic Agency',
 		lead: 'Martin Zeilinger',
 		summary:
 			'Digital media studies approaches to distributed authorship, cultural ownership, and AI/blockchain art as agential assemblages.',
@@ -37,9 +37,9 @@ export const strands = [
 		title: 'New Creative Practices with AI and Blockchain',
 		lead: 'Adam Łukawski',
 		summary:
-			'RS3 explores practice-based research on composition with generative AI, dynamic NFTs, algorithmic workflows, and particalisation of music.',
+			'RS3 explores practice-based research on composition with agential AI, the creative use of smart contracts, algorithmic workflows, and particalisation of music.',
 		description:
-			'RS3 explores practice-based research on composition with generative AI, dynamic NFTs, algorithmic workflows, and particalisation of music.',
+			'RS3 explores practice-based research on composition with agential AI, the creative use of smart contracts, algorithmic workflows, and particalisation of music.',
 		questions: [
 			'How can musical works be deconstructed and reassembled for new media?',
 			'Which workflows integrate AI and blockchain into composition?',
@@ -50,8 +50,9 @@ export const strands = [
 	{
 		id: '04',
 		slug: 'rs4-creative-lab',
-		title: 'Creative Lab',
+		title: 'Experimental Creative Lab',
 		lead: 'Paulo de Assis, Martin Zeilinger, Adam Łukawski',
+		leadLabel: 'Lead researchers',
 		summary:
 			'RS4 is a creative and experimental lab that brings together insights and results from the other three research strands, aiming at the generation of new musical entities that can take the form of prototypes, musical works, installations and performances.',
 		description:

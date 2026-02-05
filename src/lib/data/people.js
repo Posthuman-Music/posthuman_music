@@ -6,7 +6,7 @@ export const people = [
 		bio:
 			'Paulo de Assis is an artist-researcher in music with expertise in piano, experimental performance practices, composition, and music philosophy. He is a Senior Research Fellow at Orpheus Institute (Ghent), where he leads a research group on experimental creative practices at the intersection of performance, composition, music and contemporary philosophy. Additionally, he is an elected member of the Research Council at the Swiss National Foundation for Science (2022-2030). After music studies in Germany and Italy, he has held academic positions in Lisbon, Toulouse and Madrid. Between 2013-2018 he was the Principal Investigator of the ERC Starting Grant MusicExperiment21. He was the founder and chair of the transdisciplinary conference cycle <em>Deleuze and Artistic Research (DARE)</em>. In addition to his artistic practice, Paulo de Assis has published extensively, including the monograph <em>Logic of Experimentation </em> (2018), several articles on novel concepts, such as "hypermusic", "music 2.0", and "posthuman music", the co-edited volume <em>Decentralized Music: Exploring Blockchain for Artistic Research</em> (2024), and multiple edited volumes on assemblage theory for artistic research.',
 		photo: '/images/people/deassis.png',
-		focus: ['Project lead', 'Composition', 'Music philosophy']
+		focus: ['Assemblage Theory', 'Posthumanism', 'Experimental Performance Practices', 'Music Philosophy']
 	},
 	{
 		id: 'postdoc-1',
@@ -15,16 +15,16 @@ export const people = [
 		bio:
 			'Martin Zeilinger is a researcher, curator, and creative practitioner based in Dundee, Scotland, where he is Reader in Computational Arts & Technology at Abertay University. His work moves between artistic experimentation with emerging technologies (including AI and blockchain) and low-tech or analog counterpoints to computation, with a sustained interest in permacomputing, posthumanism and distributed agency, intellectual property in digital culture, experimental videogame culture, and critical cycling studies. He is the author of <em>Tactical Entanglements</em> (meson press, 2021, Open Access), a monograph on AI art, creative agency, posthumanism, copyright theory, and the digital commons, and <em>Structures of Belonging</em> (Aksioma Postscriptum Series, 2023), a shorter text that re-imagines blockchain technologies beyond digital property enclosures. His curatorial work includes Vector Festival (Toronto, 2014–2020) and the 2018 MoneyLab symposium in London. His writing appears in books such as <em>Artists Re:Thinking the Blockchain</em> and MoneyLab Reader 2, in journals including Leonardo, Philosophy & Technology, Culture Machine, and Media Theory, and in art magazines such as Spike Art Magazine and Outland. Since 2024, he has co-organised Wet Tech, an experimental sound and moving-image art event in Dundee, UK.',
 		photo: '/images/people/zeilinger.png',
-		focus: ['RS2', 'Digital media', 'AI art']
+		focus: ['Digital media', 'AI art', 'Intellectual property', 'Creative agency']
 	},
 	{
 		id: 'postdoc-2',
 		name: 'Adam Łukawski',
 		role: 'Postdoctoral Researcher',
 		bio:
-			'Adam Łukawski is a composer, computer programmer, and artistic researcher. He received his PhD from Leiden University, where he developed the conceptual framework of the Decentralised Creative Network: a compositional infrastructure for collective performative intelligence in which humans and AI agents can build transparently on interoperable creative contributions. Łukawski developed the course \'Posthuman Creativity Labs: Artificial Intelligence and Blockchain in Music\', taught in multiple formats at institutions including the Conservatorium van Amsterdam and the Iceland University of the Arts. He co-edited (with Paulo de Assis) <em>Decentralized Music: Exploring Blockchain for Artistic Research</em> (CRC Press/Taylor & Francis). He has written for ensembles including Exaudi Vocal Ensemble, Ensemble Modelo62, Trio Con Brio Copenhagen, Marmen Quartet, and Maat Saxophone Quartet. His practice frequently involves MIDI-controlled acoustic instruments, digital-native formats such as generative music NFTs, web-based artworks, and interdisciplinary collaborations. He studied composition at the Conservatorium van Amsterdam and the Guildhall School of Music & Drama in London, with Richard Ayres, Willem Jeths, and Julian Anderson. As a software developer, he has worked with several startups and at the Polish Information Processing Society.',
+			'Adam Łukawski is a composer, computer programmer, and artistic researcher. He received his PhD from Leiden University, where he developed the conceptual framework of the Decentralised Creative Network: a compositional infrastructure for collective performative intelligence in which humans and AI agents can build transparently on interoperable creative contributions. As part of his work as a doctoral research fellow in the MetamusicX research cluster at Orpheus Institute for Advanced Studies in Music, Łukawski developed the course \'Posthuman Creativity Labs: Artificial Intelligence and Blockchain in Music\', taught in multiple formats at institutions including the Conservatorium van Amsterdam and the Iceland University of the Arts. There, he also co-edited (with Paulo de Assis) <em>Decentralized Music: Exploring Blockchain for Artistic Research</em> (2024, CRC Press/Taylor & Francis). He has composed music for ensembles including Exaudi Vocal Ensemble, Ensemble Modelo62, Trio Con Brio Copenhagen, Marmen Quartet, and Maat Saxophone Quartet. His practice frequently involves MIDI-controlled acoustic instruments, digital-native formats such as generative music NFTs, web-based artworks, and interdisciplinary collaborations. He studied composition at the Conservatorium van Amsterdam and the Guildhall School of Music & Drama in London. As a software developer, he has worked with several startups and at the Polish Information Processing Society.',
 		photo: '/images/people/lukawski.jpg',
-		focus: ['RS3', 'Compositional tools', 'Workflow design']
+		focus: ['Music composition', 'Programming', 'AI', 'Blockchain']
 	},
 	{
 		id: 'phd-1',
@@ -32,7 +32,7 @@ export const people = [
 		role: 'Doctoral Researcher',
 		bio: 'TBA.',
 		photo: '',
-		focus: ['Ontology', 'Assemblage theory']
+		focus: ['Music composition', 'AI']
 	},
 	{
 		id: 'phd-2',
@@ -40,7 +40,7 @@ export const people = [
 		role: 'Doctoral Researcher',
 		bio: 'TBA.',
 		photo: '',
-		focus: ['Creative lab', 'Smart contracts']
+		focus: ['Music composition', 'AI']
 	},
 	{
 		id: 'advisory-cathy-mulligan',

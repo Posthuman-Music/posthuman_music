@@ -14,6 +14,8 @@
 	let showGate = $state(false);
 	let gatePassword = $state('');
 	let gateError = $state('');
+	const canonicalBase = 'https://posthumanmusic.eu';
+	let canonical = `${canonicalBase}/`;
 
 	const applyGateState = (locked) => {
 		if (typeof document === 'undefined') return;
@@ -62,6 +64,10 @@
 		if (typeof document === 'undefined') return;
 		document.body.classList.toggle('scroll-home', page.url.pathname === '/');
 	});
+
+	$effect(() => {
+		canonical = `${canonicalBase}${page.url.pathname}`;
+	});
 </script>
 
 <svelte:head>
@@ -70,6 +76,8 @@
 		name="description"
 		content="Posthuman Music explores creative practices after AI and blockchain, rethinking authorship, agency, and musical ontology."
 	/>
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href={canonical} />
 </svelte:head>
 
 <ZoomCompensator />

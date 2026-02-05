@@ -57,7 +57,7 @@
   <div class="strand-list" aria-label="Research strands">
     {#each strands as strand (strand.slug)}
       <div
-        class={`strand-tone ${strand.id === "01" ? "tone-rs1" : ""}${strand.id === "02" ? " tone-rs2" : ""}${strand.id === "03" ? " tone-rs3" : ""}${strand.id === "04" ? " tone-rs4" : ""}`}
+        class={`strand-tone ${strand.id === "01" ? "tone-rs1" : ""}${strand.id === "02" ? " tone-rs2" : ""}${strand.id === "03" ? " tone-rs3 tight-gap" : ""}${strand.id === "04" ? " tone-rs4 tight-gap" : ""}`}
       >
         <StrandSection {strand} />
       </div>
@@ -97,6 +97,16 @@
         />
       {/each}
     </div>
+    <div class="rs-download">
+      <a
+        class="button anim-surface anim-static rs-download-button"
+        href="/documents/Posthuman_Music.pdf"
+        target="_blank"
+        rel="noopener"
+      >
+        More details on the project and research strands (PDF)
+      </a>
+    </div>
   </div>
 </section>
 
@@ -111,7 +121,6 @@
   .strands-title {
     margin: 0;
   }
-
 
   .strand-list {
     display: grid;
@@ -150,6 +159,10 @@
     background: rgb(246 232 201);
   }
 
+  .tight-gap :global(.strand-meta) {
+    margin-top: -15px;
+  }
+
   @media (min-width: 900px) {
     .strand-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -182,7 +195,9 @@
     background: var(--panel-fill);
     color: var(--panel-muted-2);
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
   }
 
   .rs-buttons .button.rs1 {
@@ -247,6 +262,18 @@
     opacity: 1;
   }
 
+  .rs-download {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .rs-download-button {
+    font-size: 0.75rem;
+    padding: 8px 12px;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    text-align: left;
+  }
 
   @media (max-width: 700px) {
     .rs-buttons {
@@ -255,6 +282,15 @@
 
     .rs-buttons .button:first-child {
       grid-column: 1 / -1;
+    }
+
+    .rs-download {
+      justify-content: flex-start;
+    }
+
+    .rs-download-button {
+      font-size: 0.7rem;
+      padding: 8px 10px;
     }
   }
 </style>
