@@ -5,6 +5,11 @@
   import { activeSection } from "$lib/stores/scrollSections.js";
 
   let menuOpen = $state(false);
+  let navBox;
+  let toggleButton;
+
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const toggleMenu = () => {
     menuOpen = !menuOpen;
@@ -21,7 +26,7 @@
         event.preventDefault();
         const offset = window.matchMedia("(max-width: 900px)").matches ? 56 : 0;
         const top = Math.max(0, target.offsetTop - offset);
-        window.scrollTo({ top, behavior: "smooth" });
+        window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
         closeMenu();
         return;
       }
@@ -31,6 +36,51 @@
 
   onMount(() => {
     document.documentElement.dataset.theme = "light";
+  });
+
+  $effect(() => {
+    if (typeof document === "undefined") return;
+    const isMobile = window.matchMedia("(max-width: 900px)").matches;
+    const main = document.querySelector("main");
+    const footer = document.querySelector("footer");
+    const toggleInert = (value) => {
+      if (!main || !footer) return;
+      if (value) {
+        main.setAttribute("aria-hidden", "true");
+        main.setAttribute("inert", "");
+        footer.setAttribute("aria-hidden", "true");
+        footer.setAttribute("inert", "");
+      } else {
+        main.removeAttribute("aria-hidden");
+        main.removeAttribute("inert");
+        footer.removeAttribute("aria-hidden");
+        footer.removeAttribute("inert");
+      }
+    };
+
+    if (menuOpen && isMobile) {
+      toggleInert(true);
+      window.setTimeout(() => {
+        navBox?.querySelector("a")?.focus();
+      }, 0);
+    } else {
+      toggleInert(false);
+      if (!menuOpen) {
+        toggleButton?.focus();
+      }
+    }
+  });
+
+  $effect(() => {
+    if (typeof document === "undefined") return;
+    const handleKey = (event) => {
+      if (event.key === "Escape" && menuOpen) {
+        closeMenu();
+        toggleButton?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
   });
 
   const isActive = (item) => {
@@ -53,12 +103,13 @@
     aria-expanded={menuOpen}
     aria-label={menuOpen ? "Close menu" : "Open menu"}
     onclick={toggleMenu}
+    bind:this={toggleButton}
   >
     <span>{menuOpen ? "Close" : "Menu"}</span>
     <span class="bars" aria-hidden="true"></span>
   </button>
 
-  <div class="nav-box" class:open={menuOpen} id="primary-nav">
+  <div class="nav-box" class:open={menuOpen} id="primary-nav" bind:this={navBox}>
     <nav class="nav" aria-label="Primary">
       {#each navItems as item (item.href)}
         <a

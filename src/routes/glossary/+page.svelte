@@ -27,6 +27,8 @@
   const isMusicalWorkDeAssis = (entry) =>
     entry.term.toLowerCase() === "musical work (de assis)";
 
+  const definitionId = (entry) => `definition-${entry.slug}`;
+
   onMount(() => {
     const hash = window.location.hash.replace("#", "");
     if (hash) {
@@ -60,6 +62,7 @@
               class="glossary-term"
               type="button"
               aria-expanded={activeSlug === entry.slug}
+              aria-controls={definitionId(entry)}
               onclick={() => toggleEntry(entry.slug)}
             >
               {#if isMusicalWorkDeAssis(entry)}
@@ -69,7 +72,9 @@
               {/if}
             </button>
             {#if activeSlug === entry.slug}
-              <p class="glossary-definition">{entry.definition}</p>
+              <p class="glossary-definition" id={definitionId(entry)}>
+                {entry.definition}
+              </p>
             {/if}
           </li>
         {/each}
@@ -82,7 +87,8 @@
       href="#top"
       onclick={(event) => {
         event.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
     >
       Back to top

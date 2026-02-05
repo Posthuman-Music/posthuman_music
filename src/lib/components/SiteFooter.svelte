@@ -13,6 +13,7 @@
         Council under the EU Horizon Europe research and innovation programme
         (Grant Agreement No. 101200558).
       </p>
+      <a class="footer-link" href="/accessibility">Accessibility statement</a>
     </div>
     <div class="footer-block">
       <p class="eyebrow">Contact</p>

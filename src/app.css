@@ -311,6 +311,37 @@ body {
 	overscroll-behavior: none;
 }
 
+.skip-link {
+	position: fixed;
+	top: 12px;
+	left: 12px;
+	padding: 10px 14px;
+	background: var(--surface-bg);
+	color: var(--panel-text);
+	text-decoration: none;
+	font-family: var(--mono);
+	font-size: 0.8rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	z-index: 2000;
+	transform: translateY(-150%);
+	transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+	transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
 
 @supports (zoom: 1) {
 	body {

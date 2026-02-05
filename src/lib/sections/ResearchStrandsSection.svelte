@@ -275,6 +275,12 @@
     text-align: left;
   }
 
+  .rs-download-button:hover,
+  .rs-download-button:focus-visible {
+    background: var(--panel-text);
+    color: var(--paper);
+  }
+
   @media (max-width: 700px) {
     .rs-buttons {
       grid-template-columns: repeat(2, minmax(0, 1fr));

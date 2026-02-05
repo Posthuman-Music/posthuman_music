@@ -108,8 +108,9 @@
 		</div>
 	{/if}
 	<div class="page-shell">
+		<a class="skip-link" href="#main-content">Skip to content</a>
 		<SiteHeader />
-		<main>
+		<main id="main-content" tabindex="-1">
 			{#key page.url.pathname}
 				{@render children()}
 			{/key}

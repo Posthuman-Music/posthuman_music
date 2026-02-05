@@ -10,6 +10,8 @@
 
   let titleWidth = $state(0);
   let autoScrolled = $state(false);
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const getMobileOffset = () => {
     if (typeof window === "undefined") return 0;
@@ -48,7 +50,10 @@
       autoScrolled = true;
       const offset = getMobileOffset();
       const targetTop = Math.max(0, about.offsetTop - offset);
-      window.scrollTo({ top: targetTop, behavior: "smooth" });
+      window.scrollTo({
+        top: targetTop,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
     };
 
     const handleWheel = (event) => {
@@ -69,6 +74,8 @@
         scrollToAbout();
       }
     };
+
+    if (prefersReducedMotion()) return;
 
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -110,7 +117,10 @@
       snapping = true;
       const offset = getMobileOffset();
       const targetTop = Math.max(0, closest.offsetTop - offset);
-      window.scrollTo({ top: targetTop, behavior: "smooth" });
+      window.scrollTo({
+        top: targetTop,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
       window.setTimeout(() => {
         snapping = false;
       }, 450);
@@ -123,6 +133,8 @@
       snapTimeout = window.setTimeout(snapToNearest, 120);
     };
 
+    if (prefersReducedMotion()) return;
+
     window.addEventListener("scroll", handleSnapScroll, { passive: true });
 
     return () => {
@@ -134,6 +146,8 @@
 
   onMount(() => {
     if (typeof window === "undefined") return;
+    if (prefersReducedMotion()) return;
+
     const heroText = document.querySelector("#home .hero-text");
     if (!heroText) return;
 
@@ -164,6 +178,8 @@
 
   onMount(() => {
     if (typeof window === "undefined") return;
+    if (prefersReducedMotion()) return;
+
     const aboutSection = document.getElementById("about");
     if (!aboutSection) return;
     const aboutPanel = aboutSection.querySelector(".section-box");
