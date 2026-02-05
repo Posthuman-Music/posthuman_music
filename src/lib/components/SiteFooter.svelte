@@ -33,7 +33,6 @@
     padding: 36px var(--gutter) 45px;
     margin-top: auto;
     color: var(--panel-text);
-    scroll-snap-align: end;
   }
 
   .site-footer p {

@@ -35,6 +35,13 @@
     max-width: var(--max-width);
     min-height: 100vh;
     justify-content: center;
+    background: var(--page-bg);
+    background-image: none;
+  }
+
+  .about-panel::before,
+  .about-panel::after {
+    display: none;
   }
 
   .about-title {

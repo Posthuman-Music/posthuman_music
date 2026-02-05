@@ -311,15 +311,6 @@ body {
 	overscroll-behavior: none;
 }
 
-body.scroll-home {
-	scroll-snap-type: y mandatory;
-}
-
-body.scroll-home section[data-section] {
-	scroll-snap-align: start;
-	scroll-snap-stop: always;
-	min-height: 100vh;
-}
 
 @supports (zoom: 1) {
 	body {
