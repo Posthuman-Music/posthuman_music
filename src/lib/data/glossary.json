@@ -1,237 +1,240 @@
 {
   "items": [
-	{
-		"term": "Agency (human, non-human, posthuman)",
-		"definition": "Agency denotes the ability of individuals or entities - be they human, non-human, or posthuman - to operate autonomously and make independent choices. Within the human scope, it highlights the capability of individuals to impact and shape their surroundings. Non-human agency extends this concept to animals, plants, or even inanimate objects, recognizing their ability to cause effects in the world. Posthuman agency expands further to include technological or artificial intelligences, suggesting that future entities may possess the ability to make decisions and impact their surroundings beyond traditional biological constraints."
-	},
-	{
-		"term": "Assemblage",
-		"definition": "The concept of assemblage within the context of artistic and philosophical discourse is complex and multifaceted. Originating from the work of Gilles Deleuze and Felix Guattari, this term derives from the English translation of their concept of agencement. This French term refers to processes of grouping, arranging, organizing, and fitting together heterogeneous materials, emphasizing processuality rather than stabilized collections or material arrangements. It is important to note that the concept critically differs from the French term assemblage, which implies stabilized arrangements of different component parts. Assemblages are dynamic entities that fluctuate and change over time. They can be understood as complex constellations of objects, bodies, expressions, codes, qualities, and territories that come together under specific conditions and for varying periods. Therefore, assemblages are always in a state of construction and reconstruction, operating through processes of de- and reterritorialization according to intensive coding processes. These processes repurpose objects and desires and can be triggered by both human and non-human agents. This understanding of assemblages is crucial for appreciating their application in various fields, including art, social theory, and philosophy, highlighting the fluid and ever-changing nature of relationships among disparate components within a given assemblage."
-	},
-	{
-		"term": "Artificial Intelligence (AI)",
-		"definition": "Artificial intelligence (AI) is a term coined in the 1950s, which has been applied to a range of different technologies. In its broadest sense, AI refers to a computer program that can perform tasks typically requiring human intelligence. These tasks include learning, problem-solving, decision-making, understanding natural language, and audio-visual perception. AI technology ranges from simple algorithms capable of solving specific tasks to complex machine learning and deep learning systems that can learn from data, adapt to new situations, and perform multifaceted functions."
-	},
-	{
-		"term": "Blockchain",
-		"definition": "Blockchain is a system for recording transactions or data across a network of computers in a way that ensures the security, transparency, and immutability of the data. Each record, grouped into blocks, is linked sequentially to previous blocks, forming a chain. This chain is stored across multiple computers making the blockchain secure, ensuring no single entity can alter the record without consensus of the network. Blockchain's key features include its resistance to data modification, its ability to provide a transparent transaction history, and its potential to eliminate the need for trusted third parties in many processes. This technology underpins cryptocurrencies like Bitcoin, but its applications extend to various fields such as supply chain management, voting systems, and secure healthcare data management."
-	},
-	{
-		"term": "ChatGPT",
-		"definition": "ChatGPT is an advanced artificial intelligence program developed by OpenAI that specializes in generating human-like text responses based on the input it receives. GPT stands for Generative Pre-trained Transformer. The Generative part of GPT indicates its ability to create text, Pre-trained signifies that it has been initially trained on a large dataset before being fine-tuned for specific tasks, and Transformer refers to the deep learning model architecture it uses, which is effective for processing and generating natural language. Models used by ChatGPT belong to a broad category of Large Language Models that aim to facilitate natural and intuitive interaction between humans and computers. These models are trained on a diverse dataset of text from the internet, allowing them to generate responses that can mimic human writing styles across various subjects and contexts. ChatGPT can perform a wide range of tasks, from answering questions and participating in discussions, writing essays and composing poetry, to writing usable computer code."
-	},
-	{
-		"term": "Creative Economy",
-		"definition": "The creative economy, as discussed in the context of Web3 and blockchain technology in music, encompasses the intersection of art, culture, technology, and economics, leveraging innovations like non-fungible tokens (NFTs) and blockchain to redefine value creation and exchange in the creative sectors. This economy transcends traditional financial metrics, incorporating social, environmental, and experiential values to assess the broader impact of creative works and their distribution. Through the lens of Web3, the creative economy not only includes the monetary value generated by artists and creative works but also emphasizes the importance of social equity, environmental sustainability, and the unique experiences that creative content offers. This approach challenges conventional value systems, advocating for a more holistic understanding of worth in the creative industries, from music to art and beyond, facilitated by the decentralized and transparent nature of blockchain technology."
-	},
-	{
-		"term": "Cryptocurrencies (e.g., Bitcoin, Ether)",
-		"definition": "Cryptocurrencies are digital or virtual currencies that use cryptography for security and operate on decentralized networks based on blockchain technology. Bitcoin and Ether are prominent examples, serving as digital money that facilitates secure, transparent, and peer-to-peer transactions without the need for central authorities like banks. Cryptocurrencies can be used for a wide range of applications, from simple transfers of value to complex financial contracts, thanks to the programmable nature of some platforms like Ethereum. They represent a new form of asset and payment system, aiming to make financial transactions more accessible, efficient, and resistant to censorship."
-	},
-	{
-		"term": "Cybernetics",
-		"definition": "Cybernetics is a field of study that explores the systems of control and communication in living beings and machines. It focuses on how systems self-regulate through feedback loops and how they can be controlled or made more efficient. Originating in the mid-20th century, cybernetics applies across various disciplines, including biology, engineering, and computer science, to understand and enhance the functioning of complex systems. It investigates the structure, constraints, and possibilities of systems that process information and respond to their environments, aiming to uncover universal principles of organization and adaptation applicable to both technological and biological systems."
-	},
-	{
-		"term": "DAOs (Decentralized Autonomous Organizations)",
-		"definition": "DAOs are blockchain-based entities that operate without centralized control, governed by rules encoded as smart contracts. These digital organizations are run by a collective of members who make decisions in a democratic fashion, often through token-based voting mechanisms. DAOs aim to democratize business operations and decision-making processes, enabling transparent, efficient, and secure collaboration among stakeholders. They are used for a variety of purposes, including managing collective investments, operating decentralized applications (dApps), and organizing community projects. DAOs represent a shift toward a more open and participatory model of organizational governance and resource management."
-	},
-	{
-		"term": "Decentralization",
-		"definition": "Decentralization refers to the distribution of power, authority, or resources away from a central location or governing body. In the context of technology, particularly blockchain and Web3, decentralization involves spreading out the control and management of networks, applications, and data across multiple nodes or participants to reduce reliance on a single point of failure or control. This approach enhances security, promotes transparency, and fosters greater user participation in governance. Decentralization challenges traditional centralized systems by enabling more democratic and equitable decision-making processes and facilitating peer-to-peer interactions without intermediaries."
-	},
-	{
-		"term": "Decentralized Creative Networks (Lukawski)",
-		"definition": "Decentralized creative networks, introduced by Adam Lukawski in his chapter in Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis), are envisioned as blockchain-based post-human social networks where artists and AI agents collaborate to develop and exchange composable artistic processes. These networks enable transparent and interoperable contributions, allowing artists to build upon each other's work for various artistic endeavors, such as composing music or generating digital art."
-	},
-	{
-		"term": "Decentralized Music",
-		"definition": "Decentralized Music is a term manufactured for the title of Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis) to propose an overarching conceptual and philosophical rethinking of musical creation, distribution, and ownership through technological management of digital musical interactions, processes, and networks without central authorities. This approach encourages viewing music as a participatory and collaborative art form, fostering direct connections within a community-driven ecosystem. In its various forms and notions, Decentralized Music exists thanks to blockchain's decentralized, secure, and transparent nature. Smart contracts and non-fungible tokens (NFTs) enable artists to directly connect, maintain ownership, and ensure the authenticity and provenance of their works. This approach not only facilitates novel artistic collaborations and distribution methods but also challenges traditional notions of agency, inviting a reevaluation of creative practices in the digital realm. Decentralized Music represents a shift toward a more equitable and innovative musical ecosystem, leveraging blockchain to expand the possibilities of musical expression and collaboration."
-	},
-	{
-		"term": "Digital Humanities",
-		"definition": "Digital humanities is an interdisciplinary domain that merges digital technologies with the diverse fields of the humanities, such as literature, history, arts, philosophy, and cultural studies. It utilizes computational techniques for the analysis, synthesis, and presentation of humanistic data, enabling activities like digital archiving, database creation for academic research, and visual mapping of cultural and historical trends. The objective of digital humanities is to enhance conventional humanities practices, making research more accessible, collaborative, and analytically profound. It also critically reevaluates and broadens the theoretical frameworks of humanities scholarship by incorporating digital advancements, prompting scholars to investigate new methods for generating, sharing, and interpreting the wealth of humanistic knowledge."
-	},
-	{
-		"term": "Digital Scarcity",
-		"definition": "Digital scarcity is the practice of deliberately limiting the availability of digital assets to create rarity and uniqueness in a realm where duplication is typically effortless and infinite. This principle plays a pivotal role in the blockchain and cryptocurrency sectors, especially evident in non-fungible tokens (NFTs), where uniqueness is guaranteed through cryptographic techniques. The assignment of unique codes or the issuance of limited editions elevates the value of digital artworks, collectibles, and virtual items, akin to the scarcity found in physical assets. This concept disrupts conventional views on digital value and scarcity, fostering innovative ownership, exchange, and valuation methods for digital content."
-	},
-	{
-		"term": "Distributed Database",
-		"definition": "A distributed database is a database configuration where data is stored across various locations or nodes instead of a single central site. This structure enables users to access and manage data from multiple points within a network, improving the system's dependability, availability, and operational efficiency. Designed to facilitate data sharing across numerous computers, distributed databases ensure continuous operation, even if one node encounters issues. This setup is crucial for decentralized systems like blockchain, supporting data security, integrity, and consensus without needing a central overseeing authority. It enhances system scalability and offers robust protection against data loss or failures, making it a key component in modern, resilient database architectures."
-	},
-	{
-		"term": "Double-spending problem",
-		"definition": "The double-spending problem is a digital currency issue where the same funds can be spent more than once. This challenge arises because digital information can be easily replicated. Blockchain technology, as used in cryptocurrencies, solves this problem by ensuring each transaction is uniquely recorded in a way that prevents duplication."
-	},
-	{
-		"term": "Eco-friendly Consensus Methods (Proof of Stake)",
-		"definition": "Eco-friendly consensus methods, such as Proof of Stake (PoS), are approaches used in blockchain technology to validate transactions and maintain network security with minimal environmental impact. These methods focus on reducing the need for extensive computational work and energy consumption that characterize traditional Proof of Work (PoW) systems. In PoS, the right to validate transactions and create new blocks is granted to participants based on the quantity of cryptocurrency they agree to lock up as security, or stake. This system not only encourages less energy use but also aims to improve network scalability and security. As a result, Proof of Stake and similar methods are gaining traction among blockchain projects looking to be more environmentally friendly and efficient."
-	},
-	{
-		"term": "Ethereum blockchain",
-		"definition": "Ethereum blockchain is a decentralized platform known for its smart contract functionality. It allows developers to build and deploy decentralized applications (dApps) and use its native cryptocurrency, Ether (ETH), for transactions. Ethereum's blockchain is programmable, enabling complex agreements and automated transactions without intermediaries."
-	},
-	{
-		"term": "Feature Engineering (in Machine Learning)",
-		"definition": "Feature engineering is the technique of transforming raw data into structured, relevant variables that better inform machine learning models. It involves selecting the most informative attributes, creating new variables from existing data, and modifying or removing data points to enhance model accuracy and efficiency. This step is critical in the development of predictive models, as it directly impacts their ability to learn from the data and make accurate predictions."
-	},
-	{
-		"term": "Fractional Ownership",
-		"definition": "Fractional ownership is a model where multiple parties can share and divide ownership of a high-value asset, such as real estate, artwork, or digital assets like NFTs. This approach allows individuals to own a part of the asset, making it more accessible and affordable to invest in expensive items. In the context of digital assets and blockchain, fractional ownership is facilitated through smart contracts, enabling people to own fractions of a unique digital item, democratizing access to investments and ownership in the digital and physical world."
-	},
-	{
-		"term": "Fungible Token",
-		"definition": "A fungible token is a type of digital asset that is interchangeable with others of the same type, meaning each token has the same value and properties as another identical token. This makes them ideal for use as a medium of exchange or a store of value, similar to traditional currencies (for instance, 1 USD equals 1 USD). Examples include cryptocurrencies like Bitcoin and Ether."
-	},
-	{
-		"term": "Generative Artificial Intelligence",
-		"definition": "Generative AI refers to artificial intelligence algorithms designed to create new content, including text, images, audio, and video, by learning patterns and features from existing data. These AI models can generate original, creative outputs that mimic human-like creativity."
-	},
-	{
-		"term": "Generative Art",
-		"definition": "Generative art is a creative practice where artists use autonomous systems, such as algorithms, to generate artwork. These systems can include computer programs, mathematical formulas, or rules-based processes, which determine the outcome of the art piece, often resulting in works that are unpredictable or infinitely variable. The artist's role shifts from creating a singular work to designing the process that generates the art, exploring the interplay between control and chance."
-	},
-	{
-		"term": "Governance Tokens",
-		"definition": "Governance tokens are digital assets in blockchain platforms that grant holders voting rights on decisions within a decentralized project or organization. These tokens are used to democratize decision-making processes, allowing token holders to influence the direction and policies of the project, such as protocol updates or resource allocation. Governance tokens embody the principle of distributed control, enabling a community-led approach to management and changes within blockchain ecosystems."
-	},
-	{
-		"term": "Hyperobjects (Morton)",
-		"definition": "The concept of hyperobjects was introduced by philosopher Timothy Morton, referring to vast, intangible entities that are so large and complex that they transcend specific locations, times, and understandings. Examples of hyperobjects include climate change, nuclear materials, or the internet. They are characterized by their omnipresence across time and space, affecting all aspects of life while being difficult to grasp fully or address through traditional means. Hyperobjects challenge human perception and societal structures, forcing a reevaluation of our interaction with the world and highlighting the interconnectedness of all things."
-	},
-	{
-		"term": "Hypermusic (de Assis)",
-		"definition": "Hypermusic, as developed by Paulo de Assis, is an expanded concept of music that incorporates a multimodal array of elements beyond mere auditory experiences. Drawing from Timothy Morton's concept of hyperobjects - entities vastly distributed in time and space - it includes not just sound but also texts, images, ideas, and cultural references, forming a complex web that mirrors the interconnected and relational nature of the contemporary musical world."
-	},
-	{
-		"term": "Interoperability (Blockchain)",
-		"definition": "Blockchain interoperability refers to the ability of different blockchain systems to communicate, share information, and conduct transactions with each other seamlessly. This allows for the exchange of data and assets across various blockchain networks, enabling them to work together in a coordinated and integrated manner."
-	},
-	{
-		"term": "Intra-actions (Barad)",
-		"definition": "Intra-actions, a term coined by American feminist theorist and physicist Karen Barad, redefines the traditional notion of interactions. Unlike interactions that presuppose separate entities coming together, intra-actions suggest that entities emerge through their relations, emphasizing that distinctions between objects and their agencies are not pre-established but rather are co-constituted. This concept challenges conventional metaphysics of individualism, proposing a more entangled approach to understanding phenomena, where the boundaries and properties of things materialize within the phenomenon itself, reshaping how cause and effect, agency, and existence are viewed."
-	},
-	{
-		"term": "Large Language Model (LLM)",
-		"definition": "A Large Language Model (LLM) is an advanced AI system designed to understand, generate, and interact with human language at scale. Built using deep learning techniques, LLMs analyze vast amounts of text data to learn language patterns, grammar, and context, enabling them to produce text that mimics human writing or speech. These models are used in various applications, including chatbots, translation services, content creation, and more, offering nuanced and contextually relevant responses or content based on the input they receive."
-	},
-	{
-		"term": "Live Coding",
-		"definition": "Live Coding is a performance art and technique where artists write and modify code in real time to create music, visuals, or both, often in front of an audience. This practice emphasizes improvisation and interaction, blurring the lines between coding, composition, and execution. It involves various programming languages and environments, showcasing the creative process as part of the performance. Live coding not only highlights the artistic potential of coding but also fosters a dialogue between the performer, the code, and the audience, making technology an integral part of the creative expression."
-	},
-	{
-		"term": "Machine Learning",
-		"definition": "Machine Learning is a subset of artificial intelligence (AI) that enables systems to learn and improve from experience without being explicitly programmed. It involves algorithms that parse data, learn from that data, and then apply what they have learned to make informed decisions. Essentially, it is the process of teaching computers to learn patterns and structures within data, enabling them to perform tasks such as prediction, classification, and decision making based on their learning."
-	},
-	{
-		"term": "Metastability (Simondon)",
-		"definition": "Metastability, as conceptualized by Gilbert Simondon, refers to a state of dynamic equilibrium where a system maintains balance amid the potential for transformation. Thus, the system is neither completely stabilized nor completely destabilized; it exists and operates in a permanent attempt to stabilize its unstable component parts. This condition allows for the coexistence of multiple, potentially conflicting, states without defaulting to a fixed state of stability. In Simondon's philosophy, metastability is crucial for understanding processes of individuation, where entities evolve from indeterminate, pre-individual potentials to more structured forms. This concept emphasizes the importance of internal and external interactions in the emergence of new structures and forms of organization, highlighting the processual and transformative nature of being."
-	},
-	{
-		"term": "Metaverse",
-		"definition": "The Metaverse is a collective virtual shared space, created by the convergence of virtually enhanced physical reality, augmented reality (AR), and the internet. It represents a highly immersive virtual world where users interact with a computer-generated environment and other users. This concept encompasses digital spaces that are made more lifelike by the use of virtual reality (VR) or AR, suggesting a future where digital and physical realities blend, offering new spaces for interaction, economy, and entertainment."
-	},
-	{
-		"term": "MIDI Format",
-		"definition": "The MIDI Format, an acronym for Musical Instrument Digital Interface, is a technical standard that allows musical instruments, computers, and other electronic equipment to communicate, control, and synchronize with each other. It enables the sharing of musical information, such as notes, rhythms, and instrument sounds, in a digital format that can be easily manipulated and reproduced. MIDI has been fundamental in music production, composition, and live performance since its introduction in the 1980s, allowing for complex musical arrangements to be created and performed using electronic devices."
-	},
-	{
-		"term": "Micro-ontology",
-		"definition": "Micro-ontology refers to a detailed and specific framework within the broader field of ontology, focusing on the categorization and relationships of very specific concepts or entities within a narrow domain. It aims to provide precise definitions and structure to small, often complex segments of knowledge, facilitating clear understanding, communication, and processing of detailed information. Micro-ontologies are particularly useful in fields that require granular data analysis and interpretation, such as specialized areas of science, technology, and digital humanities."
-	},
-	{
-		"term": "Musical work",
-		"definition": "Traditionally, a musical work is considered a unique creation of art expressed through sound and composed by an individual or a group. It is often documented and communicated through written musical notation or recording, serving as a blueprint for performances. This definition emphasizes the work's autonomy, fixed identity, and the composer's original intent, treating the composition as a tangible, immutable object that exists independently of its performances."
-	},
-	{
-		"term": "Musical work (de Assis)",
-		"definition": "The reimagined view of a musical work, challenging its conventional boundaries, as proposed by Paulo de Assis in his book Logic of Experimentation (2018). The concept views musical work not as a fixed entity but as an ongoing process of configuration, experimentation, and re-composition. This perspective emphasizes the fluidity and transformative potential of music, advocating for a dynamic interaction between performers, listeners, and the work itself. The strikethrough of work signifies a departure from the classical paradigm of the musical work, which however is still graspable and operating in the background. The concept of musical work enables new approaches to music materials proposing an ever-changing experience shaped by creative performative acts."
-	},
-	{
-		"term": "Non-Fungible Tokens (NFTs)",
-		"definition": "Non-fungible tokens (NFTs) are uniquely identifiable data units that can store information such as a certificate of authenticity, a record of ownership of a digital asset. Unlike cryptocurrencies, each NFT has a distinct value, which makes it non-exchangeable on a one-to-one basis with other NFTs. Central to NFTs is the use of smart contracts, which automate the enforcement of agreements, including the transfer of ownership and the execution of specific conditions tied to the NFT. This technology underpins the creation, purchase, and sale of digital art, collectibles, and other unique assets, offering a new way to authenticate and transfer digital ownership securely."
-	},
-	{
-		"term": "On-Chain / Off-Chain (blockchain)",
-		"definition": "On-chain refers to transactions and data recorded directly on a blockchain, ensuring transparency and immutability. Off-chain, in contrast, denotes activities happening outside the blockchain, offering faster transactions and reduced costs. While on-chain transactions are publicly verifiable on the distributed ledger, off-chain transactions rely on other methods for validation and recording, potentially enhancing privacy and scalability. Integrating on-chain and off-chain operations can optimize blockchain networks for efficiency and performance."
-	},
-	{
-		"term": "Ontogenesis (Simondon)",
-		"definition": "Ontogenesis, often synonymous with ontogeny, describes the development and growth of an organism from the earliest stage to its mature form. This process encompasses all transformations starting from a single cell (such as a zygote) through to the formation of structures and functions within an adult organism. It includes both the physical and the biological aspects of growth, differentiation, and morphogenesis. Ontogenesis is a fundamental concept in developmental biology, illustrating how genetic and environmental factors interact to shape the life cycle of living beings. The concept has been appropriated and repurposed for science and technology by French philosopher Gilbert Simondon. His innovative approach is primarily detailed in his seminal work, Individuation in light of the notions of form and information, published in 1958. Simondon's concept of ontogenesis diverges from traditional notions by focusing on the processes and dynamics that give rise to individual entities, rather than viewing individuals as pre-determined or static entities. Simondon argues that the process of individuation is fundamental to understanding ontogenesis. Individuation is the process through which a pre-individual reality (a metastable state containing potential energy and tensions) differentiates into distinct individuals or forms. This contrasts with views that consider individuals as primary or given. This view implicitly criticizes Aristotelian hylomorphism with its clear cut separation of form and content. For Simondon, individuation is always incomplete, meaning that the individual is always in relation to the pre-individual from which it emerged and remains partly undifferentiated. Simondon's rethinking of ontogenesis has had a profound impact on philosophy, particularly in the fields of technology studies, media theory, and the philosophy of science. His work challenges us to consider the dynamic, relational, and processual nature of being, emphasizing the unfolding of potentialities into individuated forms through interaction with their environments."
-	},
-	{
-		"term": "Partial-Scores (Einarsson)",
-		"definition": "Partial-scores, as conceptualized in Einar Torfi Einarsson's chapter in Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis), represent notated or inscribed pages that are the foundational units of a novel compositional system. These artifacts, laden with musical graphics, serve as non-linear, decentralized, and multiple representations, indicating an infinite possibility of musical compositions. They emerge from a system that merges digital and physical realms, aiming to explore fluid, non-linear, and participatory musical environments. Partial-scores symbolize a departure from traditional musical notation, embracing a dynamic and ever-evolving approach to music creation and interpretation."
-	},
-	{
-		"term": "Performative Transactions (Lukawski)",
-		"definition": "Performative transactions, as defined in Adam Lukawski's chapter in Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis), are specialized artistic interactions that integrate both human creativity and AI contributions within a collaborative framework. In performative transactions, creative processes are embedded into others in contractual agreements managed by smart contracts, ensuring the seamless execution and integration of various artistic contributions. They facilitate transparent and collaborative creation, allowing artists to define the terms under which their work can be utilized by others, promoting a culture of shared innovation and artistic development without the need for centralized oversight."
-	},
-	{
-		"term": "Proof of Creative Contribution (PoCC) (Giannoutakis)",
-		"definition": "Proof of Creative Contribution (PoCC) is a blockchain protocol to validate and enhance the collaborative music composition process within decentralized frameworks. PoCC quantifies the compositional effort of contributors in a system, governed by explicit rules and managed through a consensus mechanism. This protocol ensures fairness and transparency in collaborative artistic endeavors, rewarding composers based on the community's appreciation of their segments. PoCC represents a significant step toward reimagining decentralized musicking, stimulating research, and experimentation in creative collaboration and communalization, and initiating discussions on the coordination technologies' ethics and politics in music."
-	},
-	{
-		"term": "Proof of Stake",
-		"definition": "Proof of Stake (PoS) is a consensus mechanism used by blockchain networks to validate transactions and create new blocks. Unlike Proof of Work (PoW), which requires miners to solve complex mathematical problems, PoS allows validators to participate in the consensus process based on the quantity of cryptocurrency they hold and are willing to stake as collateral. This method is considered more energy-efficient than PoW, as it does not require extensive computational work. Validators are chosen to create new blocks based on their stake, promoting security and energy efficiency in the network."
-	},
-	{
-		"term": "Proof of Work",
-		"definition": "Proof of Work (PoW) is a consensus algorithm used in various blockchain networks to validate transactions and add new blocks to the chain. In PoW, miners compete to solve complex cryptographic puzzles. The first miner to solve the puzzle gets the right to add a new block to the blockchain and is rewarded with cryptocurrency. This process requires significant computational effort and energy, ensuring security and preventing fraudulent activities by making it computationally infeasible to alter the blockchain without controlling a majority of the network's mining power."
-	},
-	{
-		"term": "Prompt / Prompting / Prompt Engineer",
-		"definition": "In the context of AI and creative technologies, prompt refers to the input given to an AI model to generate a response or output. Prompting is the process of crafting these inputs to guide the AI toward producing specific or desired results. A Prompt Engineer specializes in designing and refining prompts to optimize the AI's performance, ensuring that the generated content meets the intended criteria or purpose. This role is particularly significant in fields where AI generates text, images, or other creative outputs, requiring a deep understanding of the AI's functioning and creative problem-solving skills to achieve the best results."
-	},
-	{
-		"term": "Set Theory (music)",
-		"definition": "Musical set theory provides concepts for categorizing musical objects and describing their relationships. It applies to both tonal and atonal music across any equal temperament tuning system, highlighting the theory's flexibility. The theory deals with sets and permutations of pitches and pitch classes, which may be ordered or unordered. These can be analyzed through musical operations such as transposition, melodic inversion, and complementation. Additionally, the methods of set theory extend to rhythm analysis, showcasing its comprehensive application in music theory."
-	},
-	{
-		"term": "Smart Contracts",
-		"definition": "Smart contracts are self-executing contracts with the terms of the agreement directly written into lines of code. They utilize blockchain technology to automate the execution of contractual terms, facilitating, verifying, and enforcing contract negotiations and performances without intermediaries. Smart contracts can also imbue digital artifacts, such as digital art, with complex, self-governing behaviors, making these items programmable and capable of semi-autonomous enforcement of rules. This innovation introduces a new level of interactivity and functionality to digital objects."
-	},
-	{
-		"term": "Token",
-		"definition": "A token in the context of blockchain technology represents a unit of value issued by a project or organization. It can serve various functions, from acting as a digital asset or currency within a specific ecosystem, facilitating transactions, to representing ownership or access rights to assets or services. Tokens can be programmable, meaning they can include smart contracts that enable complex behaviors, such as automatic dividend distribution or access management. They are stored and transferred on blockchain networks, ensuring security, transparency, and immutability of transactions."
-	},
-	{
-		"term": "Transduction (Simondon)",
-		"definition": "Transduction is a concept introduced by French philosopher Gilbert Simondon. It refers to a process of energetic transfer that establishes a new dynamic structure by reorganizing and transferring information across different domains. Simondon introduces the notion of transduction to describe how individuation operates. Transduction is the fundamental operator in ontogenesis, a process by which an entity evolves from a pre-individual state to become progressively more structured and differentiated. Transduction highlights how change and development occur through internal resonances and adjustments within a system, rather than by external influence, emphasizing the dynamic interplay between potential and realization in the emergence of new forms and structures. It is a mechanism of transformation that can be applied to various levels of reality, from physical to psychic and collective."
-	},
-	{
-		"term": "Transindividual (Simondon)",
-		"definition": "The term transindividual in Simondon's philosophy refers to the process and state that transcends both individual and collective dimensions. It signifies a phase where individuals are interlinked through shared experiences, knowledge, and the collective pre-individual potentials that exist within them. This concept emphasizes the dynamic relationality and ongoing processes of individuation, where individual and collective boundaries are not fixed but are continuously formed and reformed through interactions. The transindividual highlights the interconnectedness of beings and their co-evolution within a shared milieu."
-	},
-	{
-		"term": "Transformational Theory (Lewin)",
-		"definition": "Transformational theory in music, developed by David Lewin, focuses on relationships between musical objects rather than the objects themselves. It employs mathematical groups to model musical transformations for both tonal and atonal music analysis. The theory emphasizes the process of transforming one musical object into another, such as changing a C major chord to a G major through a Dominant operation. Lewin's approach shifts from analyzing the static composition of musical objects to exploring the dynamic intervals and movements between them."
-	},
-	{
-		"term": "Turing-completeness",
-		"definition": "Turing-completeness refers to a system's ability to perform any possible calculation or solve any computational problem, given enough time and resources. It is based on the concept of a Turing machine, an abstract machine proposed by Alan Turing. This machine can, in theory, simulate any computer algorithm. A programming language or a computational system is Turing-complete if it can do everything a Turing machine can do. This means it can theoretically solve any problem that can be computationally described, assuming there are no limitations on memory or execution time."
-	},
-	{
-		"term": "Virtual and Augmented Realities",
-		"definition": "Virtual and augmented realities refer to immersive digital experiences. Virtual reality (VR) creates a completely digital environment, isolating the user from the physical world. Augmented reality (AR) overlays digital information onto the real world, enhancing but not replacing the user's perception of their surroundings. Both technologies are used in various applications, including entertainment, education, and healthcare, offering interactive and enhanced experiences by blending the digital and physical realms."
-	},
-	{
-		"term": "Virtual (computation)",
-		"definition": "In the context of computation, virtual refers to a representation or simulation of a real-world process, object, or environment on a computer system. It denotes elements that are not physically present but are made to appear or function as though they are real through software emulation or simulation. This concept is widely applied in areas like virtual reality, where immersive digital environments simulate physical presence in real or imagined worlds, and in virtual machines, where an operating system runs as if it were installed on a physical computer."
-	},
-	{
-		"term": "Virtual / Actual (Deleuze)",
-		"definition": "In Gilles Deleuze's philosophy, the virtual and the actual are two interrelated dimensions of reality. The virtual is a realm of capacities that have not yet been actualized or materially realized in the concrete world. Nonetheless, they are real in a potent and generative sense, containing all possible outcomes or forms that something might take within a given context and assemblage. The actualization process is the transition from the virtual to the actual, where these potentialities become manifested in the world as tangible entities or events. This concept challenges traditional notions of reality and potentiality, emphasizing becoming and transformation over static and perennial being."
-	},
-	{
-		"term": "Web3",
-		"definition": "Web3 represents the next phase of the internet, focusing on decentralized networks and blockchain technology. It aims to create a user-owned internet, where individuals have control over their data, identities, and transactions. Web3 leverages cryptocurrencies, decentralized finance (DeFi), and non-fungible tokens (NFTs) to facilitate peer-to-peer interactions without central authorities."
-	},
-	{
-		"term": "Web 3.0",
-		"definition": "Often confused with Web3, Web 3.0 refers to the semantic web and the evolution of web utilization and interaction. It emphasizes machine-readable information and data connectivity through technologies like AI and natural language processing, aiming to make the internet more intelligent and intuitive in understanding human requests."
-	}
-
+    {
+      "term": "Agency (human, non-human, posthuman)",
+      "definition": "Agency denotes the ability of individuals or entities - be they human, non-human, or posthuman - to operate autonomously and make independent choices. Within the human scope, it highlights the capability of individuals to impact and shape their surroundings. Non-human agency extends this concept to animals, plants, or even inanimate objects, recognizing their ability to cause effects in the world. Posthuman agency expands further to include technological or artificial intelligences, suggesting that future entities may possess the ability to make decisions and impact their surroundings beyond traditional biological constraints."
+    },
+    {
+      "term": "Assemblage",
+      "definition": "The concept of assemblage within the context of artistic and philosophical discourse is complex and multifaceted. Originating from the work of Gilles Deleuze and Felix Guattari, this term derives from the English translation of their concept of agencement. This French term refers to processes of grouping, arranging, organizing, and fitting together heterogeneous materials, emphasizing processuality rather than stabilized collections or material arrangements. It is important to note that the concept critically differs from the French term assemblage, which implies stabilized arrangements of different component parts. Assemblages are dynamic entities that fluctuate and change over time. They can be understood as complex constellations of objects, bodies, expressions, codes, qualities, and territories that come together under specific conditions and for varying periods. Therefore, assemblages are always in a state of construction and reconstruction, operating through processes of de- and reterritorialization according to intensive coding processes. These processes repurpose objects and desires and can be triggered by both human and non-human agents. This understanding of assemblages is crucial for appreciating their application in various fields, including art, social theory, and philosophy, highlighting the fluid and ever-changing nature of relationships among disparate components within a given assemblage."
+    },
+    {
+      "term": "Artificial Intelligence (AI)",
+      "definition": "Artificial intelligence (AI) is a term coined in the 1950s, which has been applied to a range of different technologies. In its broadest sense, AI refers to a computer program that can perform tasks typically requiring human intelligence. These tasks include learning, problem-solving, decision-making, understanding natural language, and audio-visual perception. AI technology ranges from simple algorithms capable of solving specific tasks to complex machine learning and deep learning systems that can learn from data, adapt to new situations, and perform multifaceted functions."
+    },
+    {
+      "term": "Blockchain",
+      "definition": "Blockchain is a system for recording transactions or data across a network of computers in a way that ensures the security, transparency, and immutability of the data. Each record, grouped into blocks, is linked sequentially to previous blocks, forming a chain. This chain is stored across multiple computers making the blockchain secure, ensuring no single entity can alter the record without consensus of the network. Blockchain's key features include its resistance to data modification, its ability to provide a transparent transaction history, and its potential to eliminate the need for trusted third parties in many processes. This technology underpins cryptocurrencies like Bitcoin, but its applications extend to various fields such as supply chain management, voting systems, and secure healthcare data management."
+    },
+    {
+      "term": "ChatGPT",
+      "definition": "ChatGPT is an advanced artificial intelligence program developed by OpenAI that specializes in generating human-like text responses based on the input it receives. GPT stands for Generative Pre-trained Transformer. The Generative part of GPT indicates its ability to create text, Pre-trained signifies that it has been initially trained on a large dataset before being fine-tuned for specific tasks, and Transformer refers to the deep learning model architecture it uses, which is effective for processing and generating natural language. Models used by ChatGPT belong to a broad category of Large Language Models that aim to facilitate natural and intuitive interaction between humans and computers. These models are trained on a diverse dataset of text from the internet, allowing them to generate responses that can mimic human writing styles across various subjects and contexts. ChatGPT can perform a wide range of tasks, from answering questions and participating in discussions, writing essays and composing poetry, to writing usable computer code."
+    },
+    {
+      "term": "Creative Economy",
+      "definition": "The creative economy, as discussed in the context of Web3 and blockchain technology in music, encompasses the intersection of art, culture, technology, and economics, leveraging innovations like non-fungible tokens (NFTs) and blockchain to redefine value creation and exchange in the creative sectors. This economy transcends traditional financial metrics, incorporating social, environmental, and experiential values to assess the broader impact of creative works and their distribution. Through the lens of Web3, the creative economy not only includes the monetary value generated by artists and creative works but also emphasizes the importance of social equity, environmental sustainability, and the unique experiences that creative content offers. This approach challenges conventional value systems, advocating for a more holistic understanding of worth in the creative industries, from music to art and beyond, facilitated by the decentralized and transparent nature of blockchain technology."
+    },
+    {
+      "term": "Cryptocurrencies (e.g., Bitcoin, Ether)",
+      "definition": "Cryptocurrencies are digital or virtual currencies that use cryptography for security and operate on decentralized networks based on blockchain technology. Bitcoin and Ether are prominent examples, serving as digital money that facilitates secure, transparent, and peer-to-peer transactions without the need for central authorities like banks. Cryptocurrencies can be used for a wide range of applications, from simple transfers of value to complex financial contracts, thanks to the programmable nature of some platforms like Ethereum. They represent a new form of asset and payment system, aiming to make financial transactions more accessible, efficient, and resistant to censorship."
+    },
+    {
+      "term": "Cybernetics",
+      "definition": "Cybernetics is a field of study that explores the systems of control and communication in living beings and machines. It focuses on how systems self-regulate through feedback loops and how they can be controlled or made more efficient. Originating in the mid-20th century, cybernetics applies across various disciplines, including biology, engineering, and computer science, to understand and enhance the functioning of complex systems. It investigates the structure, constraints, and possibilities of systems that process information and respond to their environments, aiming to uncover universal principles of organization and adaptation applicable to both technological and biological systems."
+    },
+    {
+      "term": "DAOs (Decentralized Autonomous Organizations)",
+      "definition": "DAOs are blockchain-based entities that operate without centralized control, governed by rules encoded as smart contracts. These digital organizations are run by a collective of members who make decisions in a democratic fashion, often through token-based voting mechanisms. DAOs aim to democratize business operations and decision-making processes, enabling transparent, efficient, and secure collaboration among stakeholders. They are used for a variety of purposes, including managing collective investments, operating decentralized applications (dApps), and organizing community projects. DAOs represent a shift toward a more open and participatory model of organizational governance and resource management."
+    },
+    {
+      "term": "Decentralization",
+      "definition": "Decentralization refers to the distribution of power, authority, or resources away from a central location or governing body. In the context of technology, particularly blockchain and Web3, decentralization involves spreading out the control and management of networks, applications, and data across multiple nodes or participants to reduce reliance on a single point of failure or control. This approach enhances security, promotes transparency, and fosters greater user participation in governance. Decentralization challenges traditional centralized systems by enabling more democratic and equitable decision-making processes and facilitating peer-to-peer interactions without intermediaries."
+    },
+    {
+      "term": "Decentralized Creative Networks (Lukawski)",
+      "definition": "Decentralized creative networks, introduced by Adam Lukawski in his chapter in Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis), are envisioned as blockchain-based post-human social networks where artists and AI agents collaborate to develop and exchange composable artistic processes. These networks enable transparent and interoperable contributions, allowing artists to build upon each other's work for various artistic endeavors, such as composing music or generating digital art."
+    },
+    {
+      "term": "Decentralized Music",
+      "definition": "Decentralized Music is a term manufactured for the title of Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis) to propose an overarching conceptual and philosophical rethinking of musical creation, distribution, and ownership through technological management of digital musical interactions, processes, and networks without central authorities. This approach encourages viewing music as a participatory and collaborative art form, fostering direct connections within a community-driven ecosystem. In its various forms and notions, Decentralized Music exists thanks to blockchain's decentralized, secure, and transparent nature. Smart contracts and non-fungible tokens (NFTs) enable artists to directly connect, maintain ownership, and ensure the authenticity and provenance of their works. This approach not only facilitates novel artistic collaborations and distribution methods but also challenges traditional notions of agency, inviting a reevaluation of creative practices in the digital realm. Decentralized Music represents a shift toward a more equitable and innovative musical ecosystem, leveraging blockchain to expand the possibilities of musical expression and collaboration."
+    },
+    {
+      "term": "Digital Humanities",
+      "definition": "Digital humanities is an interdisciplinary domain that merges digital technologies with the diverse fields of the humanities, such as literature, history, arts, philosophy, and cultural studies. It utilizes computational techniques for the analysis, synthesis, and presentation of humanistic data, enabling activities like digital archiving, database creation for academic research, and visual mapping of cultural and historical trends. The objective of digital humanities is to enhance conventional humanities practices, making research more accessible, collaborative, and analytically profound. It also critically reevaluates and broadens the theoretical frameworks of humanities scholarship by incorporating digital advancements, prompting scholars to investigate new methods for generating, sharing, and interpreting the wealth of humanistic knowledge."
+    },
+    {
+      "term": "Digital Scarcity",
+      "definition": "Digital scarcity is the practice of deliberately limiting the availability of digital assets to create rarity and uniqueness in a realm where duplication is typically effortless and infinite. This principle plays a pivotal role in the blockchain and cryptocurrency sectors, especially evident in non-fungible tokens (NFTs), where uniqueness is guaranteed through cryptographic techniques. The assignment of unique codes or the issuance of limited editions elevates the value of digital artworks, collectibles, and virtual items, akin to the scarcity found in physical assets. This concept disrupts conventional views on digital value and scarcity, fostering innovative ownership, exchange, and valuation methods for digital content."
+    },
+    {
+      "term": "Distributed Database",
+      "definition": "A distributed database is a database configuration where data is stored across various locations or nodes instead of a single central site. This structure enables users to access and manage data from multiple points within a network, improving the system's dependability, availability, and operational efficiency. Designed to facilitate data sharing across numerous computers, distributed databases ensure continuous operation, even if one node encounters issues. This setup is crucial for decentralized systems like blockchain, supporting data security, integrity, and consensus without needing a central overseeing authority. It enhances system scalability and offers robust protection against data loss or failures, making it a key component in modern, resilient database architectures."
+    },
+    {
+      "term": "Double-spending problem",
+      "definition": "The double-spending problem is a digital currency issue where the same funds can be spent more than once. This challenge arises because digital information can be easily replicated. Blockchain technology, as used in cryptocurrencies, solves this problem by ensuring each transaction is uniquely recorded in a way that prevents duplication."
+    },
+    {
+      "term": "Eco-friendly Consensus Methods (Proof of Stake)",
+      "definition": "Eco-friendly consensus methods, such as Proof of Stake (PoS), are approaches used in blockchain technology to validate transactions and maintain network security with minimal environmental impact. These methods focus on reducing the need for extensive computational work and energy consumption that characterize traditional Proof of Work (PoW) systems. In PoS, the right to validate transactions and create new blocks is granted to participants based on the quantity of cryptocurrency they agree to lock up as security, or stake. This system not only encourages less energy use but also aims to improve network scalability and security. As a result, Proof of Stake and similar methods are gaining traction among blockchain projects looking to be more environmentally friendly and efficient."
+    },
+    {
+      "term": "Ethereum blockchain",
+      "definition": "Ethereum blockchain is a decentralized platform known for its smart contract functionality. It allows developers to build and deploy decentralized applications (dApps) and use its native cryptocurrency, Ether (ETH), for transactions. Ethereum's blockchain is programmable, enabling complex agreements and automated transactions without intermediaries."
+    },
+    {
+      "term": "Feature Engineering (in Machine Learning)",
+      "definition": "Feature engineering is the technique of transforming raw data into structured, relevant variables that better inform machine learning models. It involves selecting the most informative attributes, creating new variables from existing data, and modifying or removing data points to enhance model accuracy and efficiency. This step is critical in the development of predictive models, as it directly impacts their ability to learn from the data and make accurate predictions."
+    },
+    {
+      "term": "Fractional Ownership",
+      "definition": "Fractional ownership is a model where multiple parties can share and divide ownership of a high-value asset, such as real estate, artwork, or digital assets like NFTs. This approach allows individuals to own a part of the asset, making it more accessible and affordable to invest in expensive items. In the context of digital assets and blockchain, fractional ownership is facilitated through smart contracts, enabling people to own fractions of a unique digital item, democratizing access to investments and ownership in the digital and physical world."
+    },
+    {
+      "term": "Fungible Token",
+      "definition": "A fungible token is a type of digital asset that is interchangeable with others of the same type, meaning each token has the same value and properties as another identical token. This makes them ideal for use as a medium of exchange or a store of value, similar to traditional currencies (for instance, 1 USD equals 1 USD). Examples include cryptocurrencies like Bitcoin and Ether."
+    },
+    {
+      "term": "Generative Artificial Intelligence",
+      "definition": "Generative AI refers to artificial intelligence algorithms designed to create new content, including text, images, audio, and video, by learning patterns and features from existing data. These AI models can generate original, creative outputs that mimic human-like creativity."
+    },
+    {
+      "term": "Generative Art",
+      "definition": "Generative art is a creative practice where artists use autonomous systems, such as algorithms, to generate artwork. These systems can include computer programs, mathematical formulas, or rules-based processes, which determine the outcome of the art piece, often resulting in works that are unpredictable or infinitely variable. The artist's role shifts from creating a singular work to designing the process that generates the art, exploring the interplay between control and chance."
+    },
+    {
+      "term": "Governance Tokens",
+      "definition": "Governance tokens are digital assets in blockchain platforms that grant holders voting rights on decisions within a decentralized project or organization. These tokens are used to democratize decision-making processes, allowing token holders to influence the direction and policies of the project, such as protocol updates or resource allocation. Governance tokens embody the principle of distributed control, enabling a community-led approach to management and changes within blockchain ecosystems."
+    },
+    {
+      "term": "Hyperobjects (Morton)",
+      "definition": "The concept of hyperobjects was introduced by philosopher Timothy Morton, referring to vast, intangible entities that are so large and complex that they transcend specific locations, times, and understandings. Examples of hyperobjects include climate change, nuclear materials, or the internet. They are characterized by their omnipresence across time and space, affecting all aspects of life while being difficult to grasp fully or address through traditional means. Hyperobjects challenge human perception and societal structures, forcing a reevaluation of our interaction with the world and highlighting the interconnectedness of all things."
+    },
+    {
+      "term": "Hypermusic (de Assis)",
+      "definition": "Hypermusic, as developed by Paulo de Assis, is an expanded concept of music that incorporates a multimodal array of elements beyond mere auditory experiences. Drawing from Timothy Morton's concept of hyperobjects - entities vastly distributed in time and space - it includes not just sound but also texts, images, ideas, and cultural references, forming a complex web that mirrors the interconnected and relational nature of the contemporary musical world."
+    },
+    {
+      "term": "Interoperability (Blockchain)",
+      "definition": "Blockchain interoperability refers to the ability of different blockchain systems to communicate, share information, and conduct transactions with each other seamlessly. This allows for the exchange of data and assets across various blockchain networks, enabling them to work together in a coordinated and integrated manner."
+    },
+    {
+      "term": "Intra-actions (Barad)",
+      "definition": "Intra-actions, a term coined by American feminist theorist and physicist Karen Barad, redefines the traditional notion of interactions. Unlike interactions that presuppose separate entities coming together, intra-actions suggest that entities emerge through their relations, emphasizing that distinctions between objects and their agencies are not pre-established but rather are co-constituted. This concept challenges conventional metaphysics of individualism, proposing a more entangled approach to understanding phenomena, where the boundaries and properties of things materialize within the phenomenon itself, reshaping how cause and effect, agency, and existence are viewed."
+    },
+    {
+      "term": "Large Language Model (LLM)",
+      "definition": "A Large Language Model (LLM) is an advanced AI system designed to understand, generate, and interact with human language at scale. Built using deep learning techniques, LLMs analyze vast amounts of text data to learn language patterns, grammar, and context, enabling them to produce text that mimics human writing or speech. These models are used in various applications, including chatbots, translation services, content creation, and more, offering nuanced and contextually relevant responses or content based on the input they receive."
+    },
+    {
+      "term": "Live Coding",
+      "definition": "Live Coding is a performance art and technique where artists write and modify code in real time to create music, visuals, or both, often in front of an audience. This practice emphasizes improvisation and interaction, blurring the lines between coding, composition, and execution. It involves various programming languages and environments, showcasing the creative process as part of the performance. Live coding not only highlights the artistic potential of coding but also fosters a dialogue between the performer, the code, and the audience, making technology an integral part of the creative expression."
+    },
+    {
+      "term": "Machine Learning",
+      "definition": "Machine Learning is a subset of artificial intelligence (AI) that enables systems to learn and improve from experience without being explicitly programmed. It involves algorithms that parse data, learn from that data, and then apply what they have learned to make informed decisions. Essentially, it is the process of teaching computers to learn patterns and structures within data, enabling them to perform tasks such as prediction, classification, and decision making based on their learning."
+    },
+    {
+      "term": "Metastability (Simondon)",
+      "definition": "Metastability, as conceptualized by Gilbert Simondon, refers to a state of dynamic equilibrium where a system maintains balance amid the potential for transformation. Thus, the system is neither completely stabilized nor completely destabilized; it exists and operates in a permanent attempt to stabilize its unstable component parts. This condition allows for the coexistence of multiple, potentially conflicting, states without defaulting to a fixed state of stability. In Simondon's philosophy, metastability is crucial for understanding processes of individuation, where entities evolve from indeterminate, pre-individual potentials to more structured forms. This concept emphasizes the importance of internal and external interactions in the emergence of new structures and forms of organization, highlighting the processual and transformative nature of being."
+    },
+    {
+      "term": "Metaverse",
+      "definition": "The Metaverse is a collective virtual shared space, created by the convergence of virtually enhanced physical reality, augmented reality (AR), and the internet. It represents a highly immersive virtual world where users interact with a computer-generated environment and other users. This concept encompasses digital spaces that are made more lifelike by the use of virtual reality (VR) or AR, suggesting a future where digital and physical realities blend, offering new spaces for interaction, economy, and entertainment."
+    },
+    {
+      "term": "MIDI Format",
+      "definition": "The MIDI Format, an acronym for Musical Instrument Digital Interface, is a technical standard that allows musical instruments, computers, and other electronic equipment to communicate, control, and synchronize with each other. It enables the sharing of musical information, such as notes, rhythms, and instrument sounds, in a digital format that can be easily manipulated and reproduced. MIDI has been fundamental in music production, composition, and live performance since its introduction in the 1980s, allowing for complex musical arrangements to be created and performed using electronic devices."
+    },
+    {
+      "term": "Micro-ontology",
+      "definition": "Micro-ontology refers to a detailed and specific framework within the broader field of ontology, focusing on the categorization and relationships of very specific concepts or entities within a narrow domain. It aims to provide precise definitions and structure to small, often complex segments of knowledge, facilitating clear understanding, communication, and processing of detailed information. Micro-ontologies are particularly useful in fields that require granular data analysis and interpretation, such as specialized areas of science, technology, and digital humanities."
+    },
+    {
+      "term": "Musical work",
+      "definition": "Traditionally, a musical work is considered a unique creation of art expressed through sound and composed by an individual or a group. It is often documented and communicated through written musical notation or recording, serving as a blueprint for performances. This definition emphasizes the work's autonomy, fixed identity, and the composer's original intent, treating the composition as a tangible, immutable object that exists independently of its performances."
+    },
+    {
+      "term": "Musical work (de Assis)",
+      "definition": "The reimagined view of a musical work, challenging its conventional boundaries, as proposed by Paulo de Assis in his book Logic of Experimentation (2018). The concept views musical work not as a fixed entity but as an ongoing process of configuration, experimentation, and re-composition. This perspective emphasizes the fluidity and transformative potential of music, advocating for a dynamic interaction between performers, listeners, and the work itself. The strikethrough of work signifies a departure from the classical paradigm of the musical work, which however is still graspable and operating in the background. The concept of musical work enables new approaches to music materials proposing an ever-changing experience shaped by creative performative acts."
+    },
+    {
+      "term": "Non-Fungible Tokens (NFTs)",
+      "definition": "Non-fungible tokens (NFTs) are uniquely identifiable data units that can store information such as a certificate of authenticity, a record of ownership of a digital asset. Unlike cryptocurrencies, each NFT has a distinct value, which makes it non-exchangeable on a one-to-one basis with other NFTs. Central to NFTs is the use of smart contracts, which automate the enforcement of agreements, including the transfer of ownership and the execution of specific conditions tied to the NFT. This technology underpins the creation, purchase, and sale of digital art, collectibles, and other unique assets, offering a new way to authenticate and transfer digital ownership securely."
+    },
+    {
+      "term": "On-Chain / Off-Chain (blockchain)",
+      "definition": "On-chain refers to transactions and data recorded directly on a blockchain, ensuring transparency and immutability. Off-chain, in contrast, denotes activities happening outside the blockchain, offering faster transactions and reduced costs. While on-chain transactions are publicly verifiable on the distributed ledger, off-chain transactions rely on other methods for validation and recording, potentially enhancing privacy and scalability. Integrating on-chain and off-chain operations can optimize blockchain networks for efficiency and performance."
+    },
+    {
+      "term": "Ontogenesis (Simondon)",
+      "definition": "Ontogenesis, often synonymous with ontogeny, describes the development and growth of an organism from the earliest stage to its mature form. This process encompasses all transformations starting from a single cell (such as a zygote) through to the formation of structures and functions within an adult organism. It includes both the physical and the biological aspects of growth, differentiation, and morphogenesis. Ontogenesis is a fundamental concept in developmental biology, illustrating how genetic and environmental factors interact to shape the life cycle of living beings. The concept has been appropriated and repurposed for science and technology by French philosopher Gilbert Simondon. His innovative approach is primarily detailed in his seminal work, Individuation in light of the notions of form and information, published in 1958. Simondon's concept of ontogenesis diverges from traditional notions by focusing on the processes and dynamics that give rise to individual entities, rather than viewing individuals as pre-determined or static entities. Simondon argues that the process of individuation is fundamental to understanding ontogenesis. Individuation is the process through which a pre-individual reality (a metastable state containing potential energy and tensions) differentiates into distinct individuals or forms. This contrasts with views that consider individuals as primary or given. This view implicitly criticizes Aristotelian hylomorphism with its clear cut separation of form and content. For Simondon, individuation is always incomplete, meaning that the individual is always in relation to the pre-individual from which it emerged and remains partly undifferentiated. Simondon's rethinking of ontogenesis has had a profound impact on philosophy, particularly in the fields of technology studies, media theory, and the philosophy of science. His work challenges us to consider the dynamic, relational, and processual nature of being, emphasizing the unfolding of potentialities into individuated forms through interaction with their environments."
+    },
+    {
+      "term": "Partial-Scores (Einarsson)",
+      "definition": "Partial-scores, as conceptualized in Einar Torfi Einarsson's chapter in Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis), represent notated or inscribed pages that are the foundational units of a novel compositional system. These artifacts, laden with musical graphics, serve as non-linear, decentralized, and multiple representations, indicating an infinite possibility of musical compositions. They emerge from a system that merges digital and physical realms, aiming to explore fluid, non-linear, and participatory musical environments. Partial-scores symbolize a departure from traditional musical notation, embracing a dynamic and ever-evolving approach to music creation and interpretation."
+    },
+    {
+      "term": "Performative Transactions (Lukawski)",
+      "definition": "Performative transactions, as defined in Adam Lukawski's chapter in Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis), are specialized artistic interactions that integrate both human creativity and AI contributions within a collaborative framework. In performative transactions, creative processes are embedded into others in contractual agreements managed by smart contracts, ensuring the seamless execution and integration of various artistic contributions. They facilitate transparent and collaborative creation, allowing artists to define the terms under which their work can be utilized by others, promoting a culture of shared innovation and artistic development without the need for centralized oversight."
+    },
+    {
+      "term": "Proof of Creative Contribution (PoCC) (Giannoutakis)",
+      "definition": "Proof of Creative Contribution (PoCC) is a blockchain protocol to validate and enhance the collaborative music composition process within decentralized frameworks. PoCC quantifies the compositional effort of contributors in a system, governed by explicit rules and managed through a consensus mechanism. This protocol ensures fairness and transparency in collaborative artistic endeavors, rewarding composers based on the community's appreciation of their segments. PoCC represents a significant step toward reimagining decentralized musicking, stimulating research, and experimentation in creative collaboration and communalization, and initiating discussions on the coordination technologies' ethics and politics in music."
+    },
+    {
+      "term": "Proof of Stake",
+      "definition": "Proof of Stake (PoS) is a consensus mechanism used by blockchain networks to validate transactions and create new blocks. Unlike Proof of Work (PoW), which requires miners to solve complex mathematical problems, PoS allows validators to participate in the consensus process based on the quantity of cryptocurrency they hold and are willing to stake as collateral. This method is considered more energy-efficient than PoW, as it does not require extensive computational work. Validators are chosen to create new blocks based on their stake, promoting security and energy efficiency in the network."
+    },
+    {
+      "term": "Proof of Work",
+      "definition": "Proof of Work (PoW) is a consensus algorithm used in various blockchain networks to validate transactions and add new blocks to the chain. In PoW, miners compete to solve complex cryptographic puzzles. The first miner to solve the puzzle gets the right to add a new block to the blockchain and is rewarded with cryptocurrency. This process requires significant computational effort and energy, ensuring security and preventing fraudulent activities by making it computationally infeasible to alter the blockchain without controlling a majority of the network's mining power."
+    },
+    {
+      "term": "Prompt / Prompting / Prompt Engineer",
+      "definition": "In the context of AI and creative technologies, prompt refers to the input given to an AI model to generate a response or output. Prompting is the process of crafting these inputs to guide the AI toward producing specific or desired results. A Prompt Engineer specializes in designing and refining prompts to optimize the AI's performance, ensuring that the generated content meets the intended criteria or purpose. This role is particularly significant in fields where AI generates text, images, or other creative outputs, requiring a deep understanding of the AI's functioning and creative problem-solving skills to achieve the best results."
+    },
+    {
+      "term": "Set Theory (music)",
+      "definition": "Musical set theory provides concepts for categorizing musical objects and describing their relationships. It applies to both tonal and atonal music across any equal temperament tuning system, highlighting the theory's flexibility. The theory deals with sets and permutations of pitches and pitch classes, which may be ordered or unordered. These can be analyzed through musical operations such as transposition, melodic inversion, and complementation. Additionally, the methods of set theory extend to rhythm analysis, showcasing its comprehensive application in music theory."
+    },
+    {
+      "term": "Smart Contracts",
+      "definition": "Smart contracts are self-executing contracts with the terms of the agreement directly written into lines of code. They utilize blockchain technology to automate the execution of contractual terms, facilitating, verifying, and enforcing contract negotiations and performances without intermediaries. Smart contracts can also imbue digital artifacts, such as digital art, with complex, self-governing behaviors, making these items programmable and capable of semi-autonomous enforcement of rules. This innovation introduces a new level of interactivity and functionality to digital objects."
+    },
+    {
+      "term": "Token",
+      "definition": "A token in the context of blockchain technology represents a unit of value issued by a project or organization. It can serve various functions, from acting as a digital asset or currency within a specific ecosystem, facilitating transactions, to representing ownership or access rights to assets or services. Tokens can be programmable, meaning they can include smart contracts that enable complex behaviors, such as automatic dividend distribution or access management. They are stored and transferred on blockchain networks, ensuring security, transparency, and immutability of transactions."
+    },
+    {
+      "term": "Transduction (Simondon)",
+      "definition": "Transduction is a concept introduced by French philosopher Gilbert Simondon. It refers to a process of energetic transfer that establishes a new dynamic structure by reorganizing and transferring information across different domains. Simondon introduces the notion of transduction to describe how individuation operates. Transduction is the fundamental operator in ontogenesis, a process by which an entity evolves from a pre-individual state to become progressively more structured and differentiated. Transduction highlights how change and development occur through internal resonances and adjustments within a system, rather than by external influence, emphasizing the dynamic interplay between potential and realization in the emergence of new forms and structures. It is a mechanism of transformation that can be applied to various levels of reality, from physical to psychic and collective."
+    },
+    {
+      "term": "Transindividual (Simondon)",
+      "definition": "The term transindividual in Simondon's philosophy refers to the process and state that transcends both individual and collective dimensions. It signifies a phase where individuals are interlinked through shared experiences, knowledge, and the collective pre-individual potentials that exist within them. This concept emphasizes the dynamic relationality and ongoing processes of individuation, where individual and collective boundaries are not fixed but are continuously formed and reformed through interactions. The transindividual highlights the interconnectedness of beings and their co-evolution within a shared milieu."
+    },
+    {
+      "term": "Transformational Theory (Lewin)",
+      "definition": "Transformational theory in music, developed by David Lewin, focuses on relationships between musical objects rather than the objects themselves. It employs mathematical groups to model musical transformations for both tonal and atonal music analysis. The theory emphasizes the process of transforming one musical object into another, such as changing a C major chord to a G major through a Dominant operation. Lewin's approach shifts from analyzing the static composition of musical objects to exploring the dynamic intervals and movements between them."
+    },
+    {
+      "term": "Turing-completeness",
+      "definition": "Turing-completeness refers to a system's ability to perform any possible calculation or solve any computational problem, given enough time and resources. It is based on the concept of a Turing machine, an abstract machine proposed by Alan Turing. This machine can, in theory, simulate any computer algorithm. A programming language or a computational system is Turing-complete if it can do everything a Turing machine can do. This means it can theoretically solve any problem that can be computationally described, assuming there are no limitations on memory or execution time."
+    },
+    {
+      "term": "Virtual and Augmented Realities",
+      "definition": "Virtual and augmented realities refer to immersive digital experiences. Virtual reality (VR) creates a completely digital environment, isolating the user from the physical world. Augmented reality (AR) overlays digital information onto the real world, enhancing but not replacing the user's perception of their surroundings. Both technologies are used in various applications, including entertainment, education, and healthcare, offering interactive and enhanced experiences by blending the digital and physical realms."
+    },
+    {
+      "term": "Virtual (computation)",
+      "definition": "In the context of computation, virtual refers to a representation or simulation of a real-world process, object, or environment on a computer system. It denotes elements that are not physically present but are made to appear or function as though they are real through software emulation or simulation. This concept is widely applied in areas like virtual reality, where immersive digital environments simulate physical presence in real or imagined worlds, and in virtual machines, where an operating system runs as if it were installed on a physical computer."
+    },
+    {
+      "term": "Virtual / Actual (Deleuze)",
+      "definition": "In Gilles Deleuze's philosophy, the virtual and the actual are two interrelated dimensions of reality. The virtual is a realm of capacities that have not yet been actualized or materially realized in the concrete world. Nonetheless, they are real in a potent and generative sense, containing all possible outcomes or forms that something might take within a given context and assemblage. The actualization process is the transition from the virtual to the actual, where these potentialities become manifested in the world as tangible entities or events. This concept challenges traditional notions of reality and potentiality, emphasizing becoming and transformation over static and perennial being."
+    },
+    {
+      "term": "Web3",
+      "definition": "Web3 represents the next phase of the internet, focusing on decentralized networks and blockchain technology. It aims to create a user-owned internet, where individuals have control over their data, identities, and transactions. Web3 leverages cryptocurrencies, decentralized finance (DeFi), and non-fungible tokens (NFTs) to facilitate peer-to-peer interactions without central authorities."
+    },
+    {
+      "term": "Web 3.0",
+      "definition": "Often confused with Web3, Web 3.0 refers to the semantic web and the evolution of web utilization and interaction. It emphasizes machine-readable information and data connectivity through technologies like AI and natural language processing, aiming to make the internet more intelligent and intuitive in understanding human requests."
+    },
+    {
+      "term": "Test",
+      "definition": "Test 1"
+    }
   ]
 }
