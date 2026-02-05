@@ -79,6 +79,57 @@
     };
   });
 
+  onMount(() => {
+    if (typeof window === "undefined") return;
+    const sections = Array.from(document.querySelectorAll("section[data-section]"));
+    if (!sections.length) return;
+
+    let snapTimeout;
+    let snapping = false;
+
+    const snapToNearest = () => {
+      const current = window.scrollY;
+      const research = document.getElementById("research-strands");
+      const researchTop = research ? research.offsetTop : Number.POSITIVE_INFINITY;
+      if (current >= researchTop - 2) return;
+
+      const snapTargets = sections.filter(
+        (section) => section.offsetTop < researchTop + 1
+      );
+      if (!snapTargets.length) return;
+
+      let closest = snapTargets[0];
+      let closestDist = Math.abs(snapTargets[0].offsetTop - current);
+      snapTargets.forEach((section) => {
+        const dist = Math.abs(section.offsetTop - current);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closest = section;
+        }
+      });
+      snapping = true;
+      const offset = getMobileOffset();
+      const targetTop = Math.max(0, closest.offsetTop - offset);
+      window.scrollTo({ top: targetTop, behavior: "smooth" });
+      window.setTimeout(() => {
+        snapping = false;
+      }, 450);
+    };
+
+    const handleSnapScroll = () => {
+      if (snapping) return;
+      window.clearTimeout(snapTimeout);
+      snapTimeout = window.setTimeout(snapToNearest, 120);
+    };
+
+    window.addEventListener("scroll", handleSnapScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleSnapScroll);
+      window.clearTimeout(snapTimeout);
+    };
+  });
+
 
   onMount(() => {
     if (typeof window === "undefined") return;
