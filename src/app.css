@@ -436,7 +436,39 @@ body::after {
 }
 
 .modal-panel.anim-surface {
-	overflow: auto;
+	overflow: visible;
+	overflow-x: hidden;
+}
+
+.modal-backdrop,
+.modal-panel {
+	overflow-x: hidden;
+}
+
+.modal-panel .person-card {
+	width: 100%;
+	max-width: 100%;
+}
+
+.modal-panel .person-card.anim-surface {
+	overflow: hidden;
+}
+
+.modal-panel .person-card .info,
+.modal-panel .person-card .bio {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.modal-panel .person-card .tags {
+	min-width: 0;
+}
+
+.modal-panel .person-card .tags span {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	word-break: break-word;
 }
 
 .anim-surface::before,

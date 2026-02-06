@@ -173,17 +173,23 @@
     position: fixed;
     inset: 0;
     z-index: 1400;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
     padding: clamp(18px, 4vw, 48px);
     background: rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(2px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
   }
 
   .modal-panel {
     width: min(920px, 90vw);
-    max-height: 90vh;
-    overflow: auto;
+    max-height: none;
+    overflow: visible;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
     padding: clamp(18px, 3vw, 28px);
     display: flex;
     flex-direction: column;
@@ -215,8 +221,18 @@
       align-self: center;
     }
 
-    :global(.modal-panel) {
-      -webkit-overflow-scrolling: touch;
+    .modal-backdrop {
+      align-items: flex-start;
+    }
+
+    .modal-panel {
+      max-height: none;
+      overflow: visible;
+    }
+
+    .modal-panel.anim-surface {
+      max-height: none;
+      overflow: visible;
     }
   }
 </style>
