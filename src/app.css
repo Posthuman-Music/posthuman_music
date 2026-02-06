@@ -309,6 +309,11 @@ body {
 	background-image: none;
 	position: relative;
 	overscroll-behavior: none;
+	overflow-x: hidden;
+}
+
+html {
+	overflow-x: hidden;
 }
 
 .skip-link {
