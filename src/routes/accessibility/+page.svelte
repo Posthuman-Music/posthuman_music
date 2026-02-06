@@ -13,11 +13,7 @@
   </p>
   <p>
     If you experience any difficulty accessing content on this website, please
-    contact us at
-    <a class="accessibility-link" href="mailto:paulo.deassis@orpheusinstituut.be"
-      >paulo.deassis@orpheusinstituut.be</a
-    >
-    and we will respond as soon as possible.
+    contact us and we will respond as soon as possible.
   </p>
 </section>
 
