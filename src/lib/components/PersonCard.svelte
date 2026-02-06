@@ -1,9 +1,10 @@
 <script>
   let { person, layout = "standard" } = $props();
   const displayName = $derived.by(() => person.displayName ?? person.name);
-  const displayBio = $derived.by(() => person.displayBio ?? person.bio);
-  const displayPhoto = $derived.by(() => person.displayPhoto ?? person.photo);
-  const displayFocus = $derived.by(() => person.displayFocus ?? person.focus);
+	const displayBio = $derived.by(() => person.displayBio ?? person.bio);
+	const displayPhoto = $derived.by(() => person.displayPhoto ?? person.photo);
+	const displayFocus = $derived.by(() => person.displayFocus ?? person.focus);
+	const displayPhotoPosition = $derived.by(() => person.photoPosition ?? 'center');
   const initials = $derived.by(() =>
     (person.displayInitials ?? displayName)
       .split(" ")
@@ -20,8 +21,8 @@
   class:advisory={layout === "advisory"}
 >
   <div class="portrait">
-    {#if displayPhoto}
-      <img src={displayPhoto} alt={displayName} />
+		{#if displayPhoto}
+			<img src={displayPhoto} alt={displayName} style:object-position={displayPhotoPosition} />
     {:else}
       <div class="placeholder" aria-hidden="true">{initials}</div>
     {/if}
@@ -185,9 +186,6 @@
       align-self: center;
     }
 
-    .portrait img {
-      object-position: center top;
-    }
 
     .info {
       width: 100%;
