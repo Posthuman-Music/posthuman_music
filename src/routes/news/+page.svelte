@@ -6,7 +6,6 @@
   const perPage = 10;
 
   const newsItems = $derived.by(() => newsData.items ?? newsData ?? []);
-  const imageLayouts = $state({});
 
   const sortedItems = $derived.by(() => {
     return [...newsItems].sort(
@@ -61,30 +60,12 @@
     return `/images/news/${path.replace(/^\/+/, "")}`;
   };
 
-  const detectLayout = (src) => {
-    if (typeof window === "undefined" || !src) return;
-    if (imageLayouts[src]) return;
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      const ratio = img.naturalWidth / img.naturalHeight;
-      imageLayouts[src] = ratio <= 1.15 ? "split" : "stack";
-    };
-    img.src = src;
-  };
 
   $effect(() => {
     activeTag;
     pageIndex = 1;
   });
 
-  $effect(() => {
-    if (typeof window === "undefined") return;
-    filteredItems.forEach((item) => {
-      if (!item.image) return;
-      detectLayout(resolveImage(item.image));
-    });
-  });
 </script>
 
 <section class="container news-panel section-box anim-surface">
@@ -111,11 +92,7 @@
     <div class="news-list">
       {#each pagedItems as item (item.title)}
         {@const imageSrc = resolveImage(item.image)}
-        <article
-          class="news-card anim-surface anim-static"
-          class:split={imageSrc && imageLayouts[imageSrc] === "split"}
-          class:stack={!imageSrc || imageLayouts[imageSrc] !== "split"}
-        >
+        <article class="news-card anim-surface anim-static">
           {#if item.image}
             <div class="news-media">
               <img
@@ -219,13 +196,6 @@
     display: grid;
     gap: 16px;
     width: 100%;
-  }
-
-  .news-card.stack {
-    grid-template-columns: 1fr;
-  }
-
-  .news-card.split {
     grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.6fr);
     align-items: start;
   }
@@ -238,17 +208,9 @@
     width: 100%;
     height: auto;
     max-height: 360px;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 4px;
     background: var(--panel-fill);
-  }
-
-  .news-card.stack .news-image {
-    height: clamp(180px, 28vw, 360px);
-  }
-
-  .news-card.split .news-image {
-    max-height: 320px;
   }
 
   .news-body {
@@ -317,8 +279,9 @@
   }
 
   @media (max-width: 900px) {
-    .news-card.split {
-      grid-template-columns: 1fr;
+    .news-card {
+      grid-template-columns: minmax(140px, 0.9fr) minmax(180px, 1.4fr);
+      gap: 12px;
     }
   }
 </style>
