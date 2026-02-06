@@ -44,6 +44,7 @@
     max-width: var(--max-width);
     min-height: 100vh;
     justify-content: center;
+    color: #000000;
   }
 
   .ethics-hero .subtitle {
@@ -54,11 +55,11 @@
     display: grid;
     gap: 18px;
     padding: 0;
-    color: var(--panel-text);
+    color: #000000;
   }
 
   .intro-text p {
     font-size: 1.3rem;
-    color: var(--panel-muted);
+    color: #000000;
   }
 </style>

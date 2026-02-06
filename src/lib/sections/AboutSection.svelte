@@ -37,6 +37,7 @@
     justify-content: center;
     background: var(--page-bg);
     background-image: none;
+    color: #000000;
   }
 
   .about-panel::before,
@@ -56,7 +57,7 @@
 
   .intro-text p {
     font-size: 1.3rem;
-    color: var(--panel-muted);
+    color: #000000;
   }
 
   .intro-text .grant-note {

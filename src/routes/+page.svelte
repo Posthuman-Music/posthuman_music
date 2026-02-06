@@ -70,6 +70,12 @@
 
     const handleWheel = (event) => {
       if (autoScrolled) return;
+      const offset = getMobileOffset();
+      const aboutTop = Math.max(0, about.offsetTop - offset);
+      if (window.scrollY >= aboutTop - 2) {
+        autoScrolled = true;
+        return;
+      }
       if (Date.now() < navScrollUntil) return;
       if (navScrollTarget === "home") return;
       if (window.scrollY > 2) {
@@ -84,6 +90,12 @@
 
     const handleScroll = () => {
       if (autoScrolled) return;
+      const offset = getMobileOffset();
+      const aboutTop = Math.max(0, about.offsetTop - offset);
+      if (window.scrollY >= aboutTop - 2) {
+        autoScrolled = true;
+        return;
+      }
       if (Date.now() < navScrollUntil) return;
       if (navScrollTarget === "home") return;
       if (window.scrollY > 4) {
@@ -114,7 +126,7 @@
       const current = window.scrollY;
       const research = document.getElementById("research-strands");
       const researchTop = research ? research.offsetTop : Number.POSITIVE_INFINITY;
-      if (current >= researchTop - 2) return;
+      if (current >= researchTop + 8) return;
 
       const snapTargets = sections.filter(
         (section) => section.offsetTop < researchTop + 1

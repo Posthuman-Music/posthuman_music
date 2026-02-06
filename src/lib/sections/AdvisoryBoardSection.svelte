@@ -98,6 +98,7 @@
     gap: clamp(18px, 3vw, 30px);
     max-width: var(--max-width);
     margin: 0;
+    color: #000000;
   }
 
   .advisory-title {
@@ -106,7 +107,7 @@
 
   .advisory-text {
     font-size: 1.12rem;
-    color: var(--panel-muted);
+    color: #000000;
   }
 
   .advisory-grid {
