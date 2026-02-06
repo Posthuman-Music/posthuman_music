@@ -309,11 +309,6 @@ body {
 	background-image: none;
 	position: relative;
 	overscroll-behavior: none;
-	overflow-x: hidden;
-}
-
-html {
-	overflow-x: hidden;
 }
 
 .skip-link {
@@ -786,7 +781,7 @@ li {
 
 	main {
 		grid-column: 1;
-		padding: 0 var(--gutter) clamp(30px, 6vw, 90px) var(--gutter);
+		padding-top: 0;
 	}
 
 	section[data-section]:not(#home) {

@@ -47,9 +47,6 @@
     color: #000000;
   }
 
-  .ethics-hero .subtitle {
-    font-size: clamp(1.25rem, 2.1vw, 1.8rem);
-  }
 
   .intro-text {
     display: grid;

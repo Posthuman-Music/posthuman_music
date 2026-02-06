@@ -10,7 +10,7 @@
 	let { children } = $props();
 
 	const canonicalBase = 'https://posthumanmusic.eu';
-	let canonical = `${canonicalBase}/`;
+	const canonical = $derived.by(() => `${canonicalBase}${page.url.pathname}`);
 	const pageTitle = $derived.by(() => {
 		const path = page.url.pathname;
 		if (path.startsWith('/news')) return 'Posthuman Music — News';
@@ -24,9 +24,6 @@
 		document.body.classList.toggle('scroll-home', page.url.pathname === '/');
 	});
 
-	$effect(() => {
-		canonical = `${canonicalBase}${page.url.pathname}`;
-	});
 </script>
 
 <svelte:head>

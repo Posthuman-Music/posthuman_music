@@ -37,10 +37,6 @@
     max-width: var(--max-width);
   }
 
-  .events-title {
-    font-size: clamp(1.55rem, 2.9vw, 2.35rem);
-    letter-spacing: 0.08em;
-  }
 
   .events-section {
     display: flex;

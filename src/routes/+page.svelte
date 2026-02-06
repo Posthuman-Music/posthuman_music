@@ -308,15 +308,6 @@
     will-change: transform;
   }
 
-  #about .section-box {
-    transform-origin: center top;
-    will-change: transform;
-  }
-
-  .hero .eyebrow {
-    font-size: clamp(0.85rem, 1.6vw, 1.1rem);
-  }
-
   .hero .display {
     font-size: clamp(3.1rem, 7vw, 5.8rem);
   }

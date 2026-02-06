@@ -1,15 +1,17 @@
 <script>
 	let { person, layout = 'standard' } = $props();
-	const displayName = person.displayName ?? person.name;
-	const displayBio = person.displayBio ?? person.bio;
-	const displayPhoto = person.displayPhoto ?? person.photo;
-	const displayFocus = person.displayFocus ?? person.focus;
-	const initials = (person.displayInitials ?? displayName)
-		.split(' ')
-		.filter(Boolean)
-		.map((part) => part[0])
-		.slice(0, 2)
-		.join('');
+	const displayName = $derived.by(() => person.displayName ?? person.name);
+	const displayBio = $derived.by(() => person.displayBio ?? person.bio);
+	const displayPhoto = $derived.by(() => person.displayPhoto ?? person.photo);
+	const displayFocus = $derived.by(() => person.displayFocus ?? person.focus);
+	const initials = $derived.by(() =>
+		(person.displayInitials ?? displayName)
+			.split(' ')
+			.filter(Boolean)
+			.map((part) => part[0])
+			.slice(0, 2)
+			.join('')
+	);
 </script>
 
 <article

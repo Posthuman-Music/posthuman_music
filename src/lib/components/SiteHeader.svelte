@@ -169,8 +169,7 @@
     color: var(--panel-text);
   }
 
-  .nav a,
-  .nav .nav-link {
+  .nav a {
     color: var(--panel-muted-2);
     padding: 2px 4px;
     border: 1px solid transparent;
@@ -186,8 +185,7 @@
     color: var(--panel-text);
   }
 
-  .nav a:hover,
-  .nav .nav-link:hover {
+  .nav a:hover {
     color: var(--panel-text);
   }
 
@@ -284,8 +282,7 @@
       letter-spacing: 0.06em;
     }
 
-    .nav a,
-    .nav .nav-link {
+    .nav a {
       padding: 10px 8px;
       white-space: nowrap;
     }
