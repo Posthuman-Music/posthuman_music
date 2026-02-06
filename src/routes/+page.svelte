@@ -54,6 +54,7 @@
 
   onMount(() => {
     if (typeof window === "undefined") return;
+    if (window.matchMedia("(max-width: 900px)").matches) return;
     const about = document.getElementById("about");
     if (!about) return;
 
@@ -177,6 +178,7 @@
   onMount(() => {
     if (typeof window === "undefined") return;
     if (prefersReducedMotion()) return;
+    if (window.matchMedia("(max-width: 900px)").matches) return;
 
     const heroText = document.querySelector("#home .hero-text");
     if (!heroText) return;
@@ -209,6 +211,7 @@
   onMount(() => {
     if (typeof window === "undefined") return;
     if (prefersReducedMotion()) return;
+    if (window.matchMedia("(max-width: 900px)").matches) return;
 
     const aboutSection = document.getElementById("about");
     if (!aboutSection) return;
