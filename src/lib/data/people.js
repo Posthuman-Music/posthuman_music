@@ -15,6 +15,7 @@ export const people = [
 		bio:
 			'Martin Zeilinger is a researcher, curator, and creative practitioner based in Dundee, Scotland, where he is Reader in Computational Arts & Technology at Abertay University. His work moves between artistic experimentation with emerging technologies (including AI and blockchain) and low-tech or analog counterpoints to computation, with a sustained interest in permacomputing, posthumanism and distributed agency, intellectual property in digital culture, experimental videogame culture, and critical cycling studies. He is the author of <em>Tactical Entanglements</em> (meson press, 2021, Open Access), a monograph on AI art, creative agency, posthumanism, copyright theory, and the digital commons, and <em>Structures of Belonging</em> (Aksioma Postscriptum Series, 2023), a shorter text that re-imagines blockchain technologies beyond digital property enclosures. His curatorial work includes Vector Festival (Toronto, 2014–2020) and the 2018 MoneyLab symposium in London. His writing appears in books such as <em>Artists Re:Thinking the Blockchain</em> and MoneyLab Reader 2, in journals including Leonardo, Philosophy & Technology, Culture Machine, and Media Theory, and in art magazines such as Spike Art Magazine and Outland. Since 2024, he has co-organised Wet Tech, an experimental sound and moving-image art event in Dundee, UK.',
 		photo: '/images/people/zeilinger.png',
+		displayPhotoPosition: '50% 20%',
 		focus: ['Digital media', 'AI art', 'Intellectual property', 'Creative agency']
 	},
 	{
