@@ -180,7 +180,7 @@
     .portrait,
     .person-card.standard .portrait {
       width: min(240px, 70vw);
-      height: min(240px);
+      height: min(240px, 70vw);
       aspect-ratio: auto;
       align-self: center;
     }
