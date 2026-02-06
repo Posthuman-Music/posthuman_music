@@ -44,6 +44,7 @@
     {#each [...pi, ...postdocs] as person (person.id)}
       <button
         class="team-tile"
+        data-person-id={person.id}
         type="button"
         aria-label={`Open profile for ${getDisplayName(person)}`}
         on:click={() => openModal(person)}
@@ -70,6 +71,7 @@
     {#each phds as person (person.id)}
       <button
         class="team-tile"
+        data-person-id={person.id}
         type="button"
         aria-label={`Open profile for ${getDisplayName(person)}`}
         on:click={() => openModal(person)}
@@ -174,6 +176,10 @@
     transition:
       filter 0.2s ease,
       opacity 0.2s ease;
+  }
+
+  .team-tile[data-person-id="postdoc-1"] .team-photo img {
+    object-position: 50% 10%;
   }
 
   .team-tile:hover .team-photo img {
