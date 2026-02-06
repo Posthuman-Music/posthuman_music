@@ -13,6 +13,8 @@
 
   const getDisplayName = (person) => person.displayName ?? person.name;
   const getDisplayPhoto = (person) => person.displayPhoto ?? person.photo;
+  const getDisplayPhotoPosition = (person) =>
+    person.displayPhotoPosition ?? person.photoPosition ?? "center";
   const getInitials = (person) => {
     const name = person.displayInitials ?? getDisplayName(person);
     return name
@@ -48,7 +50,11 @@
       >
         <div class="team-photo">
           {#if getDisplayPhoto(person)}
-            <img src={getDisplayPhoto(person)} alt={getDisplayName(person)} />
+            <img
+              src={getDisplayPhoto(person)}
+              alt={getDisplayName(person)}
+              style={`object-position: ${getDisplayPhotoPosition(person)}`}
+            />
           {:else}
             <div class="team-placeholder" aria-hidden="true">
               {getInitials(person)}
@@ -70,7 +76,11 @@
       >
         <div class="team-photo">
           {#if getDisplayPhoto(person)}
-            <img src={getDisplayPhoto(person)} alt={getDisplayName(person)} />
+            <img
+              src={getDisplayPhoto(person)}
+              alt={getDisplayName(person)}
+              style={`object-position: ${getDisplayPhotoPosition(person)}`}
+            />
           {:else}
             <div class="team-placeholder" aria-hidden="true">
               {getInitials(person)}
