@@ -90,7 +90,7 @@
     <p class="news-empty">No news items yet.</p>
   {:else}
     <div class="news-list">
-      {#each pagedItems as item (item.title)}
+      {#each pagedItems as item (`${item.title}-${item.date || ''}`)}
         {@const imageSrc = resolveImage(item.image)}
         <article class="news-card anim-surface anim-static">
           {#if item.image}
