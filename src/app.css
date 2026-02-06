@@ -553,6 +553,18 @@ html[data-perf="low"] .anim-surface::after {
 	will-change: auto;
 }
 
+@media (max-width: 900px) {
+	.anim-surface {
+		background-attachment: scroll, scroll;
+	}
+
+	.anim-surface::before,
+	.anim-surface::after {
+		background-attachment: scroll;
+		will-change: auto;
+	}
+}
+
 html[data-perf="low"] .button {
 	box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
 }

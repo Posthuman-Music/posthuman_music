@@ -421,7 +421,7 @@
 
     .card-back .card-authors,
     .card-back .card-coverline {
-      font-size: clamp(0.8rem, 2.9vw, 0.95rem);
+      display: none;
     }
 
     .card-back.tight-text .card-title {
@@ -430,7 +430,7 @@
 
     .card-back.tight-text .card-authors,
     .card-back.tight-text .card-coverline {
-      font-size: clamp(0.72rem, 2.55vw, 0.86rem);
+      display: none;
     }
 
     .card-back .more-button {
