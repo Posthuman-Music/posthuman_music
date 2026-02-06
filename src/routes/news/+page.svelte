@@ -280,8 +280,12 @@
 
   @media (max-width: 900px) {
     .news-card {
-      grid-template-columns: minmax(140px, 0.9fr) minmax(180px, 1.4fr);
-      gap: 12px;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .news-image {
+      max-height: 320px;
     }
   }
 </style>
