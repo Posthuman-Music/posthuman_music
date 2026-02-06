@@ -2,7 +2,7 @@ export const foundations = [
 	{
 		id: 'decentralized-music',
 		title: 'Decentralized Music: Exploring Blockchain for Artistic Research',
-		authors: 'Paulo de Assis & Adam Łukawski',
+		authors: 'Ed. Paulo de Assis & Adam Łukawski',
 		coverLine:
 			'An edited volume that maps blockchain as cultural infrastructure for music, focusing on provenance, agency, and new organisational models for artistic research.',
 		cover: '/images/covers/decentralized_music_cover.png',

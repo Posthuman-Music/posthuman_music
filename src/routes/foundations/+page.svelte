@@ -355,7 +355,8 @@
     border-radius: 8px;
     padding: clamp(18px, 3vw, 32px);
     max-height: 90vh;
-    overflow: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
   }
 
