@@ -99,9 +99,11 @@
       on:keydown={(event) => event.key === "Escape" && closeModal()}
       transition:fade={{ duration: 160 }}
     >
-      <button class="button modal-close" type="button" on:click={closeModal}>
-        Back to Team
-      </button>
+      <div class="modal-header">
+        <button class="button modal-close" type="button" on:click={closeModal}>
+          Back to Team
+        </button>
+      </div>
       <PersonCard person={activePerson} layout="standard" />
     </div>
   </div>
@@ -200,17 +202,26 @@
 
   .modal-panel {
     width: min(920px, 90vw);
-    max-height: min(90vh, 900px);
-    overflow-y: auto;
+    max-height: none;
+    overflow: visible;
     overflow-x: hidden;
     padding: clamp(18px, 3vw, 28px);
+    background: var(--surface-bg);
+    box-shadow: var(--shadow-soft);
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
   }
 
   .modal-close {
     align-self: flex-start;
+  }
+
+  .modal-header {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    width: fit-content;
   }
 
   @media (max-width: 900px) {
@@ -245,12 +256,6 @@
     }
 
     .modal-panel {
-      max-height: calc(100vh - 40px);
-      overflow-y: auto;
-      overflow-x: hidden;
-    }
-
-    .modal-panel.anim-surface {
       max-height: calc(100vh - 40px);
       overflow-y: auto;
       overflow-x: hidden;

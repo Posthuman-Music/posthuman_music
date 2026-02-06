@@ -4,7 +4,7 @@
   import { people } from "$lib/data/people.js";
 
   const advisoryBoard = people.filter((person) =>
-    person.role.includes("Resonance Board")
+    person.role.includes("Resonance Board"),
   );
 
   let activePerson = null;
@@ -83,9 +83,11 @@
       on:keydown={(event) => event.key === "Escape" && closeModal()}
       transition:fade={{ duration: 160 }}
     >
-      <button class="button modal-close" type="button" on:click={closeModal}>
-        Back to Resonance Board
-      </button>
+      <div class="modal-header">
+        <button class="button modal-close" type="button" on:click={closeModal}>
+          Back to Resonance Board
+        </button>
+      </div>
       <PersonCard person={activePerson} layout="advisory" />
     </div>
   </div>
@@ -145,7 +147,9 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: filter 0.2s ease, opacity 0.2s ease;
+    transition:
+      filter 0.2s ease,
+      opacity 0.2s ease;
   }
 
   .advisory-tile:hover .advisory-photo img {
@@ -177,7 +181,7 @@
     align-items: center;
     justify-content: center;
     padding: clamp(18px, 4vw, 48px);
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(2px);
     overflow-y: auto;
     overflow-x: hidden;
@@ -186,18 +190,25 @@
 
   .modal-panel {
     width: min(920px, 90vw);
-    max-height: min(90vh, 900px);
-    overflow-y: auto;
+    max-height: none;
+    overflow: visible;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
-    padding: clamp(18px, 3vw, 28px);
+    padding: clamp(2px, 3vw, 28px);
+    box-shadow: var(--shadow-soft);
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
   }
 
   .modal-close {
     align-self: flex-start;
+  }
+
+  .modal-header {
+    padding: 0;
+    box-shadow: none;
+    width: fit-content;
   }
 
   @media (max-width: 900px) {
@@ -226,12 +237,6 @@
     }
 
     .modal-panel {
-      max-height: calc(100vh - 40px);
-      overflow-y: auto;
-      overflow-x: hidden;
-    }
-
-    .modal-panel.anim-surface {
       max-height: calc(100vh - 40px);
       overflow-y: auto;
       overflow-x: hidden;

@@ -436,7 +436,7 @@ body::after {
 }
 
 .modal-panel.anim-surface {
-	overflow: auto;
+	overflow: visible;
 	overflow-x: hidden;
 }
 
@@ -451,7 +451,12 @@ body::after {
 }
 
 .modal-panel .person-card.anim-surface {
-	overflow: hidden;
+	overflow: visible;
+}
+
+.modal-panel .person-card.anim-surface::before,
+.modal-panel .person-card.anim-surface::after {
+	display: none;
 }
 
 .modal-panel .person-card .info,
@@ -848,7 +853,7 @@ li {
 
 	.modal-panel .person-card .portrait {
 		width: min(240px, 70vw);
-		height: min(240px, 70vw);
+		height: min(240px);
 		aspect-ratio: auto;
 		align-self: center;
 	}
@@ -858,8 +863,15 @@ li {
 	}
 
 	.modal-panel {
-		max-height: none;
-		overflow-y: visible;
+		max-height: calc(100vh - 40px);
+		overflow-y: auto;
+		overflow-x: hidden;
+	}
+
+	.modal-panel.anim-surface {
+		max-height: calc(100vh - 40px);
+		overflow-y: auto;
+		overflow-x: hidden;
 	}
 
 	.modal-backdrop {

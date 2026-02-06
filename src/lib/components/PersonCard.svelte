@@ -1,193 +1,196 @@
 <script>
-	let { person, layout = 'standard' } = $props();
-	const displayName = $derived.by(() => person.displayName ?? person.name);
-	const displayBio = $derived.by(() => person.displayBio ?? person.bio);
-	const displayPhoto = $derived.by(() => person.displayPhoto ?? person.photo);
-	const displayFocus = $derived.by(() => person.displayFocus ?? person.focus);
-	const initials = $derived.by(() =>
-		(person.displayInitials ?? displayName)
-			.split(' ')
-			.filter(Boolean)
-			.map((part) => part[0])
-			.slice(0, 2)
-			.join('')
-	);
+  let { person, layout = "standard" } = $props();
+  const displayName = $derived.by(() => person.displayName ?? person.name);
+  const displayBio = $derived.by(() => person.displayBio ?? person.bio);
+  const displayPhoto = $derived.by(() => person.displayPhoto ?? person.photo);
+  const displayFocus = $derived.by(() => person.displayFocus ?? person.focus);
+  const initials = $derived.by(() =>
+    (person.displayInitials ?? displayName)
+      .split(" ")
+      .filter(Boolean)
+      .map((part) => part[0])
+      .slice(0, 2)
+      .join(""),
+  );
 </script>
 
 <article
-	class="card person-card anim-surface anim-static"
-	class:standard={layout === 'standard'}
-	class:advisory={layout === 'advisory'}
+  class="card person-card anim-surface anim-static"
+  class:standard={layout === "standard"}
+  class:advisory={layout === "advisory"}
 >
-	<div class="portrait">
-		{#if displayPhoto}
-			<img src={displayPhoto} alt={displayName} />
-		{:else}
-			<div class="placeholder" aria-hidden="true">{initials}</div>
-		{/if}
-	</div>
-	<div class="info">
-		<h3>{displayName}</h3>
-		<p class="role">{person.role}</p>
-		{#if layout !== 'advisory'}
-			{#if displayBio}
-				<p class="bio">{@html displayBio}</p>
-			{/if}
-			{#if person.cta}
-				<a
-					class="button person-cta"
-					href={person.cta.href}
-					target="_blank"
-					rel="noreferrer"
-				>
-					{person.cta.label}
-				</a>
-			{/if}
-			{#if displayFocus && displayFocus.length}
-				<div class="tags">
-					{#each displayFocus as item (item)}
-						<span>{item}</span>
-					{/each}
-				</div>
-			{/if}
-		{/if}
-	</div>
-	{#if layout === 'advisory'}
-		<div class="bio advisory">
-			{#if displayBio}
-				<p>{@html displayBio}</p>
-			{/if}
-			{#if displayFocus && displayFocus.length}
-				<div class="tags">
-					{#each displayFocus as item (item)}
-						<span>{item}</span>
-					{/each}
-				</div>
-			{/if}
-		</div>
-	{/if}
+  <div class="portrait">
+    {#if displayPhoto}
+      <img src={displayPhoto} alt={displayName} />
+    {:else}
+      <div class="placeholder" aria-hidden="true">{initials}</div>
+    {/if}
+  </div>
+  <div class="info">
+    <h3>{displayName}</h3>
+    <p class="role">{person.role}</p>
+    {#if layout !== "advisory"}
+      {#if displayBio}
+        <p class="bio">{@html displayBio}</p>
+      {/if}
+      {#if person.cta}
+        <a
+          class="button person-cta"
+          href={person.cta.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {person.cta.label}
+        </a>
+      {/if}
+      {#if displayFocus && displayFocus.length}
+        <div class="tags">
+          {#each displayFocus as item (item)}
+            <span>{item}</span>
+          {/each}
+        </div>
+      {/if}
+    {/if}
+  </div>
+  {#if layout === "advisory"}
+    <div class="bio advisory">
+      {#if displayBio}
+        <p>{@html displayBio}</p>
+      {/if}
+      {#if displayFocus && displayFocus.length}
+        <div class="tags">
+          {#each displayFocus as item (item)}
+            <span>{item}</span>
+          {/each}
+        </div>
+      {/if}
+    </div>
+  {/if}
 </article>
 
 <style>
-	.person-card {
-		display: grid;
-		grid-template-columns: 160px 1fr;
-		gap: 22px 24px;
-		align-items: start;
-		color: var(--panel-text);
-	}
+  .person-card {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 22px 24px;
+    align-items: start;
+    color: var(--panel-text);
+  }
 
-	.person-card.standard {
-		grid-template-columns: 220px 1fr;
-	}
+  .person-card.standard {
+    grid-template-columns: 220px 1fr;
+  }
 
-	.portrait {
-		width: 160px;
-		height: 160px;
-		border-radius: 0;
-		overflow: hidden;
-		border: none;
-		background: var(--panel-fill);
-		display: grid;
-		place-items: center;
-		flex: 0 0 auto;
-	}
+  .portrait {
+    width: 160px;
+    height: 160px;
+    border-radius: 0;
+    overflow: hidden;
+    border: none;
+    background: var(--panel-fill);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
 
-	.portrait img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		filter: none;
-	}
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: none;
+  }
 
-	.person-card.standard .portrait {
-		width: 220px;
-		height: 220px;
-	}
+  .person-card.standard .portrait {
+    width: 220px;
+    height: 220px;
+  }
 
-	.placeholder {
-		font-family: var(--display);
-		font-size: 1.6rem;
-		color: var(--panel-text);
-	}
+  .placeholder {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    color: var(--panel-text);
+  }
 
-	.info {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
 
-	.role {
-		font-family: var(--mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-		color: var(--panel-muted-2);
-	}
+  .role {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--panel-muted-2);
+  }
 
-	.bio {
-		color: var(--panel-muted);
-		font-size: 1.05rem;
-	}
+  .bio {
+    color: var(--panel-muted);
+    font-size: 1.05rem;
+  }
 
-	.person-cta {
-		align-self: flex-start;
-		text-align: left;
-		margin-top: 4px;
-	}
+  .person-cta {
+    align-self: flex-start;
+    text-align: left;
+    margin-top: 4px;
+  }
 
-	.bio.advisory {
-		grid-column: 1 / -1;
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-	}
+  .bio.advisory {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
 
-	.bio.advisory p {
-		margin: 0;
-	}
+  .bio.advisory p {
+    margin: 0;
+  }
 
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-		font-family: var(--mono);
-		font-size: 0.62rem;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: var(--panel-text);
-	}
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--panel-text);
+    margin: 0;
+  }
 
-	.tags span {
-		border: none;
-		border-radius: 0;
-		padding: 4px 10px;
-	}
+  .tags span {
+    border: none;
+    border-radius: 0;
+    padding: 4px 10px;
+  }
 
-	@media (max-width: 900px) {
-		.person-card,
-		.person-card.standard,
-		.person-card.advisory {
-			display: flex;
-			flex-direction: column;
-			gap: 16px;
-			align-items: stretch;
-		}
+  @media (max-width: 900px) {
+    .person-card,
+    .person-card.standard,
+    .person-card.advisory {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+    }
 
-		.portrait,
-		.person-card.standard .portrait {
-			width: min(240px, 70vw);
-			height: min(240px, 70vw);
-			aspect-ratio: auto;
-			align-self: center;
-		}
+    .portrait,
+    .person-card.standard .portrait {
+      width: min(240px, 70vw);
+      height: min(240px);
+      aspect-ratio: auto;
+      align-self: center;
+    }
 
-		.info {
-			width: 100%;
-		}
+    .info {
+      width: 100%;
+    }
 
-		.bio.advisory {
-			grid-column: 1;
-		}
-	}
+    .bio.advisory {
+      grid-column: 1;
+    }
+  }
 </style>
