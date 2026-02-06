@@ -1,6 +1,10 @@
 <script>
 	let { person, layout = 'standard' } = $props();
-	const initials = person.name
+	const displayName = person.displayName ?? person.name;
+	const displayBio = person.displayBio ?? person.bio;
+	const displayPhoto = person.displayPhoto ?? person.photo;
+	const displayFocus = person.displayFocus ?? person.focus;
+	const initials = (person.displayInitials ?? displayName)
 		.split(' ')
 		.filter(Boolean)
 		.map((part) => part[0])
@@ -14,20 +18,32 @@
 	class:advisory={layout === 'advisory'}
 >
 	<div class="portrait">
-		{#if person.photo}
-			<img src={person.photo} alt={person.name} />
+		{#if displayPhoto}
+			<img src={displayPhoto} alt={displayName} />
 		{:else}
 			<div class="placeholder" aria-hidden="true">{initials}</div>
 		{/if}
 	</div>
 	<div class="info">
-		<h3>{person.name}</h3>
+		<h3>{displayName}</h3>
 		<p class="role">{person.role}</p>
 		{#if layout !== 'advisory'}
-			<p class="bio">{@html person.bio}</p>
-			{#if person.focus && person.focus.length}
+			{#if displayBio}
+				<p class="bio">{@html displayBio}</p>
+			{/if}
+			{#if person.cta}
+				<a
+					class="button person-cta"
+					href={person.cta.href}
+					target="_blank"
+					rel="noreferrer"
+				>
+					{person.cta.label}
+				</a>
+			{/if}
+			{#if displayFocus && displayFocus.length}
 				<div class="tags">
-					{#each person.focus as item (item)}
+					{#each displayFocus as item (item)}
 						<span>{item}</span>
 					{/each}
 				</div>
@@ -36,10 +52,12 @@
 	</div>
 	{#if layout === 'advisory'}
 		<div class="bio advisory">
-			<p>{@html person.bio}</p>
-			{#if person.focus && person.focus.length}
+			{#if displayBio}
+				<p>{@html displayBio}</p>
+			{/if}
+			{#if displayFocus && displayFocus.length}
 				<div class="tags">
-					{#each person.focus as item (item)}
+					{#each displayFocus as item (item)}
 						<span>{item}</span>
 					{/each}
 				</div>
@@ -107,6 +125,12 @@
 	.bio {
 		color: var(--panel-muted);
 		font-size: 1.05rem;
+	}
+
+	.person-cta {
+		align-self: flex-start;
+		text-align: left;
+		margin-top: 4px;
 	}
 
 	.bio.advisory {

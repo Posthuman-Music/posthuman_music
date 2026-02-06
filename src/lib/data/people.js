@@ -22,32 +22,40 @@ export const people = [
 		name: 'Adam Łukawski',
 		role: 'Postdoctoral Researcher',
 		bio:
-			'Adam Łukawski is a composer, computer programmer, and artistic researcher. He received his PhD from Leiden University, where he developed the conceptual framework of the Decentralised Creative Network: a compositional infrastructure for collective performative intelligence in which humans and AI agents can build transparently on interoperable creative contributions. As part of his work as a doctoral research fellow in the MetamusicX research cluster at Orpheus Institute for Advanced Studies in Music, Łukawski developed the course \'Posthuman Creativity Labs: Artificial Intelligence and Blockchain in Music\', taught in multiple formats at institutions including the Conservatorium van Amsterdam and the Iceland University of the Arts. There, he also co-edited (with Paulo de Assis) <em>Decentralized Music: Exploring Blockchain for Artistic Research</em> (2024, CRC Press/Taylor & Francis). He has composed music for ensembles including Exaudi Vocal Ensemble, Ensemble Modelo62, Trio Con Brio Copenhagen, Marmen Quartet, and Maat Saxophone Quartet. His practice frequently involves MIDI-controlled acoustic instruments, digital-native formats such as generative music NFTs, web-based artworks, and interdisciplinary collaborations. He studied composition at the Conservatorium van Amsterdam and the Guildhall School of Music & Drama in London. As a software developer, he has worked with several startups and at the Polish Information Processing Society.',
-		photo: '/images/people/lukawski.jpg',
+			'Adam Łukawski is a composer, computer programmer, and artistic researcher. He received his PhD from Leiden University, where he developed the conceptual framework of the Decentralised Creative Network: a compositional infrastructure for collective performative intelligence in which humans and AI agents can build transparently on interoperable creative contributions. As part of his work as a doctoral research fellow in the MetamusicX research cluster at Orpheus Institute for Advanced Studies in Music, Łukawski developed the course \'Posthuman Creativity Labs: Artificial Intelligence and Blockchain in Music\', taught in multiple formats at institutions including the Conservatorium van Amsterdam and the Iceland University of the Arts. There, he also co-edited (with Paulo de Assis) <em>Decentralized Music: Exploring Blockchain for Artistic Research</em> (2024, CRC Press/Taylor & Francis). He composed music for ensembles including Exaudi Vocal Ensemble, Ensemble Modelo62, Trio Con Brio Copenhagen, Marmen Quartet, and Maat Saxophone Quartet. His practice frequently involves MIDI-controlled acoustic instruments, digital-native formats such as generative music NFTs, web-based artworks, and interdisciplinary collaborations. Adam Łukawski studied composition at the Conservatorium van Amsterdam and the Guildhall School of Music & Drama in London. As a software developer, he has worked with several startups and at the Polish Information Processing Society.',
+		photo: '/images/people/lukawski.jpeg',
 		focus: ['Music composition', 'Programming', 'AI', 'Blockchain']
 	},
 	{
 		id: 'phd-1',
-		name: 'PhD Candidate (TBA)',
+		name: 'PhD Candidate. To be announced.',
 		role: 'Doctoral Researcher',
-		bio: 'TBA.',
+		bio: '',
+		cta: {
+			label: 'Call CLOSED — Call for 2 doctoral positions in the Posthuman Music project.',
+			href: 'https://orpheusinstituut.be/en/news-and-events/call-for-two-doctoral-researchers'
+		},
 		photo: '',
-		focus: ['Music composition', 'AI']
+		focus: []
 	},
 	{
 		id: 'phd-2',
-		name: 'PhD Candidate (TBA)',
+		name: 'PhD Candidate. To be announced.',
 		role: 'Doctoral Researcher',
-		bio: 'TBA.',
+		bio: '',
+		cta: {
+			label: 'Call CLOSED — Call for 2 doctoral positions in the Posthuman Music project.',
+			href: 'https://orpheusinstituut.be/en/news-and-events/call-for-two-doctoral-researchers'
+		},
 		photo: '',
-		focus: ['Music composition', 'AI']
+		focus: []
 	},
 	{
 		id: 'advisory-cathy-mulligan',
 		name: 'Catherine Mulligan',
 		role: 'Resonance Board Member',
 		bio:
-			'Brings high-level expertise in blockchain and digital cooperation with strong links to policy and industry ecosystems. This helps stress-test the project’s assumptions about decentralised infrastructure, governance, and long-term sustainability, and translate technical design into credible institutional and policy-facing frameworks.',
+			'Catherine Mulligan is a technology researcher and executive focused on building trusted digital ecosystems at the intersection of AI, cybersecurity, and blockchain/distributed-ledger infrastructure, with a strong track record of connecting research, policy, and industry around responsible technology deployment. She is Managing Director of New Nordics AI and an Advanced Research Fellow at Imperial College London’s Institute for Security Science and Technology. She also serves as CTO for DataNet (UCL GovTech Lab), a programme developing low-level protocols for digital identity and interoperability between blockchain platforms and the wider internet.',
 		photo: '/images/people/mulligan.jpeg',
 		focus: ['Blockchain policy', 'Governance']
 	},
@@ -56,7 +64,7 @@ export const people = [
 		name: 'Giuseppe Torre',
 		role: 'Resonance Board Member',
 		bio:
-			'Contributes domain-specific knowledge from computer music and digital arts, including direct engagement with blockchain topics in contemporary music research and communities. This keeps the project grounded in compositional practice and toolchains, and strengthens its standing within the computer-music field.',
+			'Giuseppe Torre is a digital artist, composer, and researcher whose work focuses on digital art practices, generative systems, and live coding in performance and real-time media. He is an Associate Professor at the University of Limerick and a member of its Digital Media & Arts Research Centre, combining practice-based work with critical scholarship on the aesthetic, ethical, and ontological stakes of digital technologies. His research engages open-source (FLOSS) culture, critical code studies, and phenomenology, and he is the author of An Ethico-Phenomenology of Digital Art Practices (Routledge, 2021).',
 		photo: '/images/people/torre.png',
 		focus: ['Computer music', 'Digital arts']
 	},
@@ -64,6 +72,11 @@ export const people = [
 		id: 'advisory-eva-jaeger',
 		name: 'Eva Jäger',
 		role: 'Resonance Board Member',
+		displayName: 'To be announced',
+		displayBio: '',
+		displayPhoto: '',
+		displayInitials: 'TBA',
+		displayFocus: [],
 		bio:
 			'Adds cultural-institution and commissioning expertise at the intersection of arts technologies and creative AI. This connects the project’s research and prototypes to real-world artistic workflows, public-facing outcomes, and responsible creative-AI practices around data use, authorship, and institutional stewardship.',
 		photo: '/images/people/jager.jpg',
@@ -73,6 +86,11 @@ export const people = [
 		id: 'advisory-victoria-ivanova',
 		name: 'Victoria Ivanova',
 		role: 'Resonance Board Member',
+		displayName: 'To be announced',
+		displayBio: '',
+		displayPhoto: '',
+		displayInitials: 'TBA',
+		displayFocus: [],
 		bio:
 			'Brings deep experience in cultural R&D programmes and infrastructure thinking around art and advanced technologies, including work on collective data governance and trusted-intermediary models. This directly supports the project’s need to design workable governance structures and stewardship frameworks.',
 		photo: '/images/people/ivanova.jpeg',
@@ -82,6 +100,11 @@ export const people = [
 		id: 'advisory-primavera-de-filippi',
 		name: 'Primavera de Filippi',
 		role: 'Resonance Board Member',
+		displayName: 'To be announced',
+		displayBio: '',
+		displayPhoto: '',
+		displayInitials: 'TBA',
+		displayFocus: [],
 		bio:
 			'Provides leading legal and governance expertise in blockchain and smart contracts, increasingly at the blockchain–AI intersection. This ensures the project’s approach to rights, compliance, and governance is robust, and helps translate contractual/technical mechanisms into enforceable, institutionally legible frameworks.',
 		photo: '/images/people/defilippi.jpg',
@@ -91,6 +114,11 @@ export const people = [
 		id: 'advisory-tba',
 		name: '(TBA)',
 		role: 'Resonance Board Member',
+		displayName: 'To be announced',
+		displayBio: '',
+		displayPhoto: '',
+		displayInitials: 'TBA',
+		displayFocus: [],
 		bio:
 			'Reserved advisory seat to be confirmed, bringing critical perspectives from media art and posthuman aesthetics to connect experimental practice with broader cultural discourse around emergent technologies.',
 		photo: '',

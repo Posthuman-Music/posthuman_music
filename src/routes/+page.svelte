@@ -10,6 +10,8 @@
 
   let titleWidth = $state(0);
   let autoScrolled = $state(false);
+  let navScrollUntil = 0;
+  let navScrollTarget = "";
   const prefersReducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -42,6 +44,16 @@
 
   onMount(() => {
     if (typeof window === "undefined") return;
+    const handleNavScroll = (event) => {
+      navScrollUntil = event.detail?.until ?? Date.now() + 2000;
+      navScrollTarget = event.detail?.target ?? "";
+    };
+    window.addEventListener("pm-nav-scroll", handleNavScroll);
+    return () => window.removeEventListener("pm-nav-scroll", handleNavScroll);
+  });
+
+  onMount(() => {
+    if (typeof window === "undefined") return;
     const about = document.getElementById("about");
     if (!about) return;
 
@@ -58,6 +70,8 @@
 
     const handleWheel = (event) => {
       if (autoScrolled) return;
+      if (Date.now() < navScrollUntil) return;
+      if (navScrollTarget === "home") return;
       if (window.scrollY > 2) {
         scrollToAbout();
         return;
@@ -70,6 +84,8 @@
 
     const handleScroll = () => {
       if (autoScrolled) return;
+      if (Date.now() < navScrollUntil) return;
+      if (navScrollTarget === "home") return;
       if (window.scrollY > 4) {
         scrollToAbout();
       }
@@ -129,6 +145,8 @@
     const handleSnapScroll = () => {
       if (window.matchMedia("(max-width: 900px)").matches) return;
       if (snapping) return;
+      if (Date.now() < navScrollUntil) return;
+      if (navScrollTarget === "home") return;
       window.clearTimeout(snapTimeout);
       snapTimeout = window.setTimeout(snapToNearest, 120);
     };

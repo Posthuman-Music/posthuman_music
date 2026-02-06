@@ -24,9 +24,15 @@
       const target = document.getElementById(item.section);
       if (target) {
         event.preventDefault();
+        window.dispatchEvent(
+          new CustomEvent("pm-nav-scroll", {
+            detail: { until: Date.now() + 2500, target: item.section },
+          })
+        );
         const offset = window.matchMedia("(max-width: 900px)").matches ? 56 : 0;
         const top = Math.max(0, target.offsetTop - offset);
         window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        history.replaceState(null, "", item.href);
         closeMenu();
         return;
       }

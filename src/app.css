@@ -788,6 +788,27 @@ li {
 		padding-top: clamp(20px, 5vw, 48px);
 	}
 
+	.modal-panel .person-card,
+	.modal-panel .person-card.standard,
+	.modal-panel .person-card.advisory {
+		display: flex !important;
+		flex-direction: column !important;
+		gap: 16px;
+		align-items: flex-start;
+		grid-template-columns: 1fr !important;
+	}
+
+	.modal-panel .person-card .portrait {
+		width: min(240px, 70vw);
+		height: min(240px, 70vw);
+		aspect-ratio: auto;
+		align-self: center;
+	}
+
+	.modal-panel .person-card .info {
+		width: 100%;
+	}
+
 }
 
 @media (prefers-reduced-motion: reduce) {
