@@ -784,6 +784,18 @@ li {
 		padding-top: 0;
 	}
 
+	.app-shell,
+	.page-shell,
+	main {
+		overflow-x: hidden;
+	}
+
+	main,
+	.container,
+	.section-box {
+		max-width: 100%;
+	}
+
 	section[data-section]:not(#home) {
 		scroll-margin-top: clamp(44px, 9vw, 72px);
 	}
