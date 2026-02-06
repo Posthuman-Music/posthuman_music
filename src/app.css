@@ -436,7 +436,7 @@ body::after {
 }
 
 .modal-panel.anim-surface {
-	overflow: visible;
+	overflow: auto;
 	overflow-x: hidden;
 }
 

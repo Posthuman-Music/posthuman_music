@@ -188,7 +188,7 @@
     inset: 0;
     z-index: 1400;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     padding: clamp(18px, 4vw, 48px);
     background: rgba(0, 0, 0, 0.45);
@@ -200,8 +200,8 @@
 
   .modal-panel {
     width: min(920px, 90vw);
-    max-height: none;
-    overflow: visible;
+    max-height: min(90vh, 900px);
+    overflow-y: auto;
     overflow-x: hidden;
     padding: clamp(18px, 3vw, 28px);
     display: flex;
@@ -242,6 +242,18 @@
 
     :global(.modal-panel) {
       -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-panel {
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .modal-panel.anim-surface {
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      overflow-x: hidden;
     }
   }
 </style>
