@@ -16,6 +16,13 @@
 	let gateError = $state('');
 	const canonicalBase = 'https://posthumanmusic.eu';
 	let canonical = `${canonicalBase}/`;
+	const pageTitle = $derived.by(() => {
+		const path = page.url.pathname;
+		if (path.startsWith('/news')) return 'Posthuman Music — News';
+		if (path.startsWith('/glossary')) return 'Posthuman Music — Glossary';
+		if (path.startsWith('/foundations')) return 'Posthuman Music — Foundations';
+		return 'Posthuman Music - ERC Advanced Grant';
+	});
 
 	const applyGateState = (locked) => {
 		if (typeof document === 'undefined') return;
@@ -71,7 +78,7 @@
 </script>
 
 <svelte:head>
-	<title>Posthuman Music - ERC Advanced Grant</title>
+	<title>{pageTitle}</title>
 	<meta
 		name="description"
 		content="Posthuman Music explores creative practices after AI and blockchain, rethinking authorship, agency, and musical ontology."

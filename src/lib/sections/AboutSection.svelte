@@ -13,11 +13,11 @@
     <p>
       Combining philosophical perspectives from posthumanism and assemblage
       theory with artistic research on composition with these technologies, the
-      project bridges the gap between theory and practice. The project will
-      generate new musical objects, develop new taxonomies for musical works
-      that reflect human-AI collaboration, explore the creative potential of
-      blockchain through smart contracts, and contribute to the ethical and
-      aesthetic discourse surrounding posthuman creativity.
+      project bridges the gap between theory and practice. It will generate new
+      musical objects, develop new taxonomies for musical works that reflect
+      human-AI collaboration, explore the creative potential of blockchain
+      through smart contracts, and contribute to the ethical and aesthetic
+      discourse surrounding posthuman creativity.
     </p>
     <p class="grant-note">
       Posthuman Music is an ERC Advanced Grant led by Paulo de Assis and funded
