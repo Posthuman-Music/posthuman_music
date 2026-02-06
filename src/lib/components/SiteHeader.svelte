@@ -5,6 +5,7 @@
   import { activeSection } from "$lib/stores/scrollSections.js";
 
   let menuOpen = $state(false);
+  let wasMenuOpen = $state(false);
   let navBox;
   let toggleButton;
 
@@ -71,10 +72,11 @@
       }, 0);
     } else {
       toggleInert(false);
-      if (!menuOpen) {
+      if (wasMenuOpen && !menuOpen) {
         toggleButton?.focus();
       }
     }
+    wasMenuOpen = menuOpen;
   });
 
   $effect(() => {
