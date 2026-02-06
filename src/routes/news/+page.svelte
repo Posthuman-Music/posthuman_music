@@ -49,8 +49,16 @@
 
   const resolveImage = (image) => {
     if (!image) return "";
-    if (image.startsWith("http") || image.startsWith("/")) return image;
-    return `/images/news/${image}`;
+    const raw = typeof image === "string" ? image : image?.path || image?.url || "";
+    if (!raw) return "";
+    if (raw.startsWith("http")) return raw;
+    let path = raw;
+    if (path.startsWith("static/")) path = path.replace(/^static\//, "");
+    if (path.startsWith("images/")) path = `/${path}`;
+    if (!path.startsWith("/")) path = `/${path}`;
+    if (path.startsWith("/images/news/")) return path;
+    if (path.startsWith("/uploads/")) return path;
+    return `/images/news/${path.replace(/^\/+/, "")}`;
   };
 
   const detectLayout = (src) => {
