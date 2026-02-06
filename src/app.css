@@ -786,7 +786,7 @@ li {
 
 	main {
 		grid-column: 1;
-		padding-top: 0;
+		padding: 0 var(--gutter) clamp(30px, 6vw, 90px) var(--gutter);
 	}
 
 	section[data-section]:not(#home) {
