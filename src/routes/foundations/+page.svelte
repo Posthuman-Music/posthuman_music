@@ -419,7 +419,10 @@
       font-size: clamp(0.9rem, 3.4vw, 1.08rem);
     }
 
-    .card-back .card-authors,
+    .card-back .card-authors {
+      font-size: clamp(0.78rem, 2.8vw, 0.9rem);
+    }
+
     .card-back .card-coverline {
       display: none;
     }
@@ -428,7 +431,10 @@
       font-size: clamp(0.82rem, 3.05vw, 0.98rem);
     }
 
-    .card-back.tight-text .card-authors,
+    .card-back.tight-text .card-authors {
+      font-size: clamp(0.72rem, 2.55vw, 0.86rem);
+    }
+
     .card-back.tight-text .card-coverline {
       display: none;
     }
@@ -436,6 +442,18 @@
     .card-back .more-button {
       font-size: 0.65rem;
       padding: 7px 12px;
+    }
+
+    .foundations-header.anim-surface,
+    .foundation-card.anim-surface {
+      background-image: none;
+    }
+
+    .foundations-header.anim-surface::before,
+    .foundations-header.anim-surface::after,
+    .foundation-card.anim-surface::before,
+    .foundation-card.anim-surface::after {
+      display: none;
     }
   }
 
