@@ -185,6 +185,10 @@
       align-self: center;
     }
 
+    .portrait img {
+      object-position: center top;
+    }
+
     .info {
       width: 100%;
     }
