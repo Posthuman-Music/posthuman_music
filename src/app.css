@@ -435,6 +435,10 @@ body::after {
 	animation: none;
 }
 
+.modal-panel.anim-surface {
+	overflow: auto;
+}
+
 .anim-surface::before,
 .anim-surface::after {
 	content: "";
@@ -807,6 +811,18 @@ li {
 
 	.modal-panel .person-card .info {
 		width: 100%;
+	}
+
+	.modal-panel {
+		max-height: none;
+		overflow-y: visible;
+	}
+
+	.modal-backdrop {
+		align-items: flex-start;
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+		overscroll-behavior: contain;
 	}
 
 }

@@ -88,6 +88,7 @@
 		background: var(--panel-fill);
 		display: grid;
 		place-items: center;
+		flex: 0 0 auto;
 	}
 
 	.portrait img {
@@ -163,15 +164,24 @@
 
 	@media (max-width: 900px) {
 		.person-card,
-		.person-card.standard {
-			grid-template-columns: 1fr;
+		.person-card.standard,
+		.person-card.advisory {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			align-items: stretch;
 		}
 
 		.portrait,
 		.person-card.standard .portrait {
 			width: min(240px, 70vw);
-			height: auto;
-			aspect-ratio: 1 / 1;
+			height: min(240px, 70vw);
+			aspect-ratio: auto;
+			align-self: center;
+		}
+
+		.info {
+			width: 100%;
 		}
 
 		.bio.advisory {
