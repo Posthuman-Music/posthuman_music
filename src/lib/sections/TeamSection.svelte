@@ -5,7 +5,7 @@
 
   const pi = people.filter((person) => person.role.includes("Principal"));
   const postdocs = people.filter((person) =>
-    person.role.includes("Postdoctoral")
+    person.role.includes("Postdoctoral"),
   );
   const phds = people.filter((person) => person.role.includes("Doctoral"));
 
@@ -91,7 +91,7 @@
     transition:fade={{ duration: 160 }}
   >
     <div
-      class="modal-panel anim-surface"
+      class="modal-panel"
       role="dialog"
       aria-modal="true"
       tabindex="-1"
@@ -99,12 +99,12 @@
       on:keydown={(event) => event.key === "Escape" && closeModal()}
       transition:fade={{ duration: 160 }}
     >
+      <PersonCard person={activePerson} layout="standard" />
       <div class="modal-header">
         <button class="button modal-close" type="button" on:click={closeModal}>
           Back to Team
         </button>
       </div>
-      <PersonCard person={activePerson} layout="standard" />
     </div>
   </div>
 {/if}
@@ -161,7 +161,9 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: filter 0.2s ease, opacity 0.2s ease;
+    transition:
+      filter 0.2s ease,
+      opacity 0.2s ease;
   }
 
   .team-tile:hover .team-photo img {
@@ -206,7 +208,8 @@
     overflow: visible;
     overflow-x: hidden;
     padding: clamp(18px, 3vw, 28px);
-    background: var(--surface-bg);
+    background: #fdfdfd;
+    background-image: none;
     box-shadow: var(--shadow-soft);
     display: flex;
     flex-direction: column;
@@ -219,9 +222,11 @@
 
   .modal-header {
     padding: 0;
-    background: transparent;
+    background: #fdfdfd;
+    background-image: none;
     box-shadow: none;
     width: fit-content;
+    align-self: flex-end;
   }
 
   @media (max-width: 900px) {

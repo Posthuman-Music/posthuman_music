@@ -448,6 +448,8 @@ body::after {
 .modal-panel .person-card {
 	width: 100%;
 	max-width: 100%;
+	background: transparent;
+	box-shadow: none;
 }
 
 .modal-panel .person-card.anim-surface {
@@ -853,7 +855,7 @@ li {
 
 	.modal-panel .person-card .portrait {
 		width: min(240px, 70vw);
-		height: min(240px);
+		height: min(240px, 70vw);
 		aspect-ratio: auto;
 		align-self: center;
 	}

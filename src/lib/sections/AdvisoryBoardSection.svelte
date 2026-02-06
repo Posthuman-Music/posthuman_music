@@ -75,7 +75,7 @@
     transition:fade={{ duration: 160 }}
   >
     <div
-      class="modal-panel anim-surface"
+      class="modal-panel"
       role="dialog"
       aria-modal="true"
       tabindex="-1"
@@ -83,12 +83,12 @@
       on:keydown={(event) => event.key === "Escape" && closeModal()}
       transition:fade={{ duration: 160 }}
     >
+      <PersonCard person={activePerson} layout="advisory" />
       <div class="modal-header">
         <button class="button modal-close" type="button" on:click={closeModal}>
           Back to Resonance Board
         </button>
       </div>
-      <PersonCard person={activePerson} layout="advisory" />
     </div>
   </div>
 {/if}
@@ -195,6 +195,8 @@
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     padding: clamp(2px, 3vw, 28px);
+    background: #fdfdfd;
+    background-image: none;
     box-shadow: var(--shadow-soft);
     display: flex;
     flex-direction: column;
@@ -207,8 +209,11 @@
 
   .modal-header {
     padding: 0;
+    background: #fdfdfd;
+    background-image: none;
     box-shadow: none;
     width: fit-content;
+    align-self: flex-end;
   }
 
   @media (max-width: 900px) {
