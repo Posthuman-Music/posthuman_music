@@ -159,8 +159,6 @@
     background: rgb(246 232 201);
   }
 
-
-
   .strand-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(12px, 3vw, 18px);
@@ -304,7 +302,7 @@
     }
 
     .about-image-figure img {
-      transform: scale(1.5);
+      transform: scale(1.2);
       transform-origin: center;
     }
   }
