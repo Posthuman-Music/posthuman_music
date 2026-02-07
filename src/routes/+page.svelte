@@ -261,10 +261,11 @@
   class="hero container section-box anim-surface"
 >
   <div class="hero-text">
-    <h1 class="display">
-      <span class="title-measure" bind:clientWidth={titleWidth}
-        >Posthuman Music</span
-      >
+    <h1 class="display hero-title">
+      <span class="title-measure" bind:clientWidth={titleWidth}>
+        <span class="title-word">Posthuman</span>
+        <span class="title-word">Music</span>
+      </span>
     </h1>
     <p class="subtitle">Creative Practices after AI and Blockchain</p>
     <div class="hero-logos" aria-label="Project partners">
@@ -350,6 +351,14 @@
     display: inline-block;
   }
 
+  .hero-title .title-word {
+    display: inline;
+  }
+
+  .hero-title .title-word + .title-word {
+    margin-left: 0.25em;
+  }
+
   .hero-logos {
     display: flex;
     align-items: flex-end;
@@ -381,6 +390,31 @@
   @media (max-width: 900px) {
     .hero {
       padding-top: clamp(70px, 14vw, 120px);
+    }
+
+    .hero .display {
+      font-size: clamp(3.2rem, 10vw, 5.8rem);
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1.35rem, 4.2vw, 2.1rem);
+    }
+
+    .hero-title .title-word {
+      display: block;
+      margin-left: 0;
+    }
+
+    .hero-title .title-word + .title-word {
+      margin-left: 0;
+    }
+
+    .hero-logos img {
+      height: clamp(90px, 14vw, 150px);
+    }
+
+    .hero-logos .logo-orpheus {
+      height: clamp(102px, 15vw, 170px);
     }
   }
 

@@ -28,11 +28,14 @@
         window.dispatchEvent(
           new CustomEvent("pm-nav-scroll", {
             detail: { until: Date.now() + 2500, target: item.section },
-          })
+          }),
         );
         const offset = window.matchMedia("(max-width: 900px)").matches ? 56 : 0;
         const top = Math.max(0, target.offsetTop - offset);
-        window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        window.scrollTo({
+          top,
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+        });
         history.replaceState(null, "", item.href);
         closeMenu();
         return;
@@ -117,7 +120,12 @@
     <span class="bars" aria-hidden="true"></span>
   </button>
 
-  <div class="nav-box" class:open={menuOpen} id="primary-nav" bind:this={navBox}>
+  <div
+    class="nav-box"
+    class:open={menuOpen}
+    id="primary-nav"
+    bind:this={navBox}
+  >
     <nav class="nav" aria-label="Primary">
       {#each navItems as item (item.href)}
         <a
@@ -134,6 +142,15 @@
     </nav>
   </div>
 </header>
+
+{#if menuOpen}
+  <div
+    class="menu-backdrop"
+    role="presentation"
+    aria-hidden="true"
+    onclick={closeMenu}
+  ></div>
+{/if}
 
 <style>
   .site-header {
@@ -278,13 +295,28 @@
     }
 
     .nav {
-      font-size: 0.74rem;
+      font-size: 1.1rem;
       letter-spacing: 0.06em;
     }
 
     .nav a {
       padding: 10px 8px;
       white-space: nowrap;
+    }
+  }
+
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+    z-index: 1050;
+    pointer-events: auto;
+  }
+
+  @media (min-width: 901px) {
+    .menu-backdrop {
+      display: none;
     }
   }
 </style>
