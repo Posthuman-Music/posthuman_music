@@ -14,15 +14,20 @@
   let navScrollTarget = "";
   const prefersReducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MOBILE_BREAKPOINT = 700;
+  const isMobile = () =>
+    window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
 
   const getMobileOffset = () => {
     if (typeof window === "undefined") return 0;
-    return window.matchMedia("(max-width: 900px)").matches ? 56 : 0;
+    return isMobile() ? 56 : 0;
   };
 
   onMount(() => {
     if (typeof window === "undefined") return;
-    const sections = Array.from(document.querySelectorAll("section[data-section]"));
+    const sections = Array.from(
+      document.querySelectorAll("section[data-section]"),
+    );
     if (!sections.length || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
@@ -34,7 +39,7 @@
           }
         });
       },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -47,6 +52,11 @@
     const handleNavScroll = (event) => {
       navScrollUntil = event.detail?.until ?? Date.now() + 2000;
       navScrollTarget = event.detail?.target ?? "";
+      window.setTimeout(() => {
+        if (Date.now() >= navScrollUntil) {
+          navScrollTarget = "";
+        }
+      }, 2100);
     };
     window.addEventListener("pm-nav-scroll", handleNavScroll);
     return () => window.removeEventListener("pm-nav-scroll", handleNavScroll);
@@ -54,7 +64,7 @@
 
   onMount(() => {
     if (typeof window === "undefined") return;
-    if (window.matchMedia("(max-width: 900px)").matches) return;
+    if (isMobile()) return;
     const about = document.getElementById("about");
     if (!about) return;
 
@@ -77,8 +87,7 @@
         autoScrolled = true;
         return;
       }
-      if (Date.now() < navScrollUntil) return;
-      if (navScrollTarget === "home") return;
+      if (Date.now() < navScrollUntil && navScrollTarget === "home") return;
       if (window.scrollY > 2) {
         scrollToAbout();
         return;
@@ -97,8 +106,7 @@
         autoScrolled = true;
         return;
       }
-      if (Date.now() < navScrollUntil) return;
-      if (navScrollTarget === "home") return;
+      if (Date.now() < navScrollUntil && navScrollTarget === "home") return;
       if (window.scrollY > 4) {
         scrollToAbout();
       }
@@ -117,7 +125,9 @@
 
   onMount(() => {
     if (typeof window === "undefined") return;
-    const sections = Array.from(document.querySelectorAll("section[data-section]"));
+    const sections = Array.from(
+      document.querySelectorAll("section[data-section]"),
+    );
     if (!sections.length) return;
 
     let snapTimeout;
@@ -126,11 +136,13 @@
     const snapToNearest = () => {
       const current = window.scrollY;
       const research = document.getElementById("research-strands");
-      const researchTop = research ? research.offsetTop : Number.POSITIVE_INFINITY;
+      const researchTop = research
+        ? research.offsetTop
+        : Number.POSITIVE_INFINITY;
       if (current >= researchTop + 8) return;
 
       const snapTargets = sections.filter(
-        (section) => section.offsetTop < researchTop + 1
+        (section) => section.offsetTop < researchTop + 1,
       );
       if (!snapTargets.length) return;
 
@@ -156,10 +168,9 @@
     };
 
     const handleSnapScroll = () => {
-      if (window.matchMedia("(max-width: 900px)").matches) return;
+      if (isMobile()) return;
       if (snapping) return;
-      if (Date.now() < navScrollUntil) return;
-      if (navScrollTarget === "home") return;
+      if (Date.now() < navScrollUntil && navScrollTarget === "home") return;
       window.clearTimeout(snapTimeout);
       snapTimeout = window.setTimeout(snapToNearest, 120);
     };
@@ -174,11 +185,10 @@
     };
   });
 
-
   onMount(() => {
     if (typeof window === "undefined") return;
     if (prefersReducedMotion()) return;
-    if (window.matchMedia("(max-width: 900px)").matches) return;
+    if (isMobile()) return;
 
     const heroText = document.querySelector("#home .hero-text");
     if (!heroText) return;
@@ -211,7 +221,7 @@
   onMount(() => {
     if (typeof window === "undefined") return;
     if (prefersReducedMotion()) return;
-    if (window.matchMedia("(max-width: 900px)").matches) return;
+    if (isMobile()) return;
 
     const aboutSection = document.getElementById("about");
     if (!aboutSection) return;
@@ -245,7 +255,11 @@
   });
 </script>
 
-<section id="home" data-section="home" class="hero container section-box anim-surface">
+<section
+  id="home"
+  data-section="home"
+  class="hero container section-box anim-surface"
+>
   <div class="hero-text">
     <h1 class="display">
       <span class="title-measure" bind:clientWidth={titleWidth}
@@ -255,7 +269,11 @@
     <p class="subtitle">Creative Practices after AI and Blockchain</p>
     <div class="hero-logos" aria-label="Project partners">
       <img class="logo-erc" src="/images/LOGO_ERC-FLAG_EU.png" alt="ERC logo" />
-      <img class="logo-orpheus" src="/images/logo_full_dark.png" alt="Orpheus Institute logo" />
+      <img
+        class="logo-orpheus"
+        src="/images/logo_full_dark.png"
+        alt="Orpheus Institute logo"
+      />
     </div>
   </div>
 </section>
@@ -287,7 +305,9 @@
 <div class="post-ethics-actions container">
   <div class="action-stack">
     <a class="button anim-surface anim-static" href="/news">News</a>
-    <a class="button anim-surface anim-static" href="/foundations">Foundations</a>
+    <a class="button anim-surface anim-static" href="/foundations"
+      >Foundations</a
+    >
     <a class="button anim-surface anim-static" href="/glossary">Glossary</a>
   </div>
 </div>
@@ -317,8 +337,13 @@
 
   .hero .subtitle {
     margin-top: -15px;
-    font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+    font-size: clamp(1.68rem, 3.12vw, 2.64rem);
     white-space: nowrap;
+    display: inline-block;
+    width: max-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .title-measure {
@@ -330,7 +355,7 @@
     align-items: flex-end;
     gap: clamp(10px, 2.5vw, 24px);
     flex-wrap: nowrap;
-    margin-top: 18px;
+    margin-top: 48px;
     justify-content: center;
   }
 
@@ -352,7 +377,6 @@
   .hero-logos .logo-orpheus {
     height: clamp(92px, 11vw, 150px);
   }
-
 
   @media (max-width: 900px) {
     .hero {

@@ -182,7 +182,7 @@
   }
 
   .nav a.active {
-    color: var(--panel-text);
+    color: #666666;
   }
 
   .nav a:hover {
