@@ -87,7 +87,7 @@
         autoScrolled = true;
         return;
       }
-      if (Date.now() < navScrollUntil && navScrollTarget === "home") return;
+      if (Date.now() < navScrollUntil && navScrollTarget) return;
       if (window.scrollY > 2) {
         scrollToAbout();
         return;
@@ -106,7 +106,7 @@
         autoScrolled = true;
         return;
       }
-      if (Date.now() < navScrollUntil && navScrollTarget === "home") return;
+      if (Date.now() < navScrollUntil && navScrollTarget) return;
       if (window.scrollY > 4) {
         scrollToAbout();
       }
@@ -170,7 +170,7 @@
     const handleSnapScroll = () => {
       if (isMobile()) return;
       if (snapping) return;
-      if (Date.now() < navScrollUntil && navScrollTarget === "home") return;
+      if (Date.now() < navScrollUntil && navScrollTarget) return;
       window.clearTimeout(snapTimeout);
       snapTimeout = window.setTimeout(snapToNearest, 120);
     };
