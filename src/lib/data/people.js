@@ -71,32 +71,22 @@ export const people = [
 		focus: ['Computer music', 'Digital arts']
 	},
 	{
-		id: 'advisory-eva-jaeger',
-		name: 'Eva Jäger',
-		role: 'Resonance Board Member',
-		displayName: 'To be announced',
-		displayBio: '',
-		displayPhoto: '',
-		displayInitials: '',
-		displayFocus: [],
-		bio:
-			'Adds cultural-institution and commissioning expertise at the intersection of arts technologies and creative AI. This connects the project’s research and prototypes to real-world artistic workflows, public-facing outcomes, and responsible creative-AI practices around data use, authorship, and institutional stewardship.',
-		photo: '/images/people/jager.jpg',
-		focus: ['Creative AI', 'Commissioning']
-	},
-	{
 		id: 'advisory-victoria-ivanova',
 		name: 'Victoria Ivanova',
 		role: 'Resonance Board Member',
-		displayName: 'To be announced',
-		displayBio: '',
-		displayPhoto: '',
-		displayInitials: '',
-		displayFocus: [],
 		bio:
-			'Brings deep experience in cultural R&D programmes and infrastructure thinking around art and advanced technologies, including work on collective data governance and trusted-intermediary models. This directly supports the project’s need to design workable governance structures and stewardship frameworks.',
+			'Victoria Ivanova is a strategist, currently R&D Strategic Lead as part of Serpentine\'s Arts Technologies team where she leads the Future Art Ecosystems project that incubates new infrastructural prototypes at the intersection of culture, technology and society. She publishes and consults on innovative approaches to org design, policy, finance and rights. Her PhD, Infrastructural Praxis: A New Model for Art & Technology Curation and Organisational Innovation, positions art and technology as laboratory for testing new legal and economic models. Most recently, she led the Trusted Data Intermediary project together with Jennifer Ding, and co-designed a stewardship technology for art in partnership with RadicalxChange.',
 		photo: '/images/people/ivanova.jpeg',
 		focus: ['Cultural R&D', 'Data governance']
+	},
+	{
+		id: 'advisory-eva-jaeger',
+		name: 'Eva Jäger',
+		role: 'Resonance Board Member',
+		bio:
+			'Eva Jäger is a London-based artist and curator, currently Curator of Arts Technologies and Creative AI Lead at Serpentine. She commissions artists working with advanced technologies and collaborates alongside these creators in teams that design novel approaches, workflows and philosophies for emerging tech. Most recently, she curated ‘The Call’ a project and exhibition in collaboration with the artists Holly Herndon and Mat Dryhurst. Eva also contributes to the Future Art Ecosystems project, working on annual briefings and prototypes, and serves as Co-Investigator of the Creative AI Lab (a joint initiative between Serpentine Arts Technologies and King\'s College London).',
+		photo: '/images/people/jager.jpg',
+		focus: ['Creative AI', 'Commissioning']
 	},
 	{
 		id: 'advisory-primavera-de-filippi',
