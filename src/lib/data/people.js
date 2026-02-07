@@ -31,6 +31,7 @@ export const people = [
 		name: 'PhD Candidate. To be announced.',
 		role: 'Doctoral Researcher',
 		bio: '',
+		displayInitials: '',
 		cta: {
 			label: 'Call CLOSED — Call for 2 doctoral positions in the Posthuman Music project.',
 			href: 'https://orpheusinstituut.be/en/news-and-events/call-for-two-doctoral-researchers'
@@ -43,6 +44,7 @@ export const people = [
 		name: 'PhD Candidate. To be announced.',
 		role: 'Doctoral Researcher',
 		bio: '',
+		displayInitials: '',
 		cta: {
 			label: 'Call CLOSED — Call for 2 doctoral positions in the Posthuman Music project.',
 			href: 'https://orpheusinstituut.be/en/news-and-events/call-for-two-doctoral-researchers'
@@ -75,7 +77,7 @@ export const people = [
 		displayName: 'To be announced',
 		displayBio: '',
 		displayPhoto: '',
-		displayInitials: 'TBA',
+		displayInitials: '',
 		displayFocus: [],
 		bio:
 			'Adds cultural-institution and commissioning expertise at the intersection of arts technologies and creative AI. This connects the project’s research and prototypes to real-world artistic workflows, public-facing outcomes, and responsible creative-AI practices around data use, authorship, and institutional stewardship.',
@@ -89,7 +91,7 @@ export const people = [
 		displayName: 'To be announced',
 		displayBio: '',
 		displayPhoto: '',
-		displayInitials: 'TBA',
+		displayInitials: '',
 		displayFocus: [],
 		bio:
 			'Brings deep experience in cultural R&D programmes and infrastructure thinking around art and advanced technologies, including work on collective data governance and trusted-intermediary models. This directly supports the project’s need to design workable governance structures and stewardship frameworks.',
@@ -103,7 +105,7 @@ export const people = [
 		displayName: 'To be announced',
 		displayBio: '',
 		displayPhoto: '',
-		displayInitials: 'TBA',
+		displayInitials: '',
 		displayFocus: [],
 		bio:
 			'Provides leading legal and governance expertise in blockchain and smart contracts, increasingly at the blockchain–AI intersection. This ensures the project’s approach to rights, compliance, and governance is robust, and helps translate contractual/technical mechanisms into enforceable, institutionally legible frameworks.',
@@ -117,7 +119,7 @@ export const people = [
 		displayName: 'To be announced',
 		displayBio: '',
 		displayPhoto: '',
-		displayInitials: 'TBA',
+		displayInitials: '',
 		displayFocus: [],
 		bio:
 			'Reserved advisory seat to be confirmed, bringing critical perspectives from media art and posthuman aesthetics to connect experimental practice with broader cultural discourse around emergent technologies.',

@@ -57,7 +57,7 @@
   <div class="strand-list" aria-label="Research strands">
     {#each strands as strand (strand.slug)}
       <div
-        class={`strand-tone ${strand.id === "01" ? "tone-rs1" : ""}${strand.id === "02" ? " tone-rs2" : ""}${strand.id === "03" ? " tone-rs3 tight-gap" : ""}${strand.id === "04" ? " tone-rs4 tight-gap" : ""}`}
+        class={`strand-tone ${strand.id === "01" ? "tone-rs1" : ""}${strand.id === "02" ? " tone-rs2" : ""}${strand.id === "03" ? " tone-rs3" : ""}${strand.id === "04" ? " tone-rs4" : ""}`}
       >
         <StrandSection {strand} />
       </div>
@@ -159,13 +159,18 @@
     background: rgb(246 232 201);
   }
 
-  .tight-gap :global(.strand-meta) {
-    margin-top: -15px;
-  }
+
 
   .strand-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(12px, 3vw, 18px);
+  }
+
+  @media (min-width: 1200px) {
+    .strand-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(12px, 2vw, 20px);
+    }
   }
 
   .rs-media {
