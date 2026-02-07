@@ -255,7 +255,7 @@ html[data-theme="light"] {
 	--paper: #FDFDFD;
 	--ink: #111111;
 	--ink-glass: rgba(17, 17, 17, 0.9);
-	--ash: #2f2f2f;
+	--ash: #000000;
 	--line: rgba(17, 17, 17, 0.2);
 	--veil: rgba(17, 17, 17, 0.08);
 	--accent: #111111;
@@ -265,8 +265,8 @@ html[data-theme="light"] {
 	--accent-soft-2: rgba(17, 17, 17, 0.12);
 	--accent-soft-3: rgba(17, 17, 17, 0.12);
 	--panel-text: #111111;
-	--panel-muted: rgba(17, 17, 17, 0.72);
-	--panel-muted-2: rgba(17, 17, 17, 0.6);
+	--panel-muted: #000000;
+	--panel-muted-2: #000000;
 	--panel-border: rgba(17, 17, 17, 0.2);
 	--panel-border-strong: rgba(17, 17, 17, 0.18);
 	--panel-fill: rgba(17, 17, 17, 0.06);

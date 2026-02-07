@@ -170,7 +170,7 @@
   }
 
   .nav a {
-    color: var(--panel-muted-2);
+    color: var(--panel-text);
     padding: 2px 4px;
     border: 1px solid transparent;
     display: inline-flex;
@@ -186,7 +186,7 @@
   }
 
   .nav a:hover {
-    color: var(--panel-text);
+    color: #666666;
   }
 
   .nav-separator {
