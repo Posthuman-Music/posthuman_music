@@ -163,10 +163,9 @@
     margin-top: -15px;
   }
 
-  @media (min-width: 900px) {
-    .strand-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .strand-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 3vw, 18px);
   }
 
   .rs-media {
@@ -297,6 +296,11 @@
     .rs-download-button {
       font-size: 0.7rem;
       padding: 8px 10px;
+    }
+
+    .about-image-figure img {
+      transform: scale(1.5);
+      transform-origin: center;
     }
   }
 </style>

@@ -328,28 +328,29 @@
   .hero-logos {
     display: flex;
     align-items: flex-end;
-    gap: 24px;
-    flex-wrap: wrap;
+    gap: clamp(10px, 2.5vw, 24px);
+    flex-wrap: nowrap;
     margin-top: 18px;
     justify-content: center;
   }
 
   .hero-logos img {
-    height: 134px;
+    height: clamp(80px, 10vw, 134px);
     width: auto;
+    max-width: 46vw;
     filter: none;
     background-color: #fdfdfd;
-    padding: 10px 14px;
+    padding: clamp(6px, 1.5vw, 10px) clamp(8px, 2.2vw, 14px);
     display: block;
     box-sizing: border-box;
   }
 
   .hero-logos .logo-erc {
-    padding-bottom: 15px;
+    padding-bottom: clamp(8px, 2.4vw, 15px);
   }
 
   .hero-logos .logo-orpheus {
-    height: 150px;
+    height: clamp(92px, 11vw, 150px);
   }
 
 
@@ -396,6 +397,12 @@
     .action-stack {
       justify-content: center;
       align-items: center;
+    }
+
+    .post-ethics-actions .button {
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      box-shadow: 6px 6px 0 var(--panel-text);
     }
   }
 </style>

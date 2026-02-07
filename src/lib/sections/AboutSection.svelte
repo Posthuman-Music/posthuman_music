@@ -65,4 +65,14 @@
     font-style: italic;
     margin-top: 10px;
   }
+
+  @media (max-width: 700px) {
+    .intro-text p {
+      font-size: 1.12rem;
+    }
+
+    .intro-text .grant-note {
+      font-size: 0.95rem;
+    }
+  }
 </style>

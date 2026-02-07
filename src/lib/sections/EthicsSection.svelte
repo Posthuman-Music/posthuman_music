@@ -59,4 +59,10 @@
     font-size: 1.3rem;
     color: #000000;
   }
+
+  @media (max-width: 700px) {
+    .intro-text p {
+      font-size: 1.12rem;
+    }
+  }
 </style>
