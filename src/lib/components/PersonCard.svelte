@@ -33,6 +33,16 @@
     {#if layout !== "advisory"}
       {#if displayBio}
         <p class="bio">{@html displayBio}</p>
+        {#if person.website?.href}
+          <a
+            class="person-link"
+            href={person.website.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {person.website.label ?? person.website.href}
+          </a>
+        {/if}
       {/if}
       {#if person.cta}
         <a
@@ -129,6 +139,17 @@
   .bio {
     color: var(--panel-muted);
     font-size: 1.05rem;
+  }
+
+  .person-link {
+    align-self: flex-start;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--panel-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .person-cta {

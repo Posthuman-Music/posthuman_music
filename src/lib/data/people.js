@@ -15,6 +15,10 @@ export const people = [
 		bio:
 			'Martin Zeilinger is a researcher, curator, and creative practitioner based in Dundee, Scotland, where he is Reader in Computational Arts & Technology at Abertay University. His work moves between artistic experimentation with emerging technologies (including AI and blockchain) and low-tech or analog counterpoints to computation, with a sustained interest in permacomputing, posthumanism and distributed agency, intellectual property in digital culture, experimental videogame culture, and critical cycling studies. He is the author of <em>Tactical Entanglements</em> (meson press, 2021, Open Access), a monograph on AI art, creative agency, posthumanism, copyright theory, and the digital commons, and <em>Structures of Belonging</em> (Aksioma Postscriptum Series, 2023), a shorter text that re-imagines blockchain technologies beyond digital property enclosures. His curatorial work includes Vector Festival (Toronto, 2014–2020) and the 2018 MoneyLab symposium in London. His writing appears in books such as <em>Artists Re:Thinking the Blockchain</em> and MoneyLab Reader 2, in journals including Leonardo, Philosophy & Technology, Culture Machine, and Media Theory, and in art magazines such as Spike Art Magazine and Outland. Since 2024, he has co-organised Wet Tech, an experimental sound and moving-image art event in Dundee, UK.',
 		photo: '/images/people/zeilinger.png',
+		website: {
+			label: 'Website',
+			href: 'https://marjz.net/'
+		},
 		focus: ['Digital media', 'AI art', 'Intellectual property', 'Creative agency']
 	},
 	{
@@ -24,6 +28,10 @@ export const people = [
 		bio:
 			'Adam Łukawski is a composer, computer programmer, and artistic researcher. He received his PhD from Leiden University, where he developed the conceptual framework of the Decentralised Creative Network: a compositional infrastructure for collective performative intelligence in which humans and AI agents can build transparently on interoperable creative contributions. As part of his work as a doctoral research fellow in the MetamusicX research cluster at Orpheus Institute for Advanced Studies in Music, Łukawski developed the course \'Posthuman Creativity Labs: Artificial Intelligence and Blockchain in Music\', taught in multiple formats at institutions including the Conservatorium van Amsterdam and the Iceland University of the Arts. There, he also co-edited (with Paulo de Assis) <em>Decentralized Music: Exploring Blockchain for Artistic Research</em> (2024, CRC Press/Taylor & Francis). He composed music for ensembles including Exaudi Vocal Ensemble, Ensemble Modelo62, Trio Con Brio Copenhagen, Marmen Quartet, and Maat Saxophone Quartet. His practice frequently involves MIDI-controlled acoustic instruments, digital-native formats such as generative music NFTs, web-based artworks, and interdisciplinary collaborations. Adam Łukawski studied composition at the Conservatorium van Amsterdam and the Guildhall School of Music & Drama in London. As a software developer, he has worked with several startups and at the Polish Information Processing Society.',
 		photo: '/images/people/lukawski.jpeg',
+		website: {
+			label: 'Website',
+			href: 'https://www.adamlukawski.com/'
+		},
 		focus: ['Music composition', 'Programming', 'AI', 'Blockchain']
 	},
 	{
