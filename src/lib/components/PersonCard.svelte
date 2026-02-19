@@ -20,11 +20,16 @@
   class:standard={layout === "standard"}
   class:advisory={layout === "advisory"}
 >
-  <div class="portrait">
-		{#if displayPhoto}
-			<img src={displayPhoto} alt={displayName} style:object-position={displayPhotoPosition} />
-    {:else}
-      <div class="placeholder" aria-hidden="true">{initials}</div>
+  <div class="portrait-block">
+    <div class="portrait">
+      {#if displayPhoto}
+        <img src={displayPhoto} alt={displayName} style:object-position={displayPhotoPosition} />
+      {:else}
+        <div class="placeholder" aria-hidden="true">{initials}</div>
+      {/if}
+    </div>
+    {#if layout === "standard" && person.photoCredit}
+      <p class="photo-credit">{person.photoCredit}</p>
     {/if}
   </div>
   <div class="info">
@@ -92,6 +97,13 @@
     grid-template-columns: 220px 1fr;
   }
 
+  .portrait-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
   .portrait {
     width: 160px;
     height: 160px;
@@ -114,6 +126,10 @@
   .person-card.standard .portrait {
     width: 220px;
     height: 220px;
+  }
+
+  .person-card.standard .portrait-block {
+    width: 220px;
   }
 
   .placeholder {
@@ -156,6 +172,16 @@
     align-self: flex-start;
     text-align: left;
     margin-top: 4px;
+  }
+
+  .photo-credit {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    color: var(--panel-muted-2);
+    line-height: 1.2;
   }
 
   .bio.advisory {
@@ -204,6 +230,10 @@
       width: min(240px, 70vw);
       height: min(240px, 70vw);
       aspect-ratio: auto;
+      align-self: center;
+    }
+
+    .portrait-block {
       align-self: center;
     }
 
