@@ -7,11 +7,14 @@
 	import ZoomCompensator from '$lib/components/ZoomCompensator.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
+	import MaintenanceScreen from '$lib/components/MaintenanceScreen.svelte';
+	import { MAINTENANCE_MODE } from '$lib/config/site-flags.js';
 	let { children } = $props();
 
 	const canonicalBase = 'https://posthumanmusic.eu';
 	const canonical = $derived.by(() => `${canonicalBase}${page.url.pathname}`);
 	const pageTitle = $derived.by(() => {
+		if (MAINTENANCE_MODE) return 'Posthuman Music — Website in construction';
 		const path = page.url.pathname;
 		if (path.startsWith('/news')) return 'Posthuman Music — News';
 		if (path.startsWith('/glossary')) return 'Posthuman Music — Glossary';
@@ -21,7 +24,7 @@
 
 	$effect(() => {
 		if (typeof document === 'undefined') return;
-		document.body.classList.toggle('scroll-home', page.url.pathname === '/');
+		document.body.classList.toggle('scroll-home', !MAINTENANCE_MODE && page.url.pathname === '/');
 	});
 
 </script>
@@ -32,25 +35,29 @@
 		name="description"
 		content="Posthuman Music explores creative practices after AI and blockchain, rethinking authorship, agency, and musical ontology."
 	/>
-	<meta name="robots" content="index, follow" />
+	<meta name="robots" content={MAINTENANCE_MODE ? 'noindex, nofollow' : 'index, follow'} />
 	<link rel="canonical" href={canonical} />
 </svelte:head>
 
-<ZoomCompensator />
-<SurfaceRandomizer />
-<div class="app-shell">
-	<div class="page-shell">
-		<a class="skip-link" href="#main-content">Skip to content</a>
-		<SiteHeader />
-		<main id="main-content" tabindex="-1">
-			{#key page.url.pathname}
-				{@render children()}
-			{/key}
-		</main>
+{#if MAINTENANCE_MODE}
+	<MaintenanceScreen />
+{:else}
+	<ZoomCompensator />
+	<SurfaceRandomizer />
+	<div class="app-shell">
+		<div class="page-shell">
+			<a class="skip-link" href="#main-content">Skip to content</a>
+			<SiteHeader />
+			<main id="main-content" tabindex="-1">
+				{#key page.url.pathname}
+					{@render children()}
+				{/key}
+			</main>
+		</div>
+		<SiteFooter />
+		<CookieBanner />
 	</div>
-	<SiteFooter />
-	<CookieBanner />
-</div>
+{/if}
 
 <style>
 	</style>
