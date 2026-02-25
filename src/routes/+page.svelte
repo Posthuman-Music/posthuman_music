@@ -9,9 +9,14 @@
   import { activeSection } from "$lib/stores/scrollSections.js";
 
   let titleWidth = $state(0);
+  let subtitleProbeWidth = $state(0);
+  let subtitleShiftPx = $state(0);
   let autoScrolled = $state(false);
   let navScrollUntil = 0;
   let navScrollTarget = "";
+  const HERO_SUBTITLE = "Creative Practices after AI and Blockchain";
+  const SUBTITLE_OPTICAL_SHIFT_EM = 0.06;
+  let subtitleEl;
   const prefersReducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const MOBILE_BREAKPOINT = 700;
@@ -22,6 +27,33 @@
     if (typeof window === "undefined") return 0;
     return isMobile() ? 56 : 0;
   };
+
+  const getSubtitleTrackingPx = () => {
+    if (!titleWidth || !subtitleProbeWidth) return 0;
+    if (typeof window !== "undefined" && window.innerWidth <= 900) return 0;
+    const gaps = Math.max(HERO_SUBTITLE.length - 1, 1);
+    const extra = titleWidth - subtitleProbeWidth - subtitleShiftPx;
+    if (extra <= 0) return 0;
+    return extra / gaps;
+  };
+
+  onMount(() => {
+    if (typeof window === "undefined") return;
+    const updateSubtitleShift = () => {
+      if (!subtitleEl) return;
+      const fontSizePx = Number.parseFloat(
+        window.getComputedStyle(subtitleEl).fontSize || "0",
+      );
+      subtitleShiftPx = fontSizePx * SUBTITLE_OPTICAL_SHIFT_EM;
+    };
+
+    updateSubtitleShift();
+    window.addEventListener("resize", updateSubtitleShift, { passive: true });
+
+    return () => {
+      window.removeEventListener("resize", updateSubtitleShift);
+    };
+  });
 
   onMount(() => {
     if (typeof window === "undefined") return;
@@ -267,7 +299,20 @@
         <span class="title-word">Music</span>
       </span>
     </h1>
-    <p class="subtitle">Creative Practices after AI and Blockchain</p>
+    <p
+      class="subtitle"
+      bind:this={subtitleEl}
+      style={`--subtitle-track: ${getSubtitleTrackingPx()}px; --subtitle-width: ${
+        titleWidth > 0 ? `${titleWidth}px` : "max-content"
+      };`}
+    >
+      <span class="subtitle-text">{HERO_SUBTITLE}</span>
+      <span
+        class="subtitle-probe"
+        aria-hidden="true"
+        bind:clientWidth={subtitleProbeWidth}>{HERO_SUBTITLE}</span
+      >
+    </p>
     <div class="hero-logos" aria-label="Project partners">
       <img class="logo-erc" src="/images/LOGO_ERC-FLAG_EU.png" alt="ERC logo" />
       <img
@@ -337,14 +382,32 @@
   }
 
   .hero .subtitle {
-    margin-top: -15px;
+    margin-top: -6px;
     font-size: clamp(1.68rem, 3.12vw, 2.64rem);
+    letter-spacing: var(--subtitle-track, 0px);
     white-space: nowrap;
     display: inline-block;
-    width: max-content;
+    width: var(--subtitle-width, max-content);
     max-width: 100%;
     margin-left: auto;
     margin-right: auto;
+    position: relative;
+    text-align: left;
+  }
+
+  .hero .subtitle .subtitle-probe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+
+  .hero .subtitle .subtitle-text {
+    display: inline-block;
+    transform: translateX(0.06em);
   }
 
   .title-measure {
@@ -364,7 +427,7 @@
     align-items: flex-end;
     gap: clamp(10px, 2.5vw, 24px);
     flex-wrap: nowrap;
-    margin-top: 48px;
+    margin-top: 270px;
     justify-content: center;
   }
 

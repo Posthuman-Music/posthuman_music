@@ -6,7 +6,7 @@ export const events = [
 		type: 'Meeting',
 		summary:
 			'First public presentation of the project for the host institution building collective momentum.',
-		status: 'upcoming',
+		status: 'past',
 		image: '',
 		link: ''
 	},

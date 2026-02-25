@@ -37,12 +37,14 @@
 <section class="container advisory-panel section-box anim-surface">
   <h1 class="display advisory-title">Resonance Board</h1>
   <p class="advisory-text">
-    The Resonance Board offers external guidance and reflection for the project.
-    Members advise on ethical, legal, and conceptual questions around AI and
-    blockchain in music, and participate in selected activities as the work
-    develops. Their role is to provide perspective and expertise that helps the
-    team navigate emerging challenges in authorship, agency, rights, and fair
-    distribution.
+    The members of the Resonance Board bring expertise in topics that are
+    central and/or adjacent to the Posthuman Music project. As the project
+    develops, they can provide a sounding board for the discussion of key
+    conceptual, ethical, or legal issues. This can help the project team
+    navigate emerging philosophical, aesthetic, socio-economic, and technical
+    challenges involving music and emerging technologies. The Resonance Board
+    is also invited to participate in selected activities throughout the
+    project duration.
   </p>
   <div class="advisory-grid">
     {#each advisoryBoard as person (person.id)}

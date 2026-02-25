@@ -41,8 +41,7 @@
   <section class="container glossary-panel section-box anim-surface">
     <h1 class="display glossary-title">Glossary</h1>
     <p class="subtitle">
-      A small wiki of concepts that anchor the project. Terms are listed
-      alphabetically.
+      A dynamic, expanding wiki of concepts that anchor the project.
     </p>
     <div class="glossary-filter">
       <label class="search-label" for="glossary-search">Search concepts</label>

@@ -1,6 +1,7 @@
 <script>
   let { person, layout = "standard" } = $props();
   const displayName = $derived.by(() => person.displayName ?? person.name);
+  const displayRole = $derived.by(() => person.displayRole ?? person.role);
 	const displayBio = $derived.by(() => person.displayBio ?? person.bio);
 	const displayPhoto = $derived.by(() => person.displayPhoto ?? person.photo);
 	const displayFocus = $derived.by(() => person.displayFocus ?? person.focus);
@@ -34,7 +35,7 @@
   </div>
   <div class="info">
     <h3>{displayName}</h3>
-    <p class="role">{person.role}</p>
+    <p class="role">{displayRole}</p>
     {#if layout !== "advisory"}
       {#if displayBio}
         <p class="bio">{@html displayBio}</p>

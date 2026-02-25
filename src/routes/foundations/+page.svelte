@@ -322,6 +322,7 @@
     font-size: 0.92rem;
     line-height: 1.55;
     color: var(--panel-text);
+    white-space: pre-line;
   }
 
   .card-links {
