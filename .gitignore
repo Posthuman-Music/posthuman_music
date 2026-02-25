@@ -17,6 +17,7 @@ Thumbs.db
 .env.*
 !.env.example
 !.env.test
+src/lib/config/site-flags.js
 
 # Vite
 vite.config.js.timestamp-*

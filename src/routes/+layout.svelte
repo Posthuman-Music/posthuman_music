@@ -10,11 +10,55 @@
 	import MaintenanceScreen from '$lib/components/MaintenanceScreen.svelte';
 	import { MAINTENANCE_MODE } from '$lib/config/site-flags.js';
 	let { children } = $props();
+	const MAINTENANCE_UNLOCK_KEY = 'pm_maintenance_unlock_until';
+	const MAINTENANCE_UNLOCK_MS = 30 * 60 * 1000;
+	const MAINTENANCE_PASSWORD = 'assemblage';
+	let maintenanceUnlocked = $state(false);
+	let relockTimer;
+
+	const maintenanceGateActive = $derived.by(
+		() => MAINTENANCE_MODE && !maintenanceUnlocked
+	);
+
+	const clearMaintenanceUnlock = () => {
+		if (typeof window !== 'undefined') {
+			window.localStorage.removeItem(MAINTENANCE_UNLOCK_KEY);
+		}
+		maintenanceUnlocked = false;
+		if (relockTimer) {
+			window.clearTimeout(relockTimer);
+			relockTimer = undefined;
+		}
+	};
+
+	const scheduleRelock = (expiresAt) => {
+		if (typeof window === 'undefined') return;
+		if (relockTimer) window.clearTimeout(relockTimer);
+		const delay = Math.max(0, expiresAt - Date.now());
+		relockTimer = window.setTimeout(() => {
+			clearMaintenanceUnlock();
+		}, delay);
+	};
+
+	const enableMaintenanceUnlock = (expiresAt) => {
+		maintenanceUnlocked = true;
+		scheduleRelock(expiresAt);
+	};
+
+	const tryMaintenanceUnlock = (value) => {
+		if (!MAINTENANCE_MODE) return true;
+		if ((value ?? '') !== MAINTENANCE_PASSWORD) return false;
+		if (typeof window === 'undefined') return false;
+		const expiresAt = Date.now() + MAINTENANCE_UNLOCK_MS;
+		window.localStorage.setItem(MAINTENANCE_UNLOCK_KEY, String(expiresAt));
+		enableMaintenanceUnlock(expiresAt);
+		return true;
+	};
 
 	const canonicalBase = 'https://posthumanmusic.eu';
 	const canonical = $derived.by(() => `${canonicalBase}${page.url.pathname}`);
 	const pageTitle = $derived.by(() => {
-		if (MAINTENANCE_MODE) return 'Posthuman Music — Website in construction';
+		if (maintenanceGateActive) return 'Posthuman Music — Website in construction';
 		const path = page.url.pathname;
 		if (path.startsWith('/news')) return 'Posthuman Music — News';
 		if (path.startsWith('/glossary')) return 'Posthuman Music — Glossary';
@@ -24,7 +68,22 @@
 
 	$effect(() => {
 		if (typeof document === 'undefined') return;
-		document.body.classList.toggle('scroll-home', !MAINTENANCE_MODE && page.url.pathname === '/');
+		document.body.classList.toggle('scroll-home', !maintenanceGateActive && page.url.pathname === '/');
+	});
+
+	onMount(() => {
+		if (!MAINTENANCE_MODE || typeof window === 'undefined') return;
+		const raw = window.localStorage.getItem(MAINTENANCE_UNLOCK_KEY);
+		if (!raw) return;
+		const expiresAt = Number(raw);
+		if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
+			clearMaintenanceUnlock();
+			return;
+		}
+		enableMaintenanceUnlock(expiresAt);
+		return () => {
+			if (relockTimer) window.clearTimeout(relockTimer);
+		};
 	});
 
 </script>
@@ -39,8 +98,8 @@
 	<link rel="canonical" href={canonical} />
 </svelte:head>
 
-{#if MAINTENANCE_MODE}
-	<MaintenanceScreen />
+{#if maintenanceGateActive}
+	<MaintenanceScreen onUnlock={tryMaintenanceUnlock} />
 {:else}
 	<ZoomCompensator />
 	<SurfaceRandomizer />

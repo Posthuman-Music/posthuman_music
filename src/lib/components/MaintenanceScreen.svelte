@@ -1,3 +1,20 @@
+<script>
+	let { onUnlock = () => false } = $props();
+	let password = $state('');
+	let error = $state('');
+
+	const submitUnlock = (event) => {
+		event.preventDefault();
+		const ok = onUnlock(password);
+		if (ok) {
+			error = '';
+			password = '';
+			return;
+		}
+		error = 'Incorrect code.';
+	};
+</script>
+
 <section class="maintenance-shell" aria-labelledby="maintenance-title">
 	<div class="maintenance-panel">
 		<p class="maintenance-kicker">Posthuman Music</p>
@@ -5,6 +22,22 @@
 		<p class="maintenance-copy">
 			We are preparing the website content for public release. Please check back soon.
 		</p>
+		<form class="maintenance-access" onsubmit={submitUnlock}>
+			<label class="maintenance-label" for="maintenance-code">Access</label>
+			<div class="maintenance-row">
+				<input
+					id="maintenance-code"
+					type="password"
+					bind:value={password}
+					autocomplete="current-password"
+					spellcheck="false"
+				/>
+				<button type="submit">Enter</button>
+			</div>
+			{#if error}
+				<p class="maintenance-error" role="alert">{error}</p>
+			{/if}
+		</form>
 	</div>
 </section>
 
@@ -56,6 +89,65 @@
 		color: rgba(17, 17, 17, 0.88);
 	}
 
+	.maintenance-access {
+		margin-top: clamp(18px, 3vw, 26px);
+		padding-top: clamp(14px, 2vw, 18px);
+		border-top: 1px solid rgba(17, 17, 17, 0.09);
+	}
+
+	.maintenance-label {
+		display: inline-block;
+		margin-bottom: 8px;
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: rgba(17, 17, 17, 0.7);
+	}
+
+	.maintenance-row {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 10px;
+		align-items: center;
+	}
+
+	.maintenance-row input {
+		width: 100%;
+		min-width: 0;
+		border: 1px solid rgba(17, 17, 17, 0.2);
+		background: rgba(255, 255, 255, 0.9);
+		color: var(--ink);
+		font: inherit;
+		padding: 10px 12px;
+		border-radius: 0;
+	}
+
+	.maintenance-row button {
+		border: 1px solid rgba(17, 17, 17, 0.95);
+		background: rgba(253, 253, 253, 0.96);
+		color: var(--ink);
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		padding: 10px 14px;
+		cursor: pointer;
+		box-shadow: 4px 4px 0 rgba(17, 17, 17, 0.9);
+	}
+
+	.maintenance-row button:hover {
+		background: rgba(17, 17, 17, 0.05);
+	}
+
+	.maintenance-error {
+		margin: 8px 0 0;
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		color: rgba(17, 17, 17, 0.75);
+	}
+
 	@media (max-width: 700px) {
 		.maintenance-panel {
 			box-shadow: 4px 5px 0 rgba(17, 17, 17, 0.9);
@@ -64,6 +156,13 @@
 		h1 {
 			font-size: clamp(1.85rem, 9vw, 2.6rem);
 		}
+
+		.maintenance-row {
+			grid-template-columns: 1fr;
+		}
+
+		.maintenance-row button {
+			width: fit-content;
+		}
 	}
 </style>
-
