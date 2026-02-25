@@ -561,12 +561,15 @@
   }
 
   .rs-modal-content ul {
+    list-style: disc;
+    list-style-position: outside;
     padding-left: 1.2rem;
     display: grid;
     gap: 8px;
   }
 
   .rs-modal-content li {
+    display: list-item;
     font-size: clamp(0.94rem, 1.2vw, 1.04rem);
     line-height: 1.45;
   }
