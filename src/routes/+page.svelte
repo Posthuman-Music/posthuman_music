@@ -5,6 +5,7 @@
   import AdvisoryBoardSection from "$lib/sections/AdvisoryBoardSection.svelte";
   import EventsSection from "$lib/sections/EventsSection.svelte";
   import EthicsSection from "$lib/sections/EthicsSection.svelte";
+  import { SHOW_RESONANCE_BOARD } from "$lib/config/site-flags.js";
   import { onMount } from "svelte";
   import { activeSection } from "$lib/stores/scrollSections.js";
 
@@ -336,9 +337,11 @@
   <TeamSection />
 </section>
 
-<section id="advisory-board" data-section="advisory-board">
-  <AdvisoryBoardSection />
-</section>
+{#if SHOW_RESONANCE_BOARD}
+  <section id="advisory-board" data-section="advisory-board">
+    <AdvisoryBoardSection />
+  </section>
+{/if}
 
 <section id="events" data-section="events">
   <EventsSection />
