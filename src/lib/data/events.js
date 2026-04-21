@@ -7,17 +7,29 @@ export const events = [
 		summary:
 			'First public presentation of the project for the host institution building collective momentum.',
 		status: 'past',
-		image: '',
+		image: 'projectkickoff.jpeg',
 		link: ''
 	},
-		{
+	{
 		date: 'Apr 2026',
 		title: 'Experimental Creative Lab 01',
 		location: 'Orpheus Institute, Ghent',
 		type: 'Workshop',
-		summary: 'Exploring novel generative systems and early smart contract experiments.',
+		summary:
+			'Investigating capabilities of agential AI for re-working procedural compositional practices into generative systems for music composition.',
+		status: 'past',
+		image: 'creativelab1.png',
+		link: ''
+	},
+	{
+		date: 'May 2026',
+		title: 'Immolable NFTs: Staging Artificial Ephemerality for Performative Digital Arts',
+		location: 'Orpheus Institute, Ghent',
+		type: 'Study Day',
+		summary:
+			'Study day with composer, computer musician, researcher Kosmas Giannoutakis on the use of smart contracts in music composition.',
 		status: 'upcoming',
-		image: '',
+		image: '/images/people/kosmas.jpg',
 		link: ''
 	},
 	{
@@ -27,7 +39,7 @@ export const events = [
 		type: 'Study Day',
 		summary: 'Study day with music philosopher Lydia Goehr (Columbia University) on music, technology, and AI.',
 		status: 'upcoming',
-		image: '',
+		image: '/images/people/lydiagoehr.jpg',
 		link: ''
 	},
 	{

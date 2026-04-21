@@ -1,10 +1,39 @@
 {
   "items": [
     {
-      "title": "Decentralised Creativity and Agential Systems in Music",
+      "title": "Adam Łukawski Presented “Performative Transactions” at SPA 2026 (University of Malta)",
+      "text": "At the 12th Annual SPA Conference, Vanishing Acts: AI, Performative Knowledge & Sustainable Memory (University of Malta, 25–28 March 2026), Posthuman Music researcher Adam Łukawski presented \"Performative Transactions: Worlding Compositional Ecosystems.\"\n\nThe talk outlined how compositional ecosystems can be understood as performative infrastructures, focusing on process, relations, and the distributed conditions of digital music-making.\n\nWe thank the organizers and participants for the excellent exchange and discussion during the conference.",
+      "date": "2026-03-28",
+      "image": "/images/news/E8B59855-A7BB-4371-AD5C-ED5493BED741.jpeg",
+      "link": "https://www.um.edu.mt/events/spa2026/",
+      "tags": [
+        "conference",
+        "presentation",
+        "ai",
+        "performative-transactions",
+        "malta"
+      ]
+    },
+    {
+      "title": "Leiden University SAILS Seminar: Adam Łukawski on Performative Transactions",
+      "text": "On Monday, 23 March 2026 (12:00–13:00, online), Adam Łukawski presented \"Performative Transactions: Worlding Compositional Ecosystems\" in the SAILS Lunch Time Seminar at Leiden University.\n\nThis seminar-format presentation focused on current Posthuman Music research and discussed how performative transactions can frame compositional practice across computational, social, and technical layers.\n\nSAILS stands for Society, Artificial Intelligence and Life Sciences, a Leiden University department dedicated to interdisciplinary work across these fields.",
+      "date": "2026-03-23",
+      "image": "/images/news/leidenuni.jpeg",
+      "link": "https://www.universiteitleiden.nl/en/events/2026/03/sails-lunch-time-seminar-adam-lukawski",
+      "tags": [
+        "seminar",
+        "presentation",
+        "ai",
+        "sails",
+        "leiden-university"
+      ]
+    },
+    {
+      "title": "Decentralised Creativity and Agential Systems in Music (conference)",
       "text": "Thank you to everyone who joined Decentralised Creativity and Agential Systems in Music at Orpheus Institute in Ghent on 17–18 November 2025.\n\nAcross two packed days, we shared research and artistic work on decentralised creativity in contemporary music and sound art—bringing together perspectives on agency, synthetic media, AI and machine learning in performance, and the infrastructures and governance questions that sit behind these systems (including blockchain and related approaches).\n\nA special thanks to our keynote speakers—Victoria Ivanova & Eva Jäger, Timothy Morton, Artemi-Maria Gioti, and Primavera De Filippi—for opening up the field and setting the tone for rich discussion.\n\nWe’re also grateful to every presenter and participant who contributed talks, sessions, and performance-presentations that kept the conversation grounded in practice.\n\nFinally, thank you to the Orpheus Institute team for making the event run so smoothly, and to everyone who travelled, listened closely, and asked hard questions.",
       "date": "2025-11-19",
       "image": "/images/news/stifters_dinge.jpeg",
+      "link": "https://orpheusinstituut.be/en/news-and-events/decentralised-creativity-conference",
       "tags": [
         "conference",
         "blockchain",

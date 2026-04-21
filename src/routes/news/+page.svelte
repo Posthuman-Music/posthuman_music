@@ -92,20 +92,50 @@
     <div class="news-list">
       {#each pagedItems as item (`${item.title}-${item.date || ''}`)}
         {@const imageSrc = resolveImage(item.image)}
+        {@const linkHref = typeof item.link === "string" ? item.link.trim() : ""}
         <article class="news-card anim-surface anim-static">
           {#if item.image}
             <div class="news-media">
-              <img
-                class="news-image"
-                src={imageSrc}
-                alt={item.title}
-                loading="lazy"
-              />
+              {#if linkHref}
+                <a
+                  class="news-link-wrap"
+                  href={linkHref}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <img
+                    class="news-image"
+                    src={imageSrc}
+                    alt={item.title}
+                    loading="lazy"
+                  />
+                </a>
+              {:else}
+                <img
+                  class="news-image"
+                  src={imageSrc}
+                  alt={item.title}
+                  loading="lazy"
+                />
+              {/if}
             </div>
           {/if}
           <div class="news-body">
             <p class="news-date">{formatDate(item.date)}</p>
-            <h2 class="card-title">{item.title}</h2>
+            {#if linkHref}
+              <h2 class="card-title">
+                <a
+                  class="news-title-link"
+                  href={linkHref}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  {item.title}
+                </a>
+              </h2>
+            {:else}
+              <h2 class="card-title">{item.title}</h2>
+            {/if}
             <p class="news-text">{item.text}</p>
             {#if item.tags?.length}
               <div class="news-tags">
@@ -113,6 +143,16 @@
                   <span class="news-tag">{tag}</span>
                 {/each}
               </div>
+            {/if}
+            {#if linkHref}
+              <a
+                class="button news-cta"
+                href={linkHref}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Event page
+              </a>
             {/if}
           </div>
         </article>
@@ -204,6 +244,16 @@
     width: 100%;
   }
 
+  .news-link-wrap {
+    display: block;
+    border-bottom: none;
+    opacity: 1;
+  }
+
+  .news-link-wrap:hover {
+    opacity: 1;
+  }
+
   .news-image {
     width: 100%;
     height: auto;
@@ -216,6 +266,15 @@
   .news-body {
     display: grid;
     gap: 12px;
+  }
+
+  .news-title-link {
+    border-bottom: none;
+    text-decoration: none;
+  }
+
+  .news-title-link:hover {
+    opacity: 1;
   }
 
   .news-date {
@@ -243,6 +302,10 @@
     text-transform: uppercase;
     border: 1px solid var(--panel-border);
     padding: 4px 8px;
+  }
+
+  .news-cta {
+    width: fit-content;
   }
 
   .news-empty {
