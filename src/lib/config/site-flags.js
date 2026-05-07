@@ -1,2 +1,2 @@
 export const MAINTENANCE_MODE = false;
-export const SHOW_RESONANCE_BOARD = false;
+export const SHOW_ADVISORY_BOARD = true;

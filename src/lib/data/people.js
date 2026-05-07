@@ -65,7 +65,7 @@ export const people = [
 	{
 		id: 'advisory-cathy-mulligan',
 		name: 'Catherine Mulligan',
-		role: 'Resonance Board Member',
+		role: 'Advisory Board Member',
 		bio:
 			'Catherine Mulligan is a technology researcher and executive focused on building trusted digital ecosystems at the intersection of AI, cybersecurity, and blockchain/distributed-ledger infrastructure, with a strong track record of connecting research, policy, and industry around responsible technology deployment. She is Managing Director of New Nordics AI and an Advanced Research Fellow at Imperial College London’s Institute for Security Science and Technology. She also serves as CTO for DataNet (UCL GovTech Lab), a programme developing low-level protocols for digital identity and interoperability between blockchain platforms and the wider internet.',
 		photo: '/images/people/mulligan.jpeg',
@@ -74,7 +74,7 @@ export const people = [
 	{
 		id: 'advisory-giuseppe-torre',
 		name: 'Giuseppe Torre',
-		role: 'Resonance Board Member',
+		role: 'Advisory Board Member',
 		bio:
 			'Giuseppe Torre is a digital artist, composer, and researcher whose work focuses on digital art practices, generative systems, and live coding in performance and real-time media. He is an Associate Professor at the University of Limerick and a member of its Digital Media & Arts Research Centre, combining practice-based work with critical scholarship on the aesthetic, ethical, and ontological stakes of digital technologies. His research engages open-source (FLOSS) culture, critical code studies, and phenomenology, and he is the author of An Ethico-Phenomenology of Digital Art Practices (Routledge, 2021).',
 		photo: '/images/people/torre.png',
@@ -83,7 +83,7 @@ export const people = [
 	{
 		id: 'advisory-victoria-ivanova',
 		name: 'Victoria Ivanova',
-		role: 'Resonance Board Member',
+		role: 'Advisory Board Member',
 		bio:
 			'Victoria Ivanova is a strategist, currently R&D Strategic Lead as part of Serpentine\'s Arts Technologies team where she leads the Future Art Ecosystems project that incubates new infrastructural prototypes at the intersection of culture, technology and society. She publishes and consults on innovative approaches to org design, policy, finance and rights. Her PhD, Infrastructural Praxis: A New Model for Art & Technology Curation and Organisational Innovation, positions art and technology as laboratory for testing new legal and economic models. Most recently, she led the Trusted Data Intermediary project together with Jennifer Ding, and co-designed a stewardship technology for art in partnership with RadicalxChange.',
 		photo: '/images/people/ivanova.jpeg',
@@ -92,7 +92,7 @@ export const people = [
 	{
 		id: 'advisory-eva-jaeger',
 		name: 'Eva Jäger',
-		role: 'Resonance Board Member',
+		role: 'Advisory Board Member',
 		bio:
 			'Eva Jäger is a London-based artist and curator, currently Curator of Arts Technologies and Creative AI Lead at Serpentine. She commissions artists working with advanced technologies and collaborates alongside these creators in teams that design novel approaches, workflows and philosophies for emerging tech. Most recently, she curated ‘The Call’ a project and exhibition in collaboration with the artists Holly Herndon and Mat Dryhurst. Eva also contributes to the Future Art Ecosystems project, working on annual briefings and prototypes, and serves as Co-Investigator of the Creative AI Lab (a joint initiative between Serpentine Arts Technologies and King\'s College London).',
 		photo: '/images/people/jager.jpg',
@@ -101,7 +101,7 @@ export const people = [
 	{
 		id: 'advisory-primavera-de-filippi',
 		name: 'Primavera de Filippi',
-		role: 'Resonance Board Member',
+		role: 'Advisory Board Member',
 		displayName: 'To be announced',
 		displayBio: '',
 		displayPhoto: '',
@@ -115,7 +115,7 @@ export const people = [
 	{
 		id: 'advisory-tba',
 		name: '(TBA)',
-		role: 'Resonance Board Member',
+		role: 'Advisory Board Member',
 		displayName: 'To be announced',
 		displayBio: '',
 		displayPhoto: '',

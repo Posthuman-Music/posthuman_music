@@ -45,7 +45,7 @@
 
 <section id="advisory-board" class="scroll-panel">
   <div class="container people-panel section-box anim-surface">
-    <h1 class="display people-title">Advisory board</h1>
+    <h1 class="display people-title">Advisory Board</h1>
     <p class="advisory-text">
       The Advisory Board acts as an external oversight and steering body for the
       whole programme. It provides ongoing expert guidance and feedback as the

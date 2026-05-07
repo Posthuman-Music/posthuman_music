@@ -6,7 +6,7 @@
       AI-generated compositions for authorship, creativity, human-artificial
       agency, and the potential for algorithmic bias or discrimination. The
       project is committed to staying up to date with developments in these
-      areas, including the European AI Act (2024). Together with the Resonance
+      areas, including the European AI Act (2024). Together with the Advisory
       Board the project will ask: How do we attribute creativity and rights to
       AI-generated compositions? How might these technologies redefine musical
       creativity and human artists' roles? What are the implications of
