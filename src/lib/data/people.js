@@ -76,7 +76,7 @@ export const people = [
 		name: 'Giuseppe Torre',
 		role: 'Advisory Board Member',
 		bio:
-			'Giuseppe Torre is a digital artist, composer, and researcher whose work focuses on digital art practices, generative systems, and live coding in performance and real-time media. He is an Associate Professor at the University of Limerick and a member of its Digital Media & Arts Research Centre, combining practice-based work with critical scholarship on the aesthetic, ethical, and ontological stakes of digital technologies. His research engages open-source (FLOSS) culture, critical code studies, and phenomenology, and he is the author of An Ethico-Phenomenology of Digital Art Practices (Routledge, 2021).',
+			'Giuseppe Torre is an internationally recognised scholar, artist, and educator working at the intersection of digital art, philosophy, and open-source culture. As Associate Professor at the University of Limerick and a member of the Digital Media & Arts Research Centre, he explores the ethical, aesthetic, and phenomenological dimensions of digital technologies. Drawing on phenomenology, media theory, and continental thought, his work examines how these technologies shape creative practices. His writings are published by major presses such as Routledge, Palgrave, Springer, and MIT Press.',
 		photo: '/images/people/torre.png',
 		focus: ['Computer music', 'Digital arts']
 	},
