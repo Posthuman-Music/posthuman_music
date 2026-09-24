@@ -57,12 +57,25 @@
 
 	const canonicalBase = 'https://posthumanmusic.eu';
 	const canonical = $derived.by(() => `${canonicalBase}${page.url.pathname}`);
+	const routeTitles = {
+		'/about': 'About',
+		'/research-strands': 'Research Strands',
+		'/people': 'Team',
+		'/advisory-board': 'Advisory Board',
+		'/events': 'Events',
+		'/ethics': 'Ethics',
+		'/accessibility': 'Accessibility Statement',
+	};
 	const pageTitle = $derived.by(() => {
 		if (maintenanceGateActive) return 'Posthuman Music — Website in construction';
 		const path = page.url.pathname;
+		if (path.startsWith('/glossary/') && page.data?.entry?.term) {
+			return `Posthuman Music — ${page.data.entry.term} — Glossary`;
+		}
 		if (path.startsWith('/news')) return 'Posthuman Music — News';
 		if (path.startsWith('/glossary')) return 'Posthuman Music — Glossary';
 		if (path.startsWith('/foundations')) return 'Posthuman Music — Foundations';
+		if (routeTitles[path]) return `Posthuman Music — ${routeTitles[path]}`;
 		return 'Posthuman Music - ERC Advanced Grant';
 	});
 

@@ -1,9 +1,3 @@
-<script>
-  import { page } from "$app/state";
-
-  const showCms = $derived.by(() => page.url.pathname === "/news");
-</script>
-
 <footer class="site-footer anim-surface">
   <div class="container grid two">
     <div class="footer-block">
@@ -14,10 +8,11 @@
         (Grant Agreement No. 101200558).
       </p>
       <a class="footer-link" href="/accessibility">Accessibility statement</a>
+      <button class="footer-link preferences-link" type="button" onclick={() => window.dispatchEvent(new Event("pm-cookie-preferences"))}>Cookie preferences</button>
     </div>
     <div class="footer-block">
       <p class="eyebrow">Contact</p>
-      <p class="footer-text">paulo.deassis@orpheusinstituut.be</p>
+      <a class="footer-text contact-link" href="mailto:paulo.deassis@orpheusinstituut.be">paulo.deassis@orpheusinstituut.be</a>
     </div>
   </div>
 </footer>
@@ -62,16 +57,20 @@
 
   .footer-text {
     max-width: 420px;
-    font-size: 0.8rem;
+    font-size: var(--text-meta);
   }
 
   .footer-link {
     font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: var(--text-small);
+    letter-spacing: 0.015em;
     color: var(--panel-text);
   }
+
+  .preferences-link { align-self: flex-start; padding: 0; border: 0; background: none; cursor: pointer; min-height: 32px; }
+  .footer-link, .contact-link { border-bottom: 0; }
+  .footer-link:hover, .contact-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .contact-link { overflow-wrap: anywhere; }
 
   @media (max-width: 900px) {
     .site-footer {

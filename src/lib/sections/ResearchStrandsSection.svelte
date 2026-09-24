@@ -1,643 +1,478 @@
 <script>
-  import { fade } from "svelte/transition";
-  import { onMount } from "svelte";
-  import StrandSection from "$lib/components/StrandSection.svelte";
+  import { onMount, tick } from "svelte";
+  import { page } from "$app/state";
+  import { replaceState } from "$app/navigation";
+  import ResearchFramework from "$lib/components/ResearchFramework.svelte";
+  import StrandDialog from "$lib/components/StrandDialog.svelte";
   import { strands } from "$lib/data/strands.js";
+  import { strandDetails } from "$lib/data/strand-details.js";
+  import { storyFrame, progressForStory, stageStops } from "$lib/framework/story.js";
 
-  const rsImages = [
-    {
-      id: "all",
-      label: "All RS",
-      src: "/images/angel.jpeg",
-      alt: "Project visual",
-    },
-    {
-      id: "rs1",
-      label: "RS 1",
-      src: "/images/RS1.jpeg",
-      alt: "Research Strand 1 visual",
-    },
-    {
-      id: "rs2",
-      label: "RS 2",
-      src: "/images/RS2.jpeg",
-      alt: "Research Strand 2 visual",
-    },
-    {
-      id: "rs3",
-      label: "RS 3",
-      src: "/images/RS3.jpeg",
-      alt: "Research Strand 3 visual",
-    },
-    {
-      id: "rs4",
-      label: "RS 4",
-      src: "/images/RS4.jpeg",
-      alt: "Research Strand 4 visual",
-    },
-  ];
-
-  let activeId = $state("all");
+  let { headingLevel = 1 } = $props();
+  const instanceId = $props.id();
+  const headingId = `${instanceId}-strands-heading`;
+  let track, scene, copy, storyHeading;
+  let scrollCue = $state();
+  let guided = $state(false);
+  let narrow = $state(false);
+  let stickyTop = $state(16);
+  let stageHeight = $state(760);
+  let progress = $state(0);
+  let frame = $state(storyFrame(0));
   let activeStrand = $state(null);
+  let readingStage = $state("overview");
+  let layout = $state({ width: 0, height: 0, overview: 0, overviewTop: 0, cueTop: 0, compact: 0, copyTop: 0, diagramTop: 0 });
+  let refresh = async () => {};
+  let navigateStage = async () => {};
+  const navigationStops = [
+    { id: "overview", slug: "research-overview", label: "Overview", title: "Overview of research strands" },
+    ...strands.map((strand) => ({ ...strand, label: `RS${Number(strand.id)}` })),
+  ];
+  const currentStage = $derived(guided ? frame.strandId ?? "overview" : readingStage);
+  const mix = (from, to, amount) => from + (to - from) * amount;
+  const diagramWidth = $derived(mix(layout.overview, layout.compact, frame.compact));
+  const diagramLeft = $derived(mix((layout.width - layout.overview) / 2, narrow ? (layout.width - layout.compact) / 2 : 0, frame.compact));
+  const diagramTop = $derived(mix(layout.overviewTop, layout.diagramTop, frame.compact));
 
-  const strandPopupContent = {
-    "01": {
-      title: "Research Strand 1. Posthumanism and Assemblage Theory",
-      paragraphs: [
-        "This research strand explores the intersection of posthumanism and assemblage theory in relation to emerging digital musical practices, particularly AI and blockchain based. As music undergoes a significant transition into the algorithmic and posthuman-agential realm, there is a critical need for new philosophical frameworks to understand, situate and guide these changes.",
-        "This line of research will investigate how posthuman perspectives and assemblage theory can offer insights into the evolving relationships between human and nonhuman agents in musical creation, challenging traditional notions of authorship, agency, and the work-concept.",
-        "By examining the implications of AI, blockchain, and other digital technologies on musical practices, this strand aims to develop new theoretical models that can address the complex assemblages of human and nonhuman elements in contemporary music-making.",
-      ],
-      questionsTitle: "RS1 - Research Questions",
-      questions: [
-        "How can posthumanist perspectives inform our understanding of agency and creativity in AI-enhanced musical practices?",
-        "In what ways does assemblage theory offer new models for conceptualizing musical works in the digital age?",
-        "How do emerging technologies like AI and blockchain challenge and reshape traditional notions of the artwork and its constitutive parts?",
-        "How do emerging technologies like AI and blockchain challenge and reshape traditional notions of the artwork and its constitutive parts?",
-      ],
-    },
-    "02": {
-      title: "Research Strand 2. Decentralized Creativity: algorithmic Agency",
-      paragraphs: [
-        "This research strand will examine how artificial intelligence and blockchain technologies are reshaping artistic practices, cultural production, and notions of creativity from the perspective of digital media studies.",
-        "Building on recent scholarship exploring the critical and disruptive potential of AI art (Catlow et al 2017; O'Dair 2021; O'Dwyer 2017; Whitaker 2019; Zeilinger 2022b), this strand will investigate how these technologies enable new forms of distributed authorship and challenge traditional intellectual property regimes.",
-        "Of particular interest is how AI and blockchain afford tactical interventions (Zeilinger 2022b) that can destabilize conventional ideas of human creative agency and ownership of cultural works.",
-        "This strand will develop new theoretical frameworks and methodologies for analyzing AI/blockchain art projects as 'posthumanist agential assemblages' (Zeilinger 2022b) that redistribute creative agency across human and nonhuman actors.",
-        "By studying emerging practices at the intersection of AI, blockchain, and the arts, this research aims to shed light on broader societal implications of these technologies and contribute to debates around the future governance of artificial intelligence and digital assets in cultural domains.",
-      ],
-      questionsTitle: "RS2 - Research Questions",
-      questions: [
-        "How do AI and blockchain technologies enable new forms of distributed authorship and creative agency in artistic practices?",
-        "In what ways do AI/blockchain art projects challenge existing intellectual property regimes and notions of cultural ownership?",
-        "What new theoretical frameworks and methodologies are needed to analyze AI and blockchain-based artworks as posthuman agential assemblages?",
-        "How might the context-specific (tactical) use of AI and blockchain in art point towards alternative models for governing these technologies in wider cultural and economic spheres?",
-      ],
-    },
-    "03": {
-      title: "Research Strand 3: New Creative Practices with AI and Blockchain",
-      paragraphs: [
-        "Research Strand 3 addresses creative challenges and opportunities posed by AI and blockchain for music. As traditional notions of composition and performance become increasingly inadequate in the face of these emerging technologies, this RS explores novel forms of collaboration between human composers and AI agents, aiming to enhance creative processes and redefine artistic agency.",
-        "In close collaboration with RS4, this strand will conduct practice-based research on four main topics: (1) Generative AI, exploring human-AI collaborative composition; (2) Generative NFTs, examining dynamic digital assets; (3) Algorithmic Workflows, integrating AI and blockchain into traditional practices; (4) Particalisation of Music, investigating the deconstruction and reassembly of musical works.",
-      ],
-      questionsTitle: "RS3 - Research Questions",
-      questions: [
-        "How could musical works be deconstructed and reassembled to accommodate the fluid and dynamic potential of new technologies?",
-        "What frameworks and workflows could be developed to integrate AI-generated and blockchain content into traditional music practices?",
-        "How can the creation of dynamic digital assets on the blockchain influence creative music practices?",
-      ],
-    },
-    "04": {
-      title: "Research Strand 4 - Creative Lab",
-      paragraphs: [
-        "This experimental research strand will focus on generative art, including AI tools and blockchain's smart contracts as part of the generative process. Beyond investigations on the role of AI in tasks such as classification, recommendation, or plagiarism detection, we will focus on the creative potentials of AI as a proactive and generative agent in music composition.",
-        "The researchers involved in this RS will be composers and sound artists with excellent knowledge of coding and AI tools. The inclusion of Generative AI made by composers as central part of the research enables a critical and creative examination of the notions of creativity and authorship in the digital age, challenging existing paradigms and considering whether AI can exhibit true creativity, or if it simply reconfigures human creative outputs through sophisticated algorithmic processes.",
-        "This exploration is essential for articulating the future roles of composers and musicians in an increasingly technologically fully-integrated landscape.",
-        "While the project will remain stylistically agnostic and open to diverse musical languages, the core research team is particularly trained in Western notated art music, which will be critically examined as a starting point for the investigations.",
-      ],
-      questionsTitle: "RS4 Starting Research Questions",
-      questions: [
-        "How can AI and blockchain technologies be integrated to create new forms of generative music that exhibit posthuman agency?",
-        'In what ways do smart contracts on the blockchain enable the creation of evolving, "living" musical works that challenge traditional notions of authorship and ownership?',
-        "What new creative methodologies emerge when composers become designers of AI and blockchain-based generative systems?",
-        'How might the concept of "blockchain vitalism" be applied to create musical works that autonomously evolve and interact with human audiences?',
-        "What are the ethical and aesthetic implications of distributing creative agency between human composers, AI systems, and blockchain networks in music creation?",
-      ],
-    },
-  };
-
-  const toneClassFor = (strand) =>
-    strand.id === "01"
-      ? "tone-rs1"
-      : strand.id === "02"
-        ? "tone-rs2"
-        : strand.id === "03"
-          ? "tone-rs3"
-          : "tone-rs4";
-
-  const openStrandModal = (strand) => {
-    activeStrand = strand;
-  };
-
-  const closeStrandModal = () => {
+  async function closeStrand() {
     activeStrand = null;
-  };
+    await tick();
+    await refresh();
+  }
 
-  const preloadImages = () => {
-    if (typeof window === "undefined") return;
-    rsImages.forEach((item) => {
-      const img = new Image();
-      img.decoding = "async";
-      img.src = item.src;
-      if (img.decode) img.decode().catch(() => {});
+  function selectStage(event, stop) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const destination = new URL(window.location.href);
+    destination.hash = stop.slug;
+    replaceState(destination, page.state);
+    void navigateStage(stop.id);
+  }
+
+  onMount(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileHeader = window.matchMedia("(max-width: 900px)");
+    const smallScreen = window.matchMedia("(max-width: 700px)");
+    let disposed = false;
+    let scrollFrame = 0;
+    let measureFrame = 0;
+    let measuring = false;
+    let measureAgain = false;
+    const observedSizes = new WeakMap();
+
+    function updateProgress() {
+      scrollFrame = 0;
+      if (disposed || activeStrand) return;
+      if (!guided) {
+        let next = "overview";
+        for (const strand of strands) {
+          if (document.getElementById(strand.slug)?.getBoundingClientRect().top <= stickyTop + 120) next = strand.id;
+        }
+        readingStage = next;
+        return;
+      }
+      const bounds = track.getBoundingClientRect();
+      const next = progressForStory({
+        top: bounds.top,
+        height: track.offsetHeight,
+        viewportHeight: stageHeight + stickyTop,
+        stickyTop,
+      });
+      if (next !== progress) {
+        progress = next;
+        frame = storyFrame(progress);
+      }
+    }
+
+    function scheduleProgress() {
+      if (!scrollFrame && !activeStrand) {
+        scrollFrame = requestAnimationFrame(updateProgress);
+      }
+    }
+
+    async function measure() {
+      if (disposed || activeStrand) return;
+      if (measuring) {
+        measureAgain = true;
+        return;
+      }
+      measuring = true;
+      try {
+        const wasGuided = guided;
+        const before = track.getBoundingClientRect();
+        const beforeHeight = track.offsetHeight;
+        const beforeScroll = window.scrollY;
+        const oldProgress = wasGuided ? progressForStory({
+          top: before.top,
+          height: beforeHeight,
+          viewportHeight: stageHeight + stickyTop,
+          stickyTop,
+        }) : 0;
+        const wasInside = wasGuided && before.top <= stickyTop && before.bottom > stickyTop;
+        const wasBelow = before.bottom <= stickyTop;
+        stickyTop = mobileHeader.matches ? 72 : 16;
+        const viewportHeight = Math.min(window.innerHeight, window.visualViewport?.height ?? window.innerHeight);
+        stageHeight = Math.max(0, Math.floor(viewportHeight - stickyTop - 16));
+        guided = !motion.matches && stageHeight >= 480 && track.clientWidth >= 250;
+        narrow = track.clientWidth < 760;
+        await tick();
+        if (disposed) return;
+
+        if (guided) {
+          const width = scene.clientWidth;
+          const height = scene.clientHeight;
+          const copyHeight = Math.max(...Array.from(copy.children, (element) => element.offsetHeight));
+          const ratio = 1320 / 810;
+          // Keep the phone overview and cue together; retain the raised desktop diagram.
+          const cueGap = 18;
+          const cueSpace = (scrollCue?.offsetHeight ?? 0) + cueGap;
+          const overviewLimit = Math.min(width, Math.max(0, height - cueSpace - 16) * ratio);
+          const overviewCenter = (height - cueSpace) / 2;
+          const compact = Math.min(overviewLimit, narrow
+            ? Math.min(width * 0.94, Math.max(0, height - copyHeight - 30) * ratio)
+            : Math.min(width * 0.56, Math.max(0, height - 16) * ratio));
+          // Reduce only the introduction; the individual strands retain their size.
+          const overview = Math.min(overviewLimit, Math.max(240, compact, overviewLimit * 0.84));
+          const compactHeight = compact / ratio;
+          const fits = narrow
+            ? compactHeight >= 125 && compactHeight + copyHeight + 24 <= height
+            : copyHeight + 16 <= height && compactHeight <= height;
+          if (!fits || overview < 240) {
+            guided = false;
+          } else {
+            const groupTop = narrow ? (height - compactHeight - 24 - copyHeight) / 2 : 0;
+            layout = {
+              width,
+              height,
+              overview,
+              overviewTop: smallScreen.matches
+                ? overviewCenter
+                : Math.min(overviewCenter, overview / ratio / 2 + 12),
+              cueTop: overviewCenter + overview / ratio / 2 + cueGap,
+              compact,
+              diagramTop: narrow ? groupTop + compactHeight / 2 : height / 2,
+              copyTop: narrow ? groupTop + compactHeight + 24 : (height - copyHeight) / 2,
+            };
+          }
+        }
+        if (!guided) {
+          progress = 0;
+          frame = storyFrame(0);
+        }
+        await tick();
+        if (disposed) return;
+
+        // Resizing keeps the current reading position instead of jumping strands.
+        if (wasInside) {
+          const top = track.getBoundingClientRect().top + window.scrollY - stickyTop;
+          const travel = guided ? track.offsetHeight - stageHeight : 0;
+          window.scrollTo({ top: Math.max(0, top + oldProgress * travel), behavior: "auto" });
+        } else if (wasBelow && track.offsetHeight !== beforeHeight) {
+          window.scrollTo({ top: Math.max(0, beforeScroll + track.offsetHeight - beforeHeight), behavior: "auto" });
+        }
+        updateProgress();
+      } finally {
+        measuring = false;
+        if (measureAgain && !disposed) {
+          measureAgain = false;
+          scheduleMeasure();
+        }
+      }
+    }
+
+    function scheduleMeasure() {
+      if (disposed || measureFrame) return;
+      measureFrame = requestAnimationFrame(() => {
+        measureFrame = 0;
+        void measure();
+      });
+    }
+
+    async function goToStage(id) {
+      const stop = navigationStops.find((item) => item.id === id);
+      if (!stop || disposed) return;
+      await measure();
+      if (disposed) return;
+      if (guided) {
+        const start = track.getBoundingClientRect().top + window.scrollY - stickyTop;
+        const travel = track.offsetHeight - stageHeight;
+        window.scrollTo({ top: Math.max(0, start + stageStops[stop.id] * travel), behavior: "auto" });
+        updateProgress();
+      } else {
+        document.getElementById(stop.slug)?.scrollIntoView({ block: "start" });
+        readingStage = stop.id;
+      }
+    }
+
+    function followHash() {
+      const stop = navigationStops.find((item) => "#" + item.slug === window.location.hash);
+      if (stop) void goToStage(stop.id);
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      let changed = false;
+      for (const entry of entries) {
+        // Header wrapping changes the space available for the diagram and copy.
+        const size = `${entry.contentRect.width}:${entry.target === storyHeading ? entry.contentRect.height : ""}`;
+        if (observedSizes.get(entry.target) !== size) {
+          observedSizes.set(entry.target, size);
+          changed = true;
+        }
+      }
+      if (changed) scheduleMeasure();
     });
-  };
+    observer.observe(track);
+    observer.observe(storyHeading);
+    refresh = measure;
+    navigateStage = goToStage;
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    window.visualViewport?.addEventListener("resize", scheduleMeasure);
+    window.addEventListener("hashchange", followHash);
+    motion.addEventListener("change", scheduleMeasure);
+    void measure().then(followHash);
+    document.fonts?.ready.then(() => { if (!disposed) scheduleMeasure(); });
 
-  onMount(preloadImages);
-
-  $effect(() => {
-    if (typeof document === "undefined") return;
-    document.documentElement.style.overflow = activeStrand ? "hidden" : "";
     return () => {
-      document.documentElement.style.overflow = "";
+      disposed = true;
+      cancelAnimationFrame(scrollFrame);
+      cancelAnimationFrame(measureFrame);
+      observer.disconnect();
+      window.removeEventListener("scroll", scheduleProgress);
+      window.removeEventListener("resize", scheduleMeasure);
+      window.visualViewport?.removeEventListener("resize", scheduleMeasure);
+      window.removeEventListener("hashchange", followHash);
+      motion.removeEventListener("change", scheduleMeasure);
+      refresh = async () => {};
+      navigateStage = async () => {};
     };
   });
 </script>
 
-<section class="container strands-panel section-box anim-surface">
-  <h1 class="display strands-title">Research Strands</h1>
-
-  <div class="strand-list" aria-label="Research strands">
-    {#each strands as strand (strand.slug)}
-      <div
-        class={`strand-tone ${toneClassFor(strand)}`}
-      >
-        <StrandSection {strand} />
-        <button
-          class="strand-open"
-          type="button"
-          aria-label={`Open details for Research Strand ${strand.id}: ${strand.title}`}
-          onclick={() => openStrandModal(strand)}
-        ></button>
-      </div>
-    {/each}
-  </div>
-
-  <div class="rs-media" aria-label="Research strand images">
+<section class="container strands-panel section-box" class:guided class:narrow aria-labelledby={headingId}>
+  <div
+    class="story-track"
+    id="research-overview"
+    bind:this={track}
+    style:height={guided ? stageHeight * 5.5 + "px" : "auto"}
+  >
     <div
-      class="rs-buttons"
-      role="group"
-      aria-label="Select a research strand image"
+      class="story-stage"
+      style:height={guided ? stageHeight + "px" : "auto"}
+      style:top={stickyTop + "px"}
+      data-story-stage={guided ? frame.strandId ?? "overview" : "reading"}
     >
-      {#each rsImages as item (item.id)}
-        <button
-          class="button"
-          class:rs1={item.id === "rs1"}
-          class:rs2={item.id === "rs2"}
-          class:rs3={item.id === "rs3"}
-          class:rs4={item.id === "rs4"}
-          class:active={activeId === item.id}
-          type="button"
-          aria-pressed={activeId === item.id}
-          onclick={() => (activeId = item.id)}
+      <header class="strands-heading" bind:this={storyHeading}>
+        <svelte:element this={`h${headingLevel}`} class="display strands-title" id={headingId}>Research Strands</svelte:element>
+        <a class="leaflet-link" href="/documents/Posthuman_Music.pdf" target="_blank" rel="noopener">
+          Project leaflet <span class="file-type">PDF</span><span aria-hidden="true"> ↗</span>
+        </a>
+        <div class="story-navigation-row">
+          <nav class="story-navigation" aria-label="Explore research strands">
+            {#each navigationStops as stop (stop.id)}
+              <a
+                href={`#${stop.slug}`}
+                class:current={currentStage === stop.id}
+                aria-current={currentStage === stop.id ? "step" : undefined}
+                aria-label={stop.id === "overview" ? stop.title : `Research Strand ${Number(stop.id)}: ${stop.title}`}
+                onclick={(event) => selectStage(event, stop)}
+              >{stop.label}</a>
+            {/each}
+          </nav>
+        </div>
+      </header>
+
+      <div class="story-scene" bind:this={scene}>
+        <div
+          class="framework-visual"
+          style:width={guided ? diagramWidth + "px" : "100%"}
+          style:left={guided ? diagramLeft + "px" : null}
+          style:top={guided ? diagramTop + "px" : null}
         >
-          {item.label}
-        </button>
-      {/each}
-    </div>
-    <div class="about-image-figure" aria-live="polite">
-      {#each rsImages as item (item.id)}
-        <img
-          class:active={activeId === item.id}
-          src={item.src}
-          alt={item.alt}
-          loading="eager"
-          decoding="async"
-        />
-      {/each}
-    </div>
-    <div class="rs-download">
-      <a
-        class="button anim-surface anim-static rs-download-button"
-        href="/documents/Posthuman_Music.pdf"
-        target="_blank"
-        rel="noopener"
-      >
-        Printable leaflet of the project (PDF)
-      </a>
+          <ResearchFramework selectedId={guided ? frame.strandId : null} compact={guided && frame.compact > 0.5} />
+        </div>
+        {#if guided}
+          <p
+            class="scroll-cue"
+            bind:this={scrollCue}
+            style:top={layout.cueTop + "px"}
+            style:opacity={1 - frame.compact}
+            aria-hidden={frame.compact >= 1 ? "true" : undefined}
+          >
+            Scroll to explore the four research strands <span aria-hidden="true">↓</span>
+          </p>
+        {/if}
+        <div class="story-copy" bind:this={copy} style:top={guided ? layout.copyTop + "px" : null}>
+          {#each strands as strand (strand.id)}
+            <article
+              class="story-strand"
+              class:story-hidden={guided && frame.strandId !== strand.id}
+              id={strand.slug}
+              data-strand-id={strand.id}
+              aria-labelledby={strand.slug + "-title"}
+              aria-hidden={guided && frame.strandId !== strand.id ? "true" : undefined}
+              inert={guided && (frame.strandId !== strand.id || frame.textOpacity < 0.05)}
+              style:opacity={guided ? frame.textOpacity : 1}
+              style:transform={guided ? "translateY(" + frame.textOffset + "px)" : null}
+            >
+              <p class="strand-number">Research Strand {Number(strand.id)}</p>
+              <svelte:element this={`h${headingLevel + 1}`} class="strand-title" id={strand.slug + "-title"}>{strand.title}</svelte:element>
+              <p class="strand-lead">
+                <span>{strand.leadLabel ?? "Lead researcher"}</span>
+                {strand.lead}
+              </p>
+              <p class="strand-description">{strand.description}</p>
+              <button
+                class="strand-open"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`Read full strand: Research Strand ${Number(strand.id)}, ${strand.title}`}
+                onclick={() => (activeStrand = strand)}
+              >Read full strand <span aria-hidden="true">↗</span></button>
+            </article>
+          {/each}
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 {#if activeStrand}
-  {@const modalContent = strandPopupContent[activeStrand.id]}
-  <div
-    class="rs-modal-backdrop"
-    role="presentation"
-    onclick={closeStrandModal}
-    transition:fade={{ duration: 160 }}
-  >
-    <div
-      class="rs-modal-panel"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${modalContent?.title ?? activeStrand.title} details`}
-      tabindex="-1"
-      onclick={(event) => event.stopPropagation()}
-      onkeydown={(event) => event.key === "Escape" && closeStrandModal()}
-      transition:fade={{ duration: 160 }}
-    >
-      <div class="rs-modal-header">
-        <button class="button rs-modal-close" type="button" onclick={closeStrandModal}>
-          Back to Research Strands
-        </button>
-      </div>
-
-      <article class={`rs-modal-card ${toneClassFor(activeStrand)}`}>
-        <p class="rs-modal-eyebrow">Research Strand {activeStrand.id}</p>
-        <h2 class="rs-modal-title">{modalContent?.title ?? activeStrand.title}</h2>
-        <div class="rs-modal-meta">
-          <p class="rs-modal-lead-label">{activeStrand.leadLabel ?? "Lead researcher"}</p>
-          <p class="rs-modal-lead">{activeStrand.lead}</p>
-        </div>
-
-        {#if modalContent}
-          <div class="rs-modal-content">
-            {#each modalContent.paragraphs as paragraph}
-              <p>{paragraph}</p>
-            {/each}
-
-            <h3>{modalContent.questionsTitle}</h3>
-            <ul>
-              {#each modalContent.questions as question}
-                <li>{question}</li>
-              {/each}
-            </ul>
-          </div>
-        {/if}
-      </article>
-    </div>
-  </div>
+  <StrandDialog strand={activeStrand} content={strandDetails[activeStrand.id]} onclose={closeStrand} />
 {/if}
 
 <style>
   .strands-panel {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(20px, 4vw, 36px);
-    max-width: var(--max-width);
-  }
-
-  .strands-title {
-    margin: 0;
-  }
-
-  .strand-list {
-    display: grid;
-    gap: clamp(24px, 4vw, 40px);
-  }
-
-  .strand-tone {
-    background: transparent;
-    display: flex;
-    position: relative;
-  }
-
-  .strand-tone :global(.strand-section) {
-    background-color: inherit;
-    background-image: none;
-    flex: 1;
-  }
-
-  .strand-tone :global(.strand-section)::before,
-  .strand-tone :global(.strand-section)::after {
-    display: none;
-  }
-
-  .tone-rs1 {
-    background: rgb(206 212 218);
-  }
-
-  .tone-rs2 {
-    background: rgb(247 232 232);
-  }
-
-  .tone-rs3 {
-    background: rgb(226 236 230);
-  }
-
-  .tone-rs4 {
-    background: rgb(246 232 201);
-  }
-
-  .strand-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(12px, 3vw, 18px);
-  }
-
-  .strand-open {
-    position: absolute;
-    inset: 0;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    z-index: 2;
-  }
-
-  .strand-open:focus-visible {
-    outline: 2px solid #000000;
-    outline-offset: 4px;
-  }
-
-  .strand-tone:hover :global(.strand-section) {
-    filter: brightness(1.02);
-  }
-
-  @media (min-width: 1200px) {
-    .strand-list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(12px, 2vw, 20px);
-    }
-  }
-
-  .rs-media {
-    display: grid;
-    gap: clamp(18px, 3vw, 28px);
-    width: min(100%, var(--max-width));
-  }
-
-  .rs-buttons {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0;
-    width: 100%;
-  }
-
-  .rs-buttons .button {
-    box-shadow: none;
-    justify-content: center;
-    width: 100%;
-    border: none;
-    border-radius: 0;
-    font-size: 0.65rem;
-    letter-spacing: 0.16em;
-    padding: 10px 8px;
-    text-transform: uppercase;
-    background: var(--panel-fill);
-    color: var(--panel-muted-2);
-    cursor: pointer;
-    transition:
-      background 0.15s ease,
-      color 0.15s ease;
-  }
-
-  .rs-buttons .button.rs1 {
-    background: rgb(206 212 218);
-  }
-
-  .rs-buttons .button.rs2 {
-    background: rgb(247 232 232);
-  }
-
-  .rs-buttons .button.rs3 {
-    background: rgb(226 236 230);
-  }
-
-  .rs-buttons .button.rs4 {
-    background: rgb(246 232 201);
-  }
-
-  .rs-buttons .button:hover,
-  .rs-buttons .button.active {
-    box-shadow: none;
-    background: var(--panel-text);
-    color: var(--paper);
-    transform: none;
-  }
-
-  .rs-buttons .button.active {
-    background: var(--panel-text);
-    color: var(--paper);
-  }
-
-  .rs-buttons .button:hover {
-    color: var(--paper);
-  }
-
-  .about-image-figure {
-    position: relative;
-    width: 100%;
-    border: none;
-    border-radius: 0;
-    display: block;
+    max-width: calc(var(--max-width) + 160px);
+    padding-inline: clamp(12px, 2vw, 24px);
+    padding-block: clamp(28px, 4vw, 48px);
+    color: var(--ink);
     background: var(--page-bg);
-    isolation: isolate;
-    aspect-ratio: 16 / 9;
-    min-height: clamp(220px, 34vw, 440px);
-    overflow: hidden;
+    border-radius: 0;
   }
 
-  .about-image-figure img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: none;
-    background-color: var(--page-bg);
-    mix-blend-mode: multiply;
+  .story-track { position: relative; scroll-margin-top: 84px; }
+  .story-stage { display: flex; flex-direction: column; gap: clamp(18px, 2.5vw, 28px); }
+  .guided .story-stage { position: sticky; }
+  .strands-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
+  .strands-title { margin: 0; color: var(--ink); }
+  .leaflet-link {
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1.5;
   }
+  .file-type { color: var(--ash); font-size: 0.75rem; margin-left: 4px; }
 
-  .about-image-figure img.active {
-    opacity: 1;
-  }
-
-  .rs-download {
+  .story-navigation-row { flex-basis: 100%; width: 100%; }
+  .story-navigation {
+    position: relative;
     display: flex;
-    justify-content: flex-end;
+    gap: 0;
+    width: min(100%, 340px);
+    margin-top: 2px;
   }
-
-  .rs-download-button {
-    font-size: 0.75rem;
-    padding: 8px 12px;
-    letter-spacing: 0.08em;
-    text-transform: none;
-    text-align: left;
-  }
-
-  .rs-download-button:hover,
-  .rs-download-button:focus-visible {
-    background: var(--panel-text);
-    color: var(--paper);
-  }
-
-  .rs-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 1400;
+  .story-navigation::before { position: absolute; top: 9px; left: 0; right: 0; height: 1px; background: var(--line); content: ""; }
+  .story-navigation a {
+    position: relative;
     display: flex;
-    align-items: center;
+    flex: 1;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: flex-end;
     justify-content: center;
-    padding: clamp(18px, 4vw, 48px);
-    background: rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(2px);
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
+    padding: 16px 4px 3px;
+    border: 0;
+    color: color-mix(in srgb, var(--ink) 62%, var(--paper));
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-decoration: none;
   }
+  .story-navigation a:first-child { flex: 1.6; }
+  .story-navigation a::before { position: absolute; top: 5px; left: calc(50% - 0.5px); width: 1px; height: 9px; background: currentColor; content: ""; transition: transform 180ms ease; }
+  .story-navigation a.current { color: var(--ink); font-weight: 600; }
+  .story-navigation a.current::before { width: 2px; left: calc(50% - 1px); transform: scaleY(1.55); }
+  .story-navigation a:hover { color: var(--ink); opacity: 1; }
+  .story-navigation a:hover::before { transform: scaleY(1.55); }
 
-  .rs-modal-panel {
-    width: min(980px, 92vw);
-    background: #fdfdfd;
-    box-shadow: var(--shadow-soft);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: clamp(18px, 3vw, 28px);
-    overflow-x: hidden;
-  }
-
-  .rs-modal-header {
-    display: flex;
-    justify-content: flex-end;
-    background: #fdfdfd;
-  }
-
-  .rs-modal-close {
-    align-self: flex-start;
-  }
-
-  .rs-modal-card {
-    padding: clamp(18px, 3vw, 28px);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    color: #000000;
-    box-shadow: var(--shadow-soft);
-  }
-
-  .rs-modal-eyebrow {
+  .story-scene { position: relative; min-width: 0; }
+  .guided .story-scene { flex: 1; min-height: 0; }
+  .framework-visual { margin-inline: auto; }
+  .guided .framework-visual { position: absolute; margin: 0; transform: translateY(-50%); }
+  .scroll-cue {
+    position: absolute;
+    inset: 0 0 auto;
     margin: 0;
+    color: var(--ink);
+    text-align: center;
+    font-family: var(--body);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    font-weight: 500;
+    line-height: 1.5;
+    text-wrap: balance;
+    pointer-events: none;
+  }
+  .scroll-cue span { display: inline-block; margin-left: 12px; font-size: 1.2em; }
+
+  .story-copy { margin-top: 28px; }
+  .guided .story-copy { position: absolute; right: 0; width: 41%; margin-top: 0; }
+  .guided.narrow .story-copy { width: 100%; }
+  .story-strand { display: flex; flex-direction: column; align-items: flex-start; padding-block: 30px; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
+  .guided .story-strand { position: absolute; inset: 0 0 auto; padding: 0; border: 0; }
+  .story-hidden { visibility: hidden; pointer-events: none; }
+
+  .story-strand .strand-number {
+    margin: 0 0 14px;
+    color: color-mix(in srgb, var(--ink) 62%, var(--paper));
     font-family: var(--mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #000000;
-  }
-
-  .rs-modal-title {
-    margin: 0;
-    font-family: var(--display);
-    font-size: clamp(1.2rem, 2vw, 2rem);
-    line-height: 1.15;
-  }
-
-  .rs-modal-meta {
-    display: grid;
-    gap: 4px;
-    margin-bottom: 4px;
-  }
-
-  .rs-modal-lead-label {
-    margin: 0;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #000000;
-  }
-
-  .rs-modal-lead {
-    margin: 0;
-    font-family: var(--display);
-    font-size: clamp(0.95rem, 1.4vw, 1.2rem);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-
-  .rs-modal-content {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    overflow-wrap: anywhere;
-  }
-
-  .rs-modal-content p,
-  .rs-modal-content h3,
-  .rs-modal-content ul {
-    margin: 0;
-  }
-
-  .rs-modal-content p {
-    font-size: clamp(0.95rem, 1.25vw, 1.08rem);
-    line-height: 1.55;
-  }
-
-  .rs-modal-content h3 {
-    margin-top: 4px;
-    font-family: var(--display);
-    font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+    font-size: 0.88rem;
+    font-weight: 400;
     letter-spacing: 0.04em;
   }
-
-  .rs-modal-content ul {
-    list-style: disc;
-    list-style-position: outside;
-    padding-left: 1.2rem;
-    display: grid;
-    gap: 8px;
+  .story-strand .strand-title {
+    max-width: 26ch;
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
-
-  .rs-modal-content li {
-    display: list-item;
-    font-size: clamp(0.94rem, 1.2vw, 1.04rem);
-    line-height: 1.45;
+  .story-strand .strand-lead {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 17px 0 0;
+    color: color-mix(in srgb, var(--ink) 72%, var(--paper));
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
   }
+  .strand-lead span { font-size: 0.82rem; color: color-mix(in srgb, var(--ink) 58%, var(--paper)); }
+  .story-strand .strand-description { max-width: 70ch; margin: 20px 0 0; color: var(--ink); font-size: 1.2rem; font-weight: 400; line-height: 1.7; }
+  .strand-open { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; margin-top: 16px; padding: 8px 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1rem; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
 
   @media (max-width: 700px) {
-    .rs-buttons {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .strands-panel { padding-inline: 12px; padding-block: 24px; }
+    .story-stage { gap: 18px; }
+    .strands-title { font-size: clamp(1.9rem, 7vw, 2.9rem); }
+    .leaflet-link { font-size: 0.8rem; }
+    .story-strand .strand-title { font-size: 1.65rem; }
+    .story-strand .strand-number { margin-bottom: 10px; }
+    .story-strand .strand-lead { margin-top: 12px; }
+    .story-strand .strand-description { margin-top: 14px; font-size: 1.05rem; line-height: 1.65; }
+    .strand-open { margin-top: 10px; }
+  }
 
-    .rs-buttons .button:first-child {
-      grid-column: 1 / -1;
-    }
-
-    .rs-download {
-      justify-content: flex-start;
-    }
-
-    .rs-download-button {
-      font-size: 0.7rem;
-      padding: 8px 10px;
-    }
-
-    .about-image-figure img {
-      transform: scale(1.2);
-      transform-origin: center;
-    }
-
-    .rs-modal-backdrop {
-      align-items: flex-start;
-      padding: 16px;
-    }
-
-    .rs-modal-panel {
-      width: 100%;
-      max-height: calc(100vh - 32px);
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 14px;
-      gap: 12px;
-    }
-
-    .rs-modal-card {
-      padding: 14px;
-      gap: 10px;
-    }
-
-    .rs-modal-title {
-      font-size: clamp(1rem, 4.4vw, 1.25rem);
-    }
-
-    .rs-modal-lead {
-      font-size: 0.92rem;
-      letter-spacing: 0.02em;
-    }
-
-    .rs-modal-content {
-      gap: 10px;
-    }
-
-    .rs-modal-content p,
-    .rs-modal-content li {
-      font-size: 0.92rem;
-      line-height: 1.45;
-    }
-
-    .rs-modal-content h3 {
-      font-size: 0.95rem;
-      line-height: 1.25;
-    }
+  @media print {
+    .story-track, .story-stage { height: auto !important; }
+    .guided .story-stage { position: static; }
+    .guided .story-scene { display: block; }
+    .guided .framework-visual { position: static; width: 100% !important; transform: none; }
+    .guided .story-copy { position: static; width: 100%; }
+    .guided .story-strand { position: static; visibility: visible; opacity: 1 !important; transform: none !important; padding-block: 24px; }
+    .scroll-cue, .story-navigation-row { display: none; }
   }
 </style>

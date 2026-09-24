@@ -3,34 +3,6 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<!-- Google Analytics (host-restricted) -->
-		<script>
-			(function () {
-				const GA_ID = 'G-GLBP63XJDH';
-				const ALLOWED_HOSTS = new Set([
-					'posthumanmusic.eu',
-					'www.posthumanmusic.eu',
-					'posthumanmusic.netlify.app',
-					'posthumanmusic2.netlify.app'
-				]);
-				const host = (window.location.hostname || '').toLowerCase();
-				if (!ALLOWED_HOSTS.has(host)) return;
-
-				window.dataLayer = window.dataLayer || [];
-				window.gtag = function () {
-					window.dataLayer.push(arguments);
-				};
-
-				const gaScript = document.createElement('script');
-				gaScript.async = true;
-				gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-				gaScript.onload = function () {
-					window.gtag('js', new Date());
-					window.gtag('config', GA_ID);
-				};
-				document.head.appendChild(gaScript);
-			})();
-		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

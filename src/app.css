@@ -248,6 +248,10 @@
 	--mono: "Satoshi", "Avenir Next", "Avenir", sans-serif;
 	--display: "Satoshi", "Avenir Next", "Avenir", sans-serif;
 	--body: "Satoshi", "Avenir Next", "Avenir", sans-serif;
+	--text-meta: 0.95rem;
+	--text-small: 0.88rem;
+	--reading-measure: 68ch;
+	--section-gap: clamp(28px, 4vw, 48px);
 	--zoom-comp: 1;
 }
 
@@ -671,7 +675,7 @@ img {
 p {
 	color: var(--ash);
 	font-size: 1.08rem;
-	font-weight: 300;
+	font-weight: 350;
 }
 
 ul {
@@ -679,13 +683,26 @@ ul {
 }
 
 li {
-	font-weight: 300;
+	font-weight: 350;
 }
 
 .container {
 	max-width: var(--max-width);
 	margin: 0;
 	width: 100%;
+}
+
+/* Assistive descriptions and status updates without changing visual layout. */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 .eyebrow {
@@ -770,7 +787,7 @@ li {
 .section-box .button:hover,
 .section-box .button.active {
 	background: var(--panel-text);
-	color: var(--ink);
+	color: var(--panel-contrast);
 	box-shadow: 3px 3px 0 var(--panel-text);
 }
 
@@ -793,8 +810,8 @@ li {
 	border: 2px solid var(--ink);
 	font-family: var(--mono);
 	text-transform: uppercase;
-	letter-spacing: 0.2em;
-	font-size: 0.54rem;
+	letter-spacing: 0.12em;
+	font-size: 0.85rem;
 	background: transparent;
 	box-shadow: 4.5px 4.5px 0 var(--ink);
 	transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease,
@@ -838,7 +855,7 @@ li {
 	.app-shell,
 	.page-shell,
 	main {
-		overflow-x: hidden;
+		overflow-x: clip;
 	}
 
 	main,

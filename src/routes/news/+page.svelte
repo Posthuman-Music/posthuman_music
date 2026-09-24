@@ -1,15 +1,19 @@
 <script>
+  import { tick } from "svelte";
   import newsData from "$lib/data/news.json";
+  import { formatNewsDate, newsDateOrder } from "$lib/content/dates.js";
+  import { getResponsiveImage } from "$lib/media/images.js";
 
   let activeTag = $state("All");
   let pageIndex = $state(1);
+  let newsList = $state();
   const perPage = 10;
 
   const newsItems = $derived.by(() => newsData.items ?? newsData ?? []);
 
   const sortedItems = $derived.by(() => {
     return [...newsItems].sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+      (a, b) => newsDateOrder(b.date) - newsDateOrder(a.date)
     );
   });
 
@@ -35,16 +39,18 @@
     return filteredItems.slice(start, start + perPage);
   });
 
-  const formatDate = (date) => {
-    if (!date) return "";
-    const parsed = new Date(date);
-    if (Number.isNaN(parsed.getTime())) return date;
-    return new Intl.DateTimeFormat("en-GB", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }).format(parsed);
-  };
+  async function changePage(requestedPage) {
+    const nextPage = Math.max(1, Math.min(totalPages, requestedPage));
+    if (nextPage === pageIndex) return;
+    pageIndex = nextPage;
+    await tick();
+    const heading = newsList?.querySelector(".news-title");
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }
 
   const resolveImage = (image) => {
     if (!image) return "";
@@ -68,16 +74,21 @@
 
 </script>
 
-<section class="container news-panel section-box anim-surface">
+<section class="container news-panel section-box">
   <h1 class="display">News</h1>
+  <p class="sr-only" role="status" aria-atomic="true">
+    {filteredItems.length} news {filteredItems.length === 1 ? "item" : "items"}{activeTag === "All" ? "" : ` tagged ${activeTag}`}.
+    Page {pageIndex} of {totalPages}.
+  </p>
 
   {#if tags.length > 1}
-    <div class="news-filters">
+    <div class="news-filters" role="group" aria-label="Filter news by topic">
       {#each tags as tag}
         <button
           type="button"
           class="news-filter"
           class:active={activeTag === tag}
+          aria-pressed={activeTag === tag}
           onclick={() => (activeTag = tag)}
         >
           {tag}
@@ -89,12 +100,14 @@
   {#if filteredItems.length === 0}
     <p class="news-empty">No news items yet.</p>
   {:else}
-    <div class="news-list">
+    <div class="news-list" bind:this={newsList}>
       {#each pagedItems as item (`${item.title}-${item.date || ''}`)}
         {@const imageSrc = resolveImage(item.image)}
+        {@const image = getResponsiveImage(imageSrc, 800)}
         {@const linkHref = typeof item.link === "string" ? item.link.trim() : ""}
-        <article class="news-card anim-surface anim-static">
-          {#if item.image}
+        {@const linkLabel = typeof item.linkLabel === "string" && item.linkLabel.trim() ? item.linkLabel.trim() : "Event page"}
+        <article class="news-card" class:without-image={!imageSrc}>
+          {#if imageSrc}
             <div class="news-media">
               {#if linkHref}
                 <a
@@ -102,28 +115,39 @@
                   href={linkHref}
                   target="_blank"
                   rel="noreferrer noopener"
+                  aria-label={`${linkLabel}: ${item.title} (opens in a new tab)`}
                 >
                   <img
                     class="news-image"
-                    src={imageSrc}
-                    alt={item.title}
+                    src={image.src}
+                    srcset={image.srcset}
+                    sizes="(max-width: 900px) min(100vw, 560px), 360px"
+                    width={image.width}
+                    height={image.height}
+                    alt=""
                     loading="lazy"
+                    decoding="async"
                   />
                 </a>
               {:else}
                 <img
                   class="news-image"
-                  src={imageSrc}
-                  alt={item.title}
+                  src={image.src}
+                  srcset={image.srcset}
+                  sizes="(max-width: 900px) min(100vw, 560px), 360px"
+                  width={image.width}
+                  height={image.height}
+                  alt=""
                   loading="lazy"
+                  decoding="async"
                 />
               {/if}
             </div>
           {/if}
           <div class="news-body">
-            <p class="news-date">{formatDate(item.date)}</p>
+            <p class="news-date"><time datetime={Number.isFinite(newsDateOrder(item.date)) ? item.date : undefined}>{formatNewsDate(item.date)}</time></p>
             {#if linkHref}
-              <h2 class="card-title">
+              <h2 class="news-title" tabindex="-1">
                 <a
                   class="news-title-link"
                   href={linkHref}
@@ -134,9 +158,13 @@
                 </a>
               </h2>
             {:else}
-              <h2 class="card-title">{item.title}</h2>
+              <h2 class="news-title" tabindex="-1">{item.title}</h2>
             {/if}
-            <p class="news-text">{item.text}</p>
+            <div class="news-text">
+              {#each (item.text ?? "").split(/\n\s*\n/).filter((paragraph) => paragraph.trim()) as paragraph}
+                <p>{paragraph}</p>
+              {/each}
+            </div>
             {#if item.tags?.length}
               <div class="news-tags">
                 {#each item.tags as tag}
@@ -146,12 +174,13 @@
             {/if}
             {#if linkHref}
               <a
-                class="button news-cta"
+                class="news-cta"
                 href={linkHref}
                 target="_blank"
                 rel="noreferrer noopener"
+                aria-label={`${linkLabel}: ${item.title} (opens in a new tab)`}
               >
-                Event page
+                {linkLabel}<span aria-hidden="true"> ↗</span>
               </a>
             {/if}
           </div>
@@ -160,22 +189,22 @@
     </div>
 
     {#if totalPages > 1}
-      <div class="news-pagination">
+      <div class="news-pagination" role="navigation" aria-label="News pagination">
         <button
           class="page-button"
           type="button"
-          onclick={() => (pageIndex = Math.max(1, pageIndex - 1))}
+          onclick={() => changePage(pageIndex - 1)}
           disabled={pageIndex === 1}
         >
           Previous
         </button>
-        <div class="page-indicator">
+        <div class="page-indicator" aria-hidden="true">
           {pageIndex} / {totalPages}
         </div>
         <button
           class="page-button"
           type="button"
-          onclick={() => (pageIndex = Math.min(totalPages, pageIndex + 1))}
+          onclick={() => changePage(pageIndex + 1)}
           disabled={pageIndex === totalPages}
         >
           Next
@@ -189,166 +218,85 @@
   .news-panel {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--section-gap, clamp(28px, 4vw, 48px));
     max-width: var(--max-width);
+    padding-block: clamp(36px, 5vw, 64px);
+    background: var(--page-bg);
+    color: var(--ink);
+    border-radius: 0;
   }
 
-  @media (max-width: 900px) {
-    .news-panel {
-      padding-top: clamp(70px, 14vw, 120px);
-    }
-  }
-
-  .news-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
+  .news-panel .display { margin: 0; color: var(--ink); }
+  .news-filters { display: flex; flex-wrap: wrap; gap: 6px 10px; }
   .news-filter {
-    border: 1px solid var(--panel-text);
+    min-height: 44px;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    padding: 8px 10px;
     background: transparent;
-    color: var(--panel-text);
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    padding: 6px 10px;
+    color: color-mix(in srgb, var(--ink) 72%, var(--paper));
+    font: inherit;
+    font-size: var(--text-meta, 0.95rem);
     cursor: pointer;
   }
-
-  .news-filter.active,
-  .news-filter:hover {
-    background: var(--panel-text);
-    color: var(--panel-contrast);
-  }
-
-  .news-list {
-    display: grid;
-    gap: 20px;
-    width: 100%;
-  }
-
+  .news-filter.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 550; }
+  .news-filter:hover { color: var(--ink); border-bottom-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+  .news-filter:focus-visible, .page-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .news-list { display: grid; width: 100%; }
   .news-card {
-    border: none;
-    border-radius: 6px;
-    padding: clamp(16px, 2.5vw, 26px);
     display: grid;
-    gap: 16px;
-    width: 100%;
-    grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.6fr);
+    grid-template-columns: minmax(160px, 0.75fr) minmax(0, 1.5fr);
     align-items: start;
-  }
-
-  .news-media {
+    gap: clamp(24px, 4vw, 48px);
     width: 100%;
+    padding-block: clamp(28px, 4vw, 48px);
+    border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
   }
-
-  .news-link-wrap {
-    display: block;
-    border-bottom: none;
-    opacity: 1;
+  .news-card:first-child { padding-top: 0; border-top: 0; }
+  .news-card:last-child { padding-bottom: 0; }
+  .news-card.without-image { grid-template-columns: minmax(0, 1fr); }
+  .news-media { width: 100%; }
+  .news-link-wrap { display: block; border: 0; }
+  .news-link-wrap:hover { opacity: 1; }
+  .news-image { width: 100%; height: auto; max-height: 380px; object-fit: cover; }
+  .news-body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+  .news-title {
+    scroll-margin-top: 32px;
+    max-width: 32ch;
+    font-family: var(--display);
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.23;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    text-transform: none;
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
-
-  .news-link-wrap:hover {
-    opacity: 1;
+  .news-title-link { border: 0; text-decoration: none; }
+  .news-title-link:hover { opacity: 1; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .news-panel .news-date {
+    margin: 0;
+    color: color-mix(in srgb, var(--ink) 65%, var(--paper));
+    font-family: var(--body);
+    font-size: var(--text-meta, 0.95rem);
+    line-height: 1.5;
   }
-
-  .news-image {
-    width: 100%;
-    height: auto;
-    max-height: 360px;
-    object-fit: cover;
-    border-radius: 4px;
-    background: var(--panel-fill);
-  }
-
-  .news-body {
-    display: grid;
-    gap: 12px;
-  }
-
-  .news-title-link {
-    border-bottom: none;
-    text-decoration: none;
-  }
-
-  .news-title-link:hover {
-    opacity: 1;
-  }
-
-  .news-date {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--panel-muted-2);
-  }
-
-  .news-text {
-    color: var(--panel-text);
-    font-size: 1.05rem;
-  }
-
-  .news-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .news-tag {
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    border: 1px solid var(--panel-border);
-    padding: 4px 8px;
-  }
-
-  .news-cta {
-    width: fit-content;
-  }
-
-  .news-empty {
-    color: var(--panel-muted);
-    font-size: 1.05rem;
-  }
-
-  .news-pagination {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 12px;
-    font-family: var(--mono);
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-size: 0.6rem;
-  }
-
-  .page-button {
-    border: 1px solid var(--panel-text);
-    background: transparent;
-    color: var(--panel-text);
-    padding: 6px 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    cursor: pointer;
-  }
-
-  .page-button:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
+  .news-text { display: grid; gap: 1em; max-width: var(--reading-measure, 68ch); }
+  .news-panel .news-text p { margin: 0; color: var(--ink); font-size: 1.05rem; line-height: 1.7; white-space: pre-line; }
+  .news-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .news-tag { color: color-mix(in srgb, var(--ink) 62%, var(--paper)); font-size: var(--text-small, 0.88rem); line-height: 1.6; }
+  .news-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--text-meta, 0.95rem); text-decoration: underline; text-underline-offset: 4px; border: 0; }
+  .news-cta:hover { opacity: 0.7; }
+  .news-panel .news-empty { color: var(--ink); font-size: 1.05rem; }
+  .news-pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font-size: var(--text-meta, 0.95rem); }
+  .page-button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+  .page-button:disabled { opacity: 0.4; cursor: default; }
 
   @media (max-width: 900px) {
-    .news-card {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .news-image {
-      max-height: 320px;
-    }
+    .news-panel { padding-top: clamp(70px, 14vw, 120px); }
+    .news-card { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .news-media { max-width: 560px; }
+    .news-image { max-height: 320px; }
+    .news-title { scroll-margin-top: 100px; }
   }
 </style>

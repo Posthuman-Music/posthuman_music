@@ -1,173 +1,331 @@
 <script>
-  let { strand } = $props();
+  let {
+    strand,
+    selected = false,
+    highlighted = false,
+    onselect,
+    onopen,
+    onactivate,
+    ondeactivate,
+  } = $props();
+
+  let pointerInside = false;
+  let keyboardFocused = false;
+
+  function pointerEnter(event) {
+    if (event.pointerType === "touch") return;
+    pointerInside = true;
+    onactivate?.(strand.id);
+  }
+
+  function pointerLeave() {
+    pointerInside = false;
+    if (!keyboardFocused) ondeactivate?.(strand.id);
+  }
+
+  function focus(event) {
+    keyboardFocused = event.currentTarget.matches(":focus-visible");
+    if (keyboardFocused) onactivate?.(strand.id);
+  }
+
+  function blur() {
+    keyboardFocused = false;
+    if (!pointerInside) ondeactivate?.(strand.id);
+  }
+
+  function clearPreview() {
+    pointerInside = false;
+    keyboardFocused = false;
+    ondeactivate?.(strand.id);
+  }
+
+  function select() {
+    clearPreview();
+    onselect?.(strand.id);
+  }
+
+  function open() {
+    clearPreview();
+    onopen?.(strand);
+  }
 </script>
 
-<section class="strand-section anim-surface anim-static" id={strand.slug}>
-  <div class="strand-top">
-    <p class="eyebrow">Research Strand {strand.id}</p>
-    <h2 class="title strand-title" class:pad-title={strand.id === "03"}>
-      {strand.title}
-    </h2>
-  </div>
-  <div class="strand-meta">
-    <p class="lead-label" class:lead-label-nudge={strand.id === "03"}>
-      {strand.leadLabel ?? "Lead researcher"}
+<article
+  class="strand-section"
+  class:selected
+  class:highlighted
+  id={strand.slug}
+  data-strand-id={strand.id}
+  aria-labelledby={`${strand.slug}-title`}
+>
+  <h2 class="strand-title" id={`${strand.slug}-title`}>
+    <button
+      class="strand-select"
+      type="button"
+      aria-expanded={selected}
+      aria-controls={`${strand.slug}-summary`}
+      onclick={select}
+      onpointerenter={pointerEnter}
+      onpointerleave={pointerLeave}
+      onpointerdown={(event) => {
+        if (event.pointerType === "touch") clearPreview();
+      }}
+      onfocus={focus}
+      onblur={blur}
+    >
+      <span class="strand-key">
+        <svg class="layer-symbol" viewBox="0 0 24 24" aria-hidden="true">
+          {#if strand.id === "01"}
+            <path d="M12 2 3 22h18Z" />
+          {:else if strand.id === "02"}
+            <path d="M3 4 22 12 3 20Z" />
+          {:else if strand.id === "03"}
+            <path d="M21 4 2 12l19 8Z" />
+          {:else}
+            <g class="lab-petals">
+              {#each [0, 90, 180, 270] as rotation}
+                <path
+                  d="M12 11.8C12.25 9.3 15.5 8.55 15.5 5.8C15.5 3.85 13.95 2.2 12 2.2C10.05 2.2 8.5 3.85 8.5 5.8C8.5 8.55 11.75 9.3 12 11.8Z"
+                  transform={`rotate(${rotation} 12 12)`}
+                />
+              {/each}
+            </g>
+          {/if}
+        </svg>
+        <span>RS {Number(strand.id)}</span>
+      </span>
+      <span class="strand-name">{strand.title}</span>
+      <svg class="strand-toggle" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M4 10h12" />
+        <path class="toggle-vertical" d="M10 4v12" />
+      </svg>
+    </button>
+  </h2>
+
+  <div
+    class="strand-summary"
+    id={`${strand.slug}-summary`}
+    role="region"
+    aria-labelledby={`${strand.slug}-title`}
+    hidden={!selected}
+  >
+    <p class="strand-lead">
+      <span class="lead-label">{strand.leadLabel ?? "Lead researcher"}</span>
+      <span>{strand.lead}</span>
     </p>
-    <p class="lead-name" class:lead-nudge={strand.id === "03"}>{strand.lead}</p>
+    <p class="strand-description">{strand.description}</p>
+    <button class="strand-open" type="button" aria-haspopup="dialog" onclick={open}>
+      Read full strand <span aria-hidden="true">↗</span>
+    </button>
   </div>
-  <p class="description">{strand.description}</p>
-</section>
+</article>
 
 <style>
   .strand-section {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(16px, 2.6vw, 22px);
-    padding: clamp(24px, 4vw, 48px);
-    max-width: 100%;
-    margin: 0;
-    min-height: clamp(360px, 38vw, 520px);
-    border-radius: 0;
-    border: none;
-    box-shadow: var(--shadow-soft);
-    color: var(--panel-text);
-  }
-
-  .strand-top {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: calc(1em + 12px + (1.15em * 5));
-  }
-
-  .strand-section :global(.eyebrow) {
-    color: var(--panel-text);
-    font-size: 0.9rem;
-    letter-spacing: 0.22em;
-    line-height: 1;
-    min-height: 1em;
+    --key-width: 76px;
+    --row-gap: clamp(16px, 2.5vw, 28px);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    color: var(--ink);
   }
 
   .strand-title {
-    overflow-wrap: anywhere;
-    font-size: clamp(1.15rem, 3.4vw, 2.8rem);
-    line-height: 1.15;
-    min-height: calc(1.15em * 5);
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    text-transform: none;
   }
 
-  .pad-title {
-    margin-bottom: 10px;
+  .strand-select {
+    display: grid;
+    grid-template-columns: var(--key-width) minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: var(--row-gap);
+    width: 100%;
+    min-height: 88px;
+    padding: 22px 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
   }
 
-  .strand-meta {
+  .strand-select:focus-visible,
+  .strand-open:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .strand-key {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-height: calc(1em + (1.15em * 2.3));
+    align-items: center;
+    gap: 9px;
+    color: color-mix(in srgb, var(--ink) 62%, var(--page-bg));
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition: color 160ms ease;
+  }
+
+  .layer-symbol {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    fill: color-mix(in srgb, currentColor 12%, transparent);
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+
+  .lab-petals {
+    stroke-dasharray: 2 1.8;
+  }
+
+  .strand-name {
+    min-width: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .strand-toggle {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.1;
+  }
+
+  .toggle-vertical {
+    transform-origin: 10px 10px;
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+
+  .selected .toggle-vertical {
+    transform: rotate(90deg);
+    opacity: 0;
+  }
+
+  .selected .strand-key,
+  .highlighted .strand-key {
+    color: var(--ink);
+  }
+
+  .strand-summary {
+    margin-left: calc(var(--key-width) + var(--row-gap));
+    padding: 0 0 25px;
+  }
+
+  .strand-summary[hidden] {
+    display: none;
+  }
+
+  .strand-lead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    margin: 0 0 16px;
+    color: color-mix(in srgb, var(--ink) 75%, var(--page-bg));
+    font-family: var(--body);
+    font-size: 0.87rem;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   .lead-label {
-    font-family: var(--mono);
-    font-size: 0.84rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--panel-muted-2);
-    line-height: 1;
-    min-height: 1em;
+    color: color-mix(in srgb, var(--ink) 58%, var(--page-bg));
   }
 
-  .lead-name {
-    font-family: var(--display);
-    font-size: clamp(1.05rem, 2.3vw, 1.5rem);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  .strand-description {
+    max-width: 74ch;
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1rem;
     font-weight: 400;
-    line-height: 1.15;
-    min-height: calc(1.15em * 2);
+    line-height: 1.75;
+    letter-spacing: 0;
   }
 
-  .lead-nudge {
-    margin-top: 2px;
+  .strand-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 14px;
+    padding: 8px 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ink) 32%, transparent);
+    text-underline-offset: 5px;
+    cursor: pointer;
   }
 
-  .lead-label-nudge {
-    margin-top: -8px;
-  }
-
-  .description {
-    color: var(--panel-text);
-    font-size: clamp(0.92rem, 2vw, 1.15rem);
-    line-height: 1.55;
-    min-height: calc(1.55em * 6);
-    margin-top: 0;
-  }
-
-  @media (min-width: 1200px) {
-    .strand-section {
-      padding: clamp(16px, 1.6vw, 28px);
-      gap: 12px;
-      min-height: clamp(300px, 24vw, 380px);
-    }
-
-    .strand-section :global(.eyebrow) {
-      font-size: 0.64rem;
-      letter-spacing: 0.18em;
-    }
-
-    .strand-title {
-      font-size: clamp(0.95rem, 1.6vw, 1.45rem);
-      min-height: calc(1.15em * 4.2);
-    }
-
-    .lead-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.16em;
-    }
-
-    .lead-name {
-      font-size: clamp(0.95rem, 1.5vw, 1.2rem);
-      min-height: calc(1.15em * 2);
-    }
-
-    .description {
-      font-size: clamp(0.84rem, 1.3vw, 0.98rem);
-      min-height: calc(1.55em * 5.6);
-    }
+  .strand-open:hover {
+    text-decoration-color: currentColor;
   }
 
   @media (max-width: 700px) {
     .strand-section {
-      padding: clamp(16px, 3.2vw, 28px);
-      gap: 12px;
-    }
-
-    .strand-section :global(.eyebrow) {
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
+      --key-width: 36px;
+      --row-gap: 12px;
     }
 
     .strand-title {
-      font-size: clamp(1.05rem, 3.6vw, 1.4rem);
-      min-height: calc(1.15em * 3);
+      font-size: 1.2rem;
     }
 
-    .pad-title {
-      margin-bottom: 14px;
+    .strand-select {
+      min-height: 84px;
+      padding-block: 20px;
+      grid-template-columns: var(--key-width) minmax(0, 1fr) 18px;
     }
 
-    .lead-label {
-      font-size: 0.64rem;
-      letter-spacing: 0.16em;
+    .strand-key {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      font-size: 0.69rem;
     }
 
-    .lead-name {
-      font-size: clamp(0.95rem, 2.8vw, 1.1rem);
-      min-height: calc(1.15em * 2);
+    .layer-symbol {
+      flex-basis: 18px;
+      width: 18px;
+      height: 18px;
     }
 
-    .description {
-      font-size: clamp(0.88rem, 2.6vw, 0.98rem);
-      min-height: calc(1.55em * 4);
+    .strand-toggle {
+      width: 18px;
+      height: 18px;
+    }
+
+    .strand-summary {
+      padding-bottom: 22px;
+    }
+
+    .strand-description {
+      font-size: 0.96rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .strand-key,
+    .toggle-vertical {
+      transition: none;
     }
   }
 </style>

@@ -1,6 +1,7 @@
 export const foundations = [
 	{
 		id: 'decentralized-music',
+		year: 2024,
 		title: 'Decentralized Music: Exploring Blockchain for Artistic Research',
 		authors: 'Ed. Paulo de Assis & Adam Łukawski',
 		coverLine:
@@ -18,6 +19,7 @@ export const foundations = [
 	},
 	{
 		id: 'logic-of-experimentation',
+		year: 2018,
 		title: 'Logic of Experimentation: Rethinking Music Performance Through Artistic Research',
 		authors: 'Paulo de Assis',
 		coverLine:
@@ -34,6 +36,7 @@ export const foundations = [
 	},
 	{
 		id: 'tactical-entanglements',
+		year: 2021,
 		title: 'Tactical Entanglements: AI Art, Creative Agency, and the Limits of Intellectual Property',
 		authors: 'Martin Zeilinger',
 		coverLine:

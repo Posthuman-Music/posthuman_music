@@ -1,26 +1,54 @@
 <script>
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { page } from "$app/state";
+  import { replaceState } from "$app/navigation";
   import { navItems } from "$lib/data/navigation.js";
   import { activeSection } from "$lib/stores/scrollSections.js";
 
   let menuOpen = $state(false);
-  let wasMenuOpen = $state(false);
+  let mobileView = $state(false);
+  let focusRevision = 0;
+  let mounted = false;
   let navBox;
   let toggleButton;
 
   const prefersReducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const toggleMenu = () => {
-    menuOpen = !menuOpen;
+  const focusSection = (target) => {
+    const needsTabIndex = !target.hasAttribute("tabindex");
+    if (needsTabIndex) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    if (needsTabIndex) {
+      target.addEventListener("blur", () => target.removeAttribute("tabindex"), {
+        once: true,
+      });
+    }
   };
 
-  const closeMenu = () => {
+  const closeMenu = async ({ focusTarget = null, returnFocus = true } = {}) => {
+    const shouldRestore = menuOpen && mobileView && returnFocus;
     menuOpen = false;
+    const revision = ++focusRevision;
+    if (!focusTarget && !shouldRestore) return;
+    await tick();
+    if (!mounted || menuOpen || revision !== focusRevision) return;
+    if (focusTarget) focusSection(focusTarget);
+    else if (mobileView) toggleButton?.focus({ preventScroll: true });
+  };
+
+  const toggleMenu = () => {
+    if (menuOpen) {
+      closeMenu();
+    } else {
+      ++focusRevision;
+      menuOpen = true;
+    }
   };
 
   const handleNavClick = (event, item) => {
+    // Preserve native new-tab/window activation and let the router manage route focus.
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (item.section && page.url.pathname === "/") {
       const target = document.getElementById(item.section);
       if (target) {
@@ -36,58 +64,87 @@
           top,
           behavior: prefersReducedMotion() ? "auto" : "smooth",
         });
-        history.replaceState(null, "", item.href);
-        closeMenu();
+        const destination = new URL(window.location.href);
+        destination.hash = item.section;
+        replaceState(destination, page.state);
+        closeMenu({ focusTarget: event.detail === 0 ? target : null });
         return;
       }
     }
-    closeMenu();
+    closeMenu({ returnFocus: false });
   };
 
   onMount(() => {
+    mounted = true;
     document.documentElement.dataset.theme = "light";
+    const media = window.matchMedia("(max-width: 900px)");
+    const syncViewport = () => {
+      const leavingMobile = mobileView && !media.matches;
+      const enteringMobile = !mobileView && media.matches;
+      const navHadFocus = navBox?.contains(document.activeElement);
+      mobileView = media.matches;
+      if (leavingMobile) {
+        const toggleHadFocus = document.activeElement === toggleButton;
+        closeMenu({ returnFocus: false });
+        if (toggleHadFocus) {
+          const revision = focusRevision;
+          tick().then(() => {
+            if (mounted && !mobileView && revision === focusRevision) {
+              (navBox?.querySelector("a[aria-current]") ?? navBox?.querySelector("a"))?.focus({ preventScroll: true });
+            }
+          });
+        }
+      } else if (enteringMobile && !menuOpen && navHadFocus) {
+        const revision = ++focusRevision;
+        tick().then(() => {
+          if (mounted && mobileView && !menuOpen && revision === focusRevision) {
+            toggleButton?.focus({ preventScroll: true });
+          }
+        });
+      }
+    };
+    syncViewport();
+    media.addEventListener("change", syncViewport);
+    return () => {
+      mounted = false;
+      ++focusRevision;
+      media.removeEventListener("change", syncViewport);
+    };
   });
 
   $effect(() => {
-    if (typeof document === "undefined") return;
-    const isMobile = window.matchMedia("(max-width: 900px)").matches;
-    const main = document.querySelector("main");
-    const footer = document.querySelector("footer");
-    const toggleInert = (value) => {
-      if (!main || !footer) return;
-      if (value) {
-        main.setAttribute("aria-hidden", "true");
-        main.setAttribute("inert", "");
-        footer.setAttribute("aria-hidden", "true");
-        footer.setAttribute("inert", "");
-      } else {
-        main.removeAttribute("aria-hidden");
-        main.removeAttribute("inert");
-        footer.removeAttribute("aria-hidden");
-        footer.removeAttribute("inert");
+    if (typeof document === "undefined" || !menuOpen || !mobileView) return;
+    const surfaces = [document.querySelector("main"), document.querySelector("footer")]
+      .filter(Boolean)
+      .map((element) => ({
+        element,
+        hidden: element.getAttribute("aria-hidden"),
+        inert: element.getAttribute("inert"),
+      }));
+    for (const { element } of surfaces) {
+      element.setAttribute("aria-hidden", "true");
+      element.setAttribute("inert", "");
+    }
+    const focusTimer = window.setTimeout(() => {
+      navBox?.querySelector("a")?.focus({ preventScroll: true });
+    }, 0);
+    return () => {
+      window.clearTimeout(focusTimer);
+      for (const { element, hidden, inert } of surfaces) {
+        if (hidden === null) element.removeAttribute("aria-hidden");
+        else element.setAttribute("aria-hidden", hidden);
+        if (inert === null) element.removeAttribute("inert");
+        else element.setAttribute("inert", inert);
       }
     };
-
-    if (menuOpen && isMobile) {
-      toggleInert(true);
-      window.setTimeout(() => {
-        navBox?.querySelector("a")?.focus();
-      }, 0);
-    } else {
-      toggleInert(false);
-      if (wasMenuOpen && !menuOpen) {
-        toggleButton?.focus();
-      }
-    }
-    wasMenuOpen = menuOpen;
   });
 
   $effect(() => {
     if (typeof document === "undefined") return;
     const handleKey = (event) => {
-      if (event.key === "Escape" && menuOpen) {
+      if (event.key === "Escape" && menuOpen && mobileView) {
+        event.preventDefault();
         closeMenu();
-        toggleButton?.focus();
       }
     };
     document.addEventListener("keydown", handleKey);
@@ -124,12 +181,15 @@
     class="nav-box"
     class:open={menuOpen}
     id="primary-nav"
+    inert={mobileView && !menuOpen}
+    aria-hidden={mobileView && !menuOpen ? "true" : undefined}
     bind:this={navBox}
   >
     <nav class="nav" aria-label="Primary">
       {#each navItems as item (item.href)}
         <a
           class:active={isActive(item)}
+          aria-current={isActive(item) ? (item.section && page.url.pathname === "/" ? "location" : "page") : undefined}
           href={item.href}
           onclick={(event) => handleNavClick(event, item)}
         >
@@ -148,7 +208,7 @@
     class="menu-backdrop"
     role="presentation"
     aria-hidden="true"
-    onclick={closeMenu}
+    onclick={() => closeMenu()}
   ></div>
 {/if}
 
@@ -180,13 +240,14 @@
     display: grid;
     align-content: start;
     font-family: var(--mono);
-    font-size: 20.5px;
-    letter-spacing: 0.08em;
+    font-size: 19px;
+    letter-spacing: 0.04em;
     text-transform: none;
     color: var(--panel-text);
   }
 
   .nav a {
+    position: relative;
     color: var(--panel-text);
     padding: 2px 4px;
     border: 1px solid transparent;
@@ -199,7 +260,23 @@
   }
 
   .nav a.active {
-    color: #666666;
+    color: var(--panel-text);
+  }
+
+  .nav a::before {
+    position: absolute;
+    top: 50%;
+    left: -7px;
+    width: 2px;
+    height: 12px;
+    background: currentColor;
+    content: "";
+    transform: translateY(-50%) scaleY(0);
+    transition: transform 180ms ease;
+  }
+
+  .nav a.active::before {
+    transform: translateY(-50%) scaleY(1);
   }
 
   .nav a:hover {

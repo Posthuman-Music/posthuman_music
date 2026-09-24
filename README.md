@@ -35,4 +35,28 @@ npm run build
 
 You can preview the production build with `npm run preview`.
 
+## Maintaining events
+
+Add or edit records in `src/lib/data/events.js`; the site CMS does not currently manage events. Keep the existing title, display date, location, type, summary, image and link fields. The horizontal timeline automatically orders all records from oldest to newest and keeps undated/TBA events visible at the end. The legacy `status` field does not split or hide records, so events need no manual move when their date passes.
+
+Existing dates such as `Nov 2025` work as they are. For a precise date or a range, optionally supply `startDate: '2027-05-12'` and `endDate: '2027-05-14'`, retaining a readable display `date` such as `12–14 May 2027`. A month-only `startDate: '2027-05'` is also supported. Ordering uses the start date; omit it until known rather than guessing a day. The complete timeline and its future branches always fit the available width. New records are positioned automatically. When space becomes tight, consecutive events share a compact marker; selecting it opens all their details. No manual grouping, navigation or layout updates are needed as the archive grows.
+
+Timeline thumbnails use the existing `image` field. Titles wrap in full, with the timeline height adjusting to fit. Small groups of up to three events show each title and thumbnail; larger archive groups retain a compact event-count preview and open all full details on selection. Events without an image simply display their title.
+
+Give new events a unique, permanent `id` (for example `creative-lab-02`). Detail links use that ID, so keep it unchanged when updating the title or date. Older entries without an ID still work using a generated date/title key. Profiles, events and publications offer Copy link; their detail windows reopen from the URL and support browser Back/Forward. Directly opened links close within the platform.
+
+## Content and images
+
+The News editor supports optional `link` and `linkLabel` fields. Dates are calendar dates (`YYYY-MM-DD`) and are displayed consistently across time zones. Separate paragraphs with blank lines. Glossary search includes both terms and definitions, and each concept has a permanent entry page.
+
+Original image assets are retained. Responsive WebP copies and the lookup manifest are generated with `python3 scripts/generate-images.py` (requires Python Pillow with WebP support). Run it after changing content images; new or remote images without generated variants still display normally. Existing AVIF images use their original files. The generator never upscales images.
+
+## Analytics preferences
+
+Google Analytics loads only after an explicit analytics acceptance, and only on the existing approved production domains. Declining disables collection and clears analytics cookies. Cookie preferences in the footer reopens the choice. The previous generic preference cookie is not treated as analytics consent.
+
+## Checks
+
+Run `npm test` for interaction, layout, date/search, history and analytics checks, then `npm run build` for client/server compilation and static prerendering.
+
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

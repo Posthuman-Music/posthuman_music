@@ -31,11 +31,13 @@
 					bind:value={password}
 					autocomplete="current-password"
 					spellcheck="false"
+					aria-invalid={Boolean(error)}
+					aria-describedby={error ? 'maintenance-error' : undefined}
 				/>
 				<button type="submit">Enter</button>
 			</div>
 			{#if error}
-				<p class="maintenance-error" role="alert">{error}</p>
+				<p id="maintenance-error" class="maintenance-error" role="alert">{error}</p>
 			{/if}
 		</form>
 	</div>

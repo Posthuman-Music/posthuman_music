@@ -1,0 +1,338 @@
+{
+  "/images/covers/decentralized_music_cover.png": {
+    "width": 1842,
+    "height": 2764,
+    "variants": [
+      {
+        "src": "/images/optimized/decentralized-music-cover-d17dd57765-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/decentralized-music-cover-d17dd57765-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/decentralized-music-cover-d17dd57765-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/covers/hypermusic_cover.png": {
+    "width": 941,
+    "height": 1338,
+    "variants": [
+      {
+        "src": "/images/optimized/hypermusic-cover-c4582e84f1-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/hypermusic-cover-c4582e84f1-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/hypermusic-cover-c4582e84f1-941.webp",
+        "width": 941
+      }
+    ]
+  },
+  "/images/covers/logic_of_experimentation_cover.png": {
+    "width": 2304,
+    "height": 3367,
+    "variants": [
+      {
+        "src": "/images/optimized/logic-of-experimentation-cover-769c4a77ab-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/logic-of-experimentation-cover-769c4a77ab-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/logic-of-experimentation-cover-769c4a77ab-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/covers/music_2_0_cover_page1.png": {
+    "width": 2481,
+    "height": 3508,
+    "variants": [
+      {
+        "src": "/images/optimized/music-2-0-cover-page1-885464769c-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/music-2-0-cover-page1-885464769c-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/music-2-0-cover-page1-885464769c-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/covers/performative_transactions_cover.png": {
+    "width": 1018,
+    "height": 1450,
+    "variants": [
+      {
+        "src": "/images/optimized/performative-transactions-cover-69e519b7b6-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/performative-transactions-cover-69e519b7b6-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/performative-transactions-cover-69e519b7b6-1018.webp",
+        "width": 1018
+      }
+    ]
+  },
+  "/images/covers/tactical_entanglements_zeilinger.jpg": {
+    "width": 1500,
+    "height": 2102,
+    "variants": [
+      {
+        "src": "/images/optimized/tactical-entanglements-zeilinger-190d6e80a5-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/tactical-entanglements-zeilinger-190d6e80a5-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/tactical-entanglements-zeilinger-190d6e80a5-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/events/creativelab1.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/creativelab1-b276512628-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/creativelab1-b276512628-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/creativelab1-b276512628-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/events/decentralisedcreativity.jpeg": {
+    "width": 3000,
+    "height": 1892,
+    "variants": [
+      {
+        "src": "/images/optimized/decentralisedcreativity-eb30d67118-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/decentralisedcreativity-eb30d67118-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/decentralisedcreativity-eb30d67118-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/events/projectkickoff.jpeg": {
+    "width": 1913,
+    "height": 1277,
+    "variants": [
+      {
+        "src": "/images/optimized/projectkickoff-001d0fc21e-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/projectkickoff-001d0fc21e-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/projectkickoff-001d0fc21e-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/news/E8B59855-A7BB-4371-AD5C-ED5493BED741.jpeg": {
+    "width": 1440,
+    "height": 1078,
+    "variants": [
+      {
+        "src": "/images/optimized/e8b59855-a7bb-4371-ad5c-ed5493bed741-fc5ea78e5a-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/e8b59855-a7bb-4371-ad5c-ed5493bed741-fc5ea78e5a-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/e8b59855-a7bb-4371-ad5c-ed5493bed741-fc5ea78e5a-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/news/leidenuni.jpeg": {
+    "width": 600,
+    "height": 315,
+    "variants": [
+      {
+        "src": "/images/optimized/leidenuni-04e8d0085e-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/leidenuni-04e8d0085e-600.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/images/news/stifters_dinge.jpeg": {
+    "width": 3000,
+    "height": 1892,
+    "variants": [
+      {
+        "src": "/images/optimized/stifters-dinge-eb30d67118-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/stifters-dinge-eb30d67118-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/stifters-dinge-eb30d67118-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/people/Martin-Zeilinger_(c)_Deniz Johns.jpg": {
+    "width": 2749,
+    "height": 2742,
+    "variants": [
+      {
+        "src": "/images/optimized/martin-zeilinger-c-deniz-johns-8637303bbd-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/martin-zeilinger-c-deniz-johns-8637303bbd-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/martin-zeilinger-c-deniz-johns-8637303bbd-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/people/deassis.png": {
+    "width": 880,
+    "height": 503,
+    "variants": [
+      {
+        "src": "/images/optimized/deassis-2acbfbfd16-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/deassis-2acbfbfd16-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/deassis-2acbfbfd16-880.webp",
+        "width": 880
+      }
+    ]
+  },
+  "/images/people/ivanova.jpeg": {
+    "width": 637,
+    "height": 638,
+    "variants": [
+      {
+        "src": "/images/optimized/ivanova-5ed28dc79b-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/ivanova-5ed28dc79b-637.webp",
+        "width": 637
+      }
+    ]
+  },
+  "/images/people/jager.jpg": {
+    "width": 320,
+    "height": 318,
+    "variants": [
+      {
+        "src": "/images/optimized/jager-9563a80fcf-320.webp",
+        "width": 320
+      }
+    ]
+  },
+  "/images/people/kosmas.jpg": {
+    "width": 1024,
+    "height": 576,
+    "variants": [
+      {
+        "src": "/images/optimized/kosmas-71a8553d23-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/kosmas-71a8553d23-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/kosmas-71a8553d23-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/people/lukawski.jpeg": {
+    "width": 886,
+    "height": 886,
+    "variants": [
+      {
+        "src": "/images/optimized/lukawski-c9da97bae4-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/lukawski-c9da97bae4-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/lukawski-c9da97bae4-886.webp",
+        "width": 886
+      }
+    ]
+  },
+  "/images/people/mulligan.jpeg": {
+    "width": 800,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/optimized/mulligan-191a59a129-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/mulligan-191a59a129-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/people/torre.png": {
+    "width": 632,
+    "height": 533,
+    "variants": [
+      {
+        "src": "/images/optimized/torre-e33832e6df-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/torre-e33832e6df-632.webp",
+        "width": 632
+      }
+    ]
+  }
+}

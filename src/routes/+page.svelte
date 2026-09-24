@@ -1,5 +1,6 @@
 <script>
   import AboutSection from "$lib/sections/AboutSection.svelte";
+  import AutonomousScore from "$lib/components/AutonomousScore.svelte";
   import ResearchStrandsSection from "$lib/sections/ResearchStrandsSection.svelte";
   import TeamSection from "$lib/sections/TeamSection.svelte";
   import AdvisoryBoardSection from "$lib/sections/AdvisoryBoardSection.svelte";
@@ -18,15 +19,36 @@
   const HERO_SUBTITLE = "Creative Practices after AI and Blockchain";
   const SUBTITLE_OPTICAL_SHIFT_EM = 0.06;
   let subtitleEl;
-  const prefersReducedMotion = () =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const MOBILE_BREAKPOINT = 700;
+  const MOBILE_BREAKPOINT = 900;
   const isMobile = () =>
     window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
 
   const getMobileOffset = () => {
     if (typeof window === "undefined") return 0;
     return isMobile() ? 56 : 0;
+  };
+
+  const heroExceedsViewport = () => {
+    if (typeof window === "undefined") return false;
+    const hero = document.getElementById("home");
+    if (!hero) return false;
+    const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+    return hero.getBoundingClientRect().height > viewportHeight + 2;
+  };
+
+  const readingOversizedAbout = () => {
+    if (typeof window === "undefined") return false;
+    const about = document.getElementById("about");
+    if (!about) return false;
+    // The outer section keeps its layout height while its inner panel scales.
+    const bounds = about.getBoundingClientRect();
+    const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+    const viewportTop = window.visualViewport?.offsetTop ?? 0;
+    return (
+      bounds.height > viewportHeight + 2 &&
+      bounds.top <= viewportTop + 2 &&
+      bounds.bottom > viewportTop
+    );
   };
 
   const getSubtitleTrackingPx = () => {
@@ -96,194 +118,138 @@
   });
 
   onMount(() => {
-    if (typeof window === "undefined") return;
-    if (isMobile()) return;
+    const mobile = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const viewport = window.visualViewport;
+    const sections = Array.from(document.querySelectorAll("section[data-section]"));
+    const heroText = document.querySelector("#home .hero-text");
     const about = document.getElementById("about");
-    if (!about) return;
+    const aboutPanel = about?.querySelector(".section-box");
+    const research = document.getElementById("research-strands");
+    let snapTimeout = 0;
+    let snapRelease = 0;
+    let scaleFrame = 0;
+    let snapping = false;
+    let zoomUntil = 0;
 
-    const scrollToAbout = () => {
-      if (autoScrolled) return;
+    const modalOpen = () => Boolean(document.querySelector('dialog[open], [aria-modal="true"]'));
+    const motionEnabled = () => !modalOpen() && !mobile.matches && !motion.matches && (viewport?.scale ?? 1) <= 1.01;
+    const navigationActive = () => Date.now() < navScrollUntil && navScrollTarget;
+    const zoomActive = () => Date.now() < zoomUntil;
+
+    function clearSnap() {
+      window.clearTimeout(snapTimeout);
+      window.clearTimeout(snapRelease);
+      snapping = false;
+    }
+
+    function releaseSnapAfter(delay) {
+      window.clearTimeout(snapRelease);
+      snapRelease = window.setTimeout(() => { snapping = false; }, delay);
+    }
+
+    function updateScale() {
+      scaleFrame = 0;
+      // Keep the background still while a detail dialog owns scrolling and focus.
+      if (modalOpen()) return;
+      if (!motionEnabled()) {
+        if (heroText) heroText.style.transform = "";
+        if (aboutPanel) aboutPanel.style.transform = "";
+        return;
+      }
+      const height = window.innerHeight || 1;
+      const heroProgress = Math.min(Math.max(window.scrollY, 0), height) / height;
+      if (heroText) heroText.style.transform = `scale(${1 - 0.16 * heroProgress})`;
+      const aboutProgress = Math.min(Math.max(window.scrollY - (about?.offsetTop ?? 0), 0), height) / height;
+      if (aboutPanel) aboutPanel.style.transform = `scale(${1 - 0.12 * aboutProgress})`;
+    }
+
+    function scheduleScale() {
+      if (!scaleFrame) scaleFrame = window.requestAnimationFrame(updateScale);
+    }
+
+    function scrollToAbout() {
+      if (!about || autoScrolled || !motionEnabled() || zoomActive() || heroExceedsViewport()) return;
       autoScrolled = true;
-      const offset = getMobileOffset();
-      const targetTop = Math.max(0, about.offsetTop - offset);
-      window.scrollTo({
-        top: targetTop,
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-      });
-    };
+      snapping = true;
+      window.clearTimeout(snapTimeout);
+      window.scrollTo({ top: Math.max(0, about.offsetTop - getMobileOffset()), behavior: "smooth" });
+      releaseSnapAfter(600);
+    }
 
-    const handleWheel = (event) => {
-      if (autoScrolled) return;
-      const offset = getMobileOffset();
-      const aboutTop = Math.max(0, about.offsetTop - offset);
-      if (window.scrollY >= aboutTop - 2) {
+    function handleWheel(event) {
+      if (event.defaultPrevented) return;
+      // Trackpad pinch and Ctrl+wheel belong to browser zoom, never section navigation.
+      if (event.ctrlKey || event.metaKey) {
+        zoomUntil = Date.now() + 1200;
+        clearSnap();
+        return;
+      }
+      if (!motionEnabled() || zoomActive() || autoScrolled || !about || heroExceedsViewport()) return;
+      if (window.scrollY >= about.offsetTop - getMobileOffset() - 2) {
         autoScrolled = true;
         return;
       }
-      if (Date.now() < navScrollUntil && navScrollTarget) return;
-      if (window.scrollY > 2) {
-        scrollToAbout();
-        return;
-      }
-      if (event.deltaY > 0) {
-        event.preventDefault();
-        scrollToAbout();
-      }
-    };
+      if (navigationActive() || event.deltaY <= 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      scrollToAbout();
+    }
 
-    const handleScroll = () => {
-      if (autoScrolled) return;
-      const offset = getMobileOffset();
-      const aboutTop = Math.max(0, about.offsetTop - offset);
-      if (window.scrollY >= aboutTop - 2) {
-        autoScrolled = true;
-        return;
-      }
-      if (Date.now() < navScrollUntil && navScrollTarget) return;
-      if (window.scrollY > 4) {
-        scrollToAbout();
-      }
-    };
+    function snapToNearest() {
+      if (!motionEnabled() || zoomActive() || navigationActive() || heroExceedsViewport() || readingOversizedAbout()) return;
+      const current = window.scrollY;
+      const researchTop = research?.offsetTop ?? Number.POSITIVE_INFINITY;
+      if (current >= researchTop + 8) return;
+      const targets = sections.filter((section) => section.offsetTop < researchTop + 1);
+      if (!targets.length) return;
+      const closest = targets.reduce((best, section) =>
+        Math.abs(section.offsetTop - current) < Math.abs(best.offsetTop - current) ? section : best
+      );
+      snapping = true;
+      window.scrollTo({ top: Math.max(0, closest.offsetTop - getMobileOffset()), behavior: "smooth" });
+      releaseSnapAfter(450);
+    }
 
-    if (prefersReducedMotion()) return;
+    function handleScroll() {
+      scheduleScale();
+      window.clearTimeout(snapTimeout);
+      if (!motionEnabled() || zoomActive() || navigationActive()) return;
+      if (!autoScrolled && about && !heroExceedsViewport()) {
+        if (window.scrollY >= about.offsetTop - getMobileOffset() - 2) autoScrolled = true;
+        else if (window.scrollY > 4) scrollToAbout();
+      }
+      if (snapping || heroExceedsViewport() || readingOversizedAbout()) return;
+      snapTimeout = window.setTimeout(snapToNearest, 120);
+    }
 
+    function syncMotion() {
+      clearSnap();
+      scheduleScale();
+    }
+
+    function handleViewportResize() {
+      // Browser zoom may emit scroll/resize events after its wheel gesture.
+      zoomUntil = Date.now() + 250;
+      syncMotion();
+    }
+
+    updateScale();
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", syncMotion, { passive: true });
+    viewport?.addEventListener("resize", handleViewportResize);
+    mobile.addEventListener("change", syncMotion);
+    motion.addEventListener("change", syncMotion);
 
     return () => {
+      clearSnap();
+      window.cancelAnimationFrame(scaleFrame);
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("scroll", handleScroll);
-    };
-  });
-
-  onMount(() => {
-    if (typeof window === "undefined") return;
-    const sections = Array.from(
-      document.querySelectorAll("section[data-section]"),
-    );
-    if (!sections.length) return;
-
-    let snapTimeout;
-    let snapping = false;
-
-    const snapToNearest = () => {
-      const current = window.scrollY;
-      const research = document.getElementById("research-strands");
-      const researchTop = research
-        ? research.offsetTop
-        : Number.POSITIVE_INFINITY;
-      if (current >= researchTop + 8) return;
-
-      const snapTargets = sections.filter(
-        (section) => section.offsetTop < researchTop + 1,
-      );
-      if (!snapTargets.length) return;
-
-      let closest = snapTargets[0];
-      let closestDist = Math.abs(snapTargets[0].offsetTop - current);
-      snapTargets.forEach((section) => {
-        const dist = Math.abs(section.offsetTop - current);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closest = section;
-        }
-      });
-      snapping = true;
-      const offset = getMobileOffset();
-      const targetTop = Math.max(0, closest.offsetTop - offset);
-      window.scrollTo({
-        top: targetTop,
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-      });
-      window.setTimeout(() => {
-        snapping = false;
-      }, 450);
-    };
-
-    const handleSnapScroll = () => {
-      if (isMobile()) return;
-      if (snapping) return;
-      if (Date.now() < navScrollUntil && navScrollTarget) return;
-      window.clearTimeout(snapTimeout);
-      snapTimeout = window.setTimeout(snapToNearest, 120);
-    };
-
-    if (prefersReducedMotion()) return;
-
-    window.addEventListener("scroll", handleSnapScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleSnapScroll);
-      window.clearTimeout(snapTimeout);
-    };
-  });
-
-  onMount(() => {
-    if (typeof window === "undefined") return;
-    if (prefersReducedMotion()) return;
-    if (isMobile()) return;
-
-    const heroText = document.querySelector("#home .hero-text");
-    if (!heroText) return;
-
-    let ticking = false;
-
-    const updateScale = () => {
-      const max = window.innerHeight || 1;
-      const y = Math.min(Math.max(window.scrollY, 0), max);
-      const t = y / max;
-      const scale = 1 - 0.16 * t;
-      heroText.style.transform = `scale(${scale})`;
-      ticking = false;
-    };
-
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(updateScale);
-    };
-
-    updateScale();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-    };
-  });
-
-  onMount(() => {
-    if (typeof window === "undefined") return;
-    if (prefersReducedMotion()) return;
-    if (isMobile()) return;
-
-    const aboutSection = document.getElementById("about");
-    if (!aboutSection) return;
-    const aboutPanel = aboutSection.querySelector(".section-box");
-    if (!aboutPanel) return;
-
-    let ticking = false;
-
-    const updateScale = () => {
-      const start = aboutSection.offsetTop;
-      const max = window.innerHeight || 1;
-      const y = Math.min(Math.max(window.scrollY - start, 0), max);
-      const t = y / max;
-      const scale = 1 - 0.12 * t;
-      aboutPanel.style.transform = `scale(${scale})`;
-      ticking = false;
-    };
-
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(updateScale);
-    };
-
-    updateScale();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", syncMotion);
+      viewport?.removeEventListener("resize", handleViewportResize);
+      mobile.removeEventListener("change", syncMotion);
+      motion.removeEventListener("change", syncMotion);
     };
   });
 </script>
@@ -292,9 +258,10 @@
   id="home"
   data-section="home"
   class="hero container section-box anim-surface"
+  aria-labelledby="home-heading"
 >
   <div class="hero-text">
-    <h1 class="display hero-title">
+    <h1 class="display hero-title" id="home-heading">
       <span class="title-measure" bind:clientWidth={titleWidth}>
         <span class="title-word">Posthuman</span>
         <span class="title-word">Music</span>
@@ -314,44 +281,63 @@
         bind:clientWidth={subtitleProbeWidth}>{HERO_SUBTITLE}</span
       >
     </p>
+    <AutonomousScore />
     <div class="hero-logos" aria-label="Project partners">
-      <img class="logo-erc" src="/images/LOGO_ERC-FLAG_EU.png" alt="ERC logo" />
-      <img
+      <!-- Viewports frame the visible artwork, removing unequal transparent asset margins. -->
+      <svg
+        class="logo-erc"
+        viewBox="41 0 2866 1227"
+        width="2866"
+        height="1227"
+        role="img"
+        aria-label="Funded by the European Union — European Research Council"
+      >
+        <image href="/images/LOGO_ERC-FLAG_EU.png" width="2907" height="1252" />
+      </svg>
+      <svg
         class="logo-orpheus"
-        src="/images/logo_full_dark.png"
-        alt="Orpheus Institute logo"
-      />
+        viewBox="1533 498 1912 2679"
+        width="1912"
+        height="2679"
+        role="img"
+        aria-label="Orpheus Institute"
+      >
+        <image href="/images/logo_full_dark.png" width="4961" height="3508" />
+      </svg>
     </div>
   </div>
 </section>
 
 <section id="about" data-section="about">
-  <AboutSection />
+  <AboutSection headingLevel={2} />
 </section>
 
 <section id="research-strands" data-section="research-strands">
-  <ResearchStrandsSection />
+  <ResearchStrandsSection headingLevel={2} />
 </section>
 
 <section id="team" data-section="team">
-  <TeamSection />
+  <TeamSection headingLevel={2} />
 </section>
 
 {#if SHOW_ADVISORY_BOARD}
   <section id="advisory-board" data-section="advisory-board">
-    <AdvisoryBoardSection />
+    <AdvisoryBoardSection headingLevel={2} />
   </section>
 {/if}
 
 <section id="events" data-section="events">
-  <EventsSection />
+  <EventsSection headingLevel={2} />
 </section>
 
 <section id="ethics" data-section="ethics">
-  <EthicsSection />
+  <EthicsSection headingLevel={2} />
 </section>
 
 <div class="post-ethics-actions container">
+  <p class="explore-cue">
+    Click any of the buttons below to explore the platform <span aria-hidden="true">↓</span>
+  </p>
   <div class="action-stack">
     <a class="button anim-surface anim-static" href="/news">News</a>
     <a class="button anim-surface anim-static" href="/foundations"
@@ -426,31 +412,22 @@
   }
 
   .hero-logos {
-    display: flex;
-    align-items: flex-end;
-    gap: clamp(10px, 2.5vw, 24px);
-    flex-wrap: nowrap;
-    margin-top: 270px;
-    justify-content: center;
+    display: grid;
+    /* Each column follows its artwork's aspect ratio, giving equal visible heights. */
+    grid-template-columns: minmax(0, 2.335778fr) minmax(0, 0.713699fr);
+    align-items: center;
+    gap: clamp(20px, 4vw, 32px);
+    width: min(100%, 390px);
+    margin-top: 12px;
   }
 
-  .hero-logos img {
-    height: clamp(80px, 10vw, 134px);
-    width: auto;
-    max-width: 46vw;
-    filter: none;
-    background-color: #fdfdfd;
-    padding: clamp(6px, 1.5vw, 10px) clamp(8px, 2.2vw, 14px);
+  .hero-logos svg {
     display: block;
-    box-sizing: border-box;
-  }
-
-  .hero-logos .logo-erc {
-    padding-bottom: clamp(8px, 2.4vw, 15px);
-  }
-
-  .hero-logos .logo-orpheus {
-    height: clamp(92px, 11vw, 150px);
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    /* Tight artwork viewports must not clip the lettering's antialiased edges. */
+    overflow: visible;
   }
 
   @media (max-width: 900px) {
@@ -464,6 +441,14 @@
 
     .hero .subtitle {
       font-size: clamp(1.35rem, 4.2vw, 2.1rem);
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+      letter-spacing: 0;
+    }
+
+    .hero .subtitle .subtitle-text {
+      transform: none;
     }
 
     .hero-title .title-word {
@@ -475,20 +460,38 @@
       margin-left: 0;
     }
 
-    .hero-logos img {
-      height: clamp(90px, 14vw, 150px);
-    }
+  }
 
-    .hero-logos .logo-orpheus {
-      height: clamp(102px, 15vw, 170px);
+  @media (max-width: 390px) {
+    .hero .display {
+      font-size: 10.5vw;
     }
   }
 
   .post-ethics-actions {
     display: flex;
-    justify-content: flex-end;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 18px;
     margin-top: 4px;
     margin-bottom: clamp(18px, 4.5vw, 44px);
+  }
+
+  .explore-cue {
+    margin: 0;
+    color: var(--ink);
+    text-align: right;
+    font-family: var(--body);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    font-weight: 500;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .explore-cue span {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 1.2em;
   }
 
   .action-stack {
@@ -515,7 +518,11 @@
 
   @media (max-width: 900px) {
     .post-ethics-actions {
-      justify-content: center;
+      align-items: center;
+    }
+
+    .explore-cue {
+      text-align: center;
     }
 
     .action-stack {

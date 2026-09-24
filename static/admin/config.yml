@@ -23,6 +23,8 @@ collections:
               - { name: "date", label: "Date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
               - { name: "text", label: "Text", widget: "text" }
               - { name: "image", label: "Image", widget: "image", required: false }
+              - { name: "link", label: "Link", widget: "string", required: false, hint: "Optional full URL for the event, publication or other related material." }
+              - { name: "linkLabel", label: "Link label", widget: "string", required: false, hint: "Defaults to Event page. For other material, use a label such as Read publication." }
               - { name: "tags", label: "Tags", widget: "list", required: false }
   - name: "glossary"
     label: "Glossary"

@@ -2,17 +2,17 @@
   <h1 class="display">Accessibility Statement</h1>
   <p class="subtitle">Last updated: February 5, 2026</p>
   <p>
-    Posthuman Music is committed to making this website accessible, in
+    Posthuman Music is committed to making this platform accessible, in
     accordance with WCAG 2.1 Level AA to the greatest extent reasonably
     possible.
   </p>
   <p>
-    This site includes accessible navigation, semantic structure, keyboard
+    This platform includes accessible navigation, semantic structure, keyboard
     operability, and reduced-motion support. We are actively improving
     contrast, focus indicators, and form accessibility based on ongoing review.
   </p>
   <p>
-    If you experience any difficulty accessing content on this website, please
+    If you experience any difficulty accessing content on this platform, please
     contact us and we will respond as soon as possible.
   </p>
 </section>

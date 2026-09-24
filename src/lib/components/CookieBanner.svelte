@@ -1,44 +1,47 @@
 <script>
-  import { onMount } from "svelte";
-
-  const COOKIE_NAME = "pm_cookie_consent";
-  const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+  import { onMount, tick } from "svelte";
+  import { readConsent, consentCookie, syncAnalytics } from "$lib/privacy/analytics.js";
 
   let isVisible = $state(false);
-
-  const readCookie = (name) => {
-    if (typeof document === "undefined") return "";
-    const match = document.cookie
-      .split("; ")
-      .find((row) => row.startsWith(`${name}=`));
-    return match ? decodeURIComponent(match.split("=")[1]) : "";
-  };
+  let returnFocus;
+  let firstChoice;
 
   const setConsent = (value) => {
     if (typeof document === "undefined") return;
-    document.cookie = `${COOKIE_NAME}=${encodeURIComponent(
-      value
-    )}; Max-Age=${COOKIE_MAX_AGE}; Path=/; SameSite=Lax`;
+    document.cookie = consentCookie(value, window.location.protocol === "https:");
+    syncAnalytics(value);
     isVisible = false;
+    returnFocus?.focus({ preventScroll: true });
   };
 
   onMount(() => {
-    const existing = readCookie(COOKIE_NAME);
+    const existing = readConsent(document.cookie);
     isVisible = !existing;
+    syncAnalytics(existing);
+    const reopen = async () => {
+      returnFocus = document.activeElement;
+      isVisible = true;
+      await tick();
+      firstChoice?.focus({ preventScroll: true });
+    };
+    window.addEventListener("pm-cookie-preferences", reopen);
+    return () => window.removeEventListener("pm-cookie-preferences", reopen);
   });
 </script>
 
 {#if isVisible}
-  <div class="cookie-banner anim-surface anim-static" role="dialog" aria-label="Cookie consent">
+  <div class="cookie-banner anim-surface anim-static" role="region" aria-label="Cookie consent">
     <p>
-      We use a single cookie to remember your preference. No tracking, no ads.
+      With your permission, we use Google Analytics to understand how this
+      platform is used. Your choice is stored for one year and can be changed
+      using Cookie preferences in the footer.
     </p>
     <div class="cookie-actions">
-      <button class="button cookie-button" type="button" onclick={() => setConsent("accepted")}>
-        Accept
+      <button bind:this={firstChoice} class="cookie-button" type="button" onclick={() => setConsent("accepted")}>
+        Accept analytics
       </button>
-      <button class="button cookie-button ghost" type="button" onclick={() => setConsent("declined")}>
-        Decline
+      <button class="cookie-button" type="button" onclick={() => setConsent("declined")}>
+        Decline analytics
       </button>
     </div>
   </div>
@@ -50,12 +53,13 @@
     right: var(--gutter);
     bottom: calc(var(--gutter) + 6px);
     z-index: 60;
-    max-width: min(520px, calc(100vw - var(--gutter) * 2));
-    padding: 14px 16px;
-    border: none;
+    max-width: min(620px, calc(100vw - var(--gutter) * 2));
+    padding: 20px 24px;
+    border: 1px solid var(--line);
     color: var(--panel-text);
     background: var(--surface-bg);
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     align-items: center;
     justify-content: space-between;
@@ -72,19 +76,20 @@
     display: flex;
     gap: 8px;
     flex-shrink: 0;
+    flex-wrap: wrap;
   }
 
   .cookie-button {
-    padding: 8px 12px;
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .cookie-button.ghost {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--ink);
+    font: inherit;
+    font-size: var(--text-meta);
     background: transparent;
     color: var(--panel-text);
+    cursor: pointer;
   }
+  .cookie-button:hover { background: var(--ink); color: var(--paper); }
 
   @media (max-width: 720px) {
     .cookie-banner {

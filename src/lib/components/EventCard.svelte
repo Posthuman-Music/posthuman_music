@@ -1,129 +1,115 @@
 <script>
-	let { event } = $props();
+  import { resolveEventImage } from '$lib/events/images.js';
+  import { getResponsiveImage } from '$lib/media/images.js';
 
-	const resolveImage = (image) => {
-		if (!image) return '';
-		if (image.startsWith('http') || image.startsWith('/')) return image;
-		return `/images/events/${image}`;
-	};
+  let { event } = $props();
+  const image = $derived(getResponsiveImage(resolveEventImage(event.image)));
 </script>
 
-<article class="card event-card anim-surface anim-static">
-	{#if event.image}
-		{#if event.link}
-			<a
-				class="event-link"
-				href={event.link}
-				target="_blank"
-				rel="noreferrer noopener"
-			>
-				<img
-					class="event-image"
-					src={resolveImage(event.image)}
-					alt={`${event.title} image`}
-				/>
-			</a>
-		{:else}
-			<img
-				class="event-image"
-				src={resolveImage(event.image)}
-				alt={`${event.title} image`}
-			/>
-		{/if}
-	{/if}
-	<div class="meta">
-		<span class="date">{event.date}</span>
-		<span class="pill">{event.type}</span>
-	</div>
-	{#if event.link}
-		<a
-			class="event-link title-link"
-			href={event.link}
-			target="_blank"
-			rel="noreferrer noopener"
-		>
-			<h3 class="card-title">{event.title}</h3>
-		</a>
-	{:else}
-		<h3 class="card-title">{event.title}</h3>
-	{/if}
-	<p class="location">{event.location}</p>
-	<p class="summary">{event.summary}</p>
-	{#if event.link}
-		<a class="button" href={event.link} target="_blank" rel="noreferrer noopener">Details</a>
-	{/if}
+<article class="event-card">
+  {#if event.image}
+    <div class="event-media">
+      {#if event.link}
+        <a href={event.link} target="_blank" rel="noreferrer noopener" aria-label={`Event details: ${event.title}`}>
+          <img src={image.src} srcset={image.srcset} sizes="(max-width: 700px) 90vw, 760px" width={image.width} height={image.height} alt="" loading="lazy" decoding="async" />
+        </a>
+      {:else}
+        <img src={image.src} srcset={image.srcset} sizes="(max-width: 700px) 90vw, 760px" width={image.width} height={image.height} alt="" loading="lazy" decoding="async" />
+      {/if}
+    </div>
+  {/if}
+
+  <div class="event-copy">
+    {#if event.type}<p class="event-type">{event.type}</p>{/if}
+    <h2 class="event-title">
+      {#if event.link}
+        <a href={event.link} target="_blank" rel="noreferrer noopener">
+          {event.title}<span class="title-arrow" aria-hidden="true"> ↗</span>
+        </a>
+      {:else}
+        {event.title}
+      {/if}
+    </h2>
+    {#if event.location}<p class="event-location">{event.location}</p>{/if}
+    {#if event.summary}<p class="event-summary">{event.summary}</p>{/if}
+    {#if event.link}
+      <a class="event-details" href={event.link} target="_blank" rel="noreferrer noopener">
+        Event details <span aria-hidden="true">↗</span>
+      </a>
+    {/if}
+  </div>
 </article>
 
 <style>
-	.event-card {
-		display: flex;
-		flex-direction: column;
-		gap: 14px;
-		color: var(--panel-text);
-	}
+  .event-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: var(--ink);
+  }
 
-	.event-image {
-		width: 100%;
-		aspect-ratio: 16 / 9;
-		border-radius: 0;
-		object-fit: cover;
-		border: none;
-		background: var(--panel-fill);
-	}
+  .event-copy { min-width: 0; }
 
-	.event-link {
-		text-decoration: none;
-		color: inherit;
-		display: block;
-	}
+  .event-card .event-type {
+    margin: 0 0 12px;
+    color: color-mix(in srgb, var(--ink) 58%, var(--paper));
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.025em;
+  }
 
-	.title-link .card-title {
-		color: inherit;
-	}
+  .event-title {
+    margin: 0;
+    max-width: 35ch;
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.27;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
 
-	.title-link:hover .card-title {
-		color: var(--panel-text);
-	}
+  .event-title a { color: inherit; text-decoration: none; }
+  .title-arrow { white-space: nowrap; font-family: var(--body); font-size: 0.75em; }
+  .event-title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
-	.meta {
-		display: flex;
-		justify-content: space-between;
-		gap: 12px;
-		font-family: var(--mono);
-		font-size: 0.68rem;
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-		color: var(--panel-muted-2);
-	}
+  .event-card .event-location {
+    margin: 14px 0 0;
+    color: color-mix(in srgb, var(--ink) 62%, var(--paper));
+    font-family: var(--body);
+    font-size: var(--text-meta);
+    font-weight: 400;
+    line-height: 1.6;
+  }
 
-	.pill {
-		border: none;
-		border-radius: 0;
-		padding: 4px 10px;
-	}
+  .event-card .event-summary {
+    max-width: 66ch;
+    margin: 14px 0 0;
+    color: color-mix(in srgb, var(--ink) 82%, var(--paper));
+    font-family: var(--body);
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.75;
+  }
 
-	.location {
-		font-family: var(--mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--panel-muted-2);
-	}
+  .event-details {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 12px;
+    color: inherit;
+    font-size: var(--text-meta);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
 
-	.summary {
-		color: var(--panel-muted);
-		font-size: 1.05rem;
-	}
+  .event-media { min-width: 0; width: 100%; }
+  .event-media a { display: block; }
+  .event-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
 
-	.event-card .button {
-		box-shadow: 8px 8px 0 var(--panel-text);
-		background: var(--panel-fill);
-		color: var(--panel-text);
-		border-color: var(--panel-text);
-	}
-
-	.event-card .button:hover {
-		box-shadow: 6px 6px 0 var(--panel-text);
-		transform: none;
-	}
 </style>
