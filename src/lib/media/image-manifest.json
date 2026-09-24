@@ -321,6 +321,24 @@
       }
     ]
   },
+  "/images/people/rhiza-01-master-image.jpg": {
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "src": "/images/optimized/rhiza-01-master-image-ef4890f051-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/rhiza-01-master-image-ef4890f051-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/rhiza-01-master-image-ef4890f051-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
   "/images/people/torre.png": {
     "width": 632,
     "height": 533,
