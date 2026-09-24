@@ -34,6 +34,14 @@ function harness(t, { reducedMotion = false, opposite = false, singleCorner = nu
     right: 40 + 700 * scale, bottom: 60 + 460 * scale,
   }) };
   const canvas = target({ getContext: () => context });
+  const backingWrites = [];
+  for (const [dimension, initial] of [["width", 300], ["height", 150]]) {
+    let value = initial;
+    Object.defineProperty(canvas, dimension, {
+      get: () => value,
+      set: (next) => { value = next; backingWrites.push([dimension, next]); },
+    });
+  }
   const motion = target({ matches: reducedMotion });
   const document = target({ hidden: false });
   const window = target({ devicePixelRatio: 3, matchMedia: () => motion });
@@ -68,7 +76,7 @@ function harness(t, { reducedMotion = false, opposite = false, singleCorner = nu
     }
   });
   return {
-    canvas, panel, copy, document, window, motion, controller, draws, frames, resizes, views,
+    canvas, panel, copy, document, window, motion, controller, draws, frames, resizes, views, backingWrites,
     geometry: () => structuredClone(draws.at(-1).filter(([method]) => method === "translate" || method === "rotate")),
     setTime: (now) => { clock = now; },
     inView: (isIntersecting) => views[0].notify([{ isIntersecting }]),
@@ -260,5 +268,56 @@ test("cleanup cancels the loop and removes panel, canvas, window and preference 
   h.motion.emit("change");
   h.resizes[0].notify([]);
   assert.equal(h.draws.length, count);
+  assert.equal(h.frames.size, 0);
+});
+
+test("unchanged viewport and observer resizes leave offscreen corner canvases untouched", (t) => {
+  const h = harness(t);
+  const writes = h.backingWrites.length;
+  const draws = h.draws.length;
+  for (let i = 0; i < 100; i++) {
+    h.window.emit("resize");
+    h.resizes[0].notify([{ target: h.panel }, { target: h.copy }]);
+  }
+  assert.equal(h.backingWrites.length, writes);
+  assert.equal(h.draws.length, draws);
+  assert.equal(h.frames.size, 0);
+});
+
+test("copy reflow redraws the exclusion without resetting the backing store", (t) => {
+  const h = harness(t);
+  const writes = h.backingWrites.length;
+  const draws = h.draws.length;
+  const originalRect = h.copy.getBoundingClientRect;
+  h.copy.getBoundingClientRect = () => {
+    const rect = originalRect();
+    return { ...rect, top: rect.top + 18, bottom: rect.bottom - 18 };
+  };
+  h.resizes[0].notify([{ target: h.copy }]);
+  assert.equal(h.backingWrites.length, writes, "copy-only changes preserve the existing bitmap size");
+  assert.equal(h.draws.length, draws + 1);
+  const rects = h.draws.at(-1).filter(([method]) => method === "rect");
+  assert.ok(rects[1][2] > 122, "the drawing exclusion follows the new copy position");
+  h.window.emit("resize");
+  assert.equal(h.draws.length, draws + 1, "a duplicate window notice does not redraw again");
+});
+
+test("real corner canvas dimensions and DPR changes are retained without duplicate work", (t) => {
+  const h = harness(t);
+  const writes = h.backingWrites.length;
+  const draws = h.draws.length;
+  h.panel.clientWidth = 900;
+  h.window.emit("resize");
+  h.resizes[0].notify([{ target: h.panel }]);
+  assert.equal(h.canvas.width, 1800);
+  assert.equal(h.canvas.height, 1200);
+  assert.deepEqual(h.backingWrites.slice(writes), [["width", 1800]]);
+  assert.equal(h.draws.length, draws + 1);
+
+  h.window.devicePixelRatio = 1.5;
+  h.window.emit("resize");
+  assert.equal(h.canvas.width, 1350);
+  assert.equal(h.canvas.height, 900);
+  assert.equal(h.draws.length, draws + 2);
   assert.equal(h.frames.size, 0);
 });

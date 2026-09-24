@@ -14,6 +14,7 @@ export function mountScore(canvas) {
 
   let width = 640;
   let height = 210;
+  let pixelRatio = 0;
   let frame = 0;
   let running = !motion.matches;
   let inView = false;
@@ -164,12 +165,21 @@ export function mountScore(canvas) {
   }
 
   function resize() {
+    if (destroyed) return;
     // Layout dimensions stay stable while the existing hero scales on scroll.
-    width = Math.max(canvas.clientWidth, 1);
-    height = Math.max(canvas.clientHeight, 1);
+    const nextWidth = Math.max(canvas.clientWidth, 1);
+    const nextHeight = Math.max(canvas.clientHeight, 1);
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    // Mobile browser chrome can resize the viewport without changing the score.
+    // Assigning even the same canvas dimensions resets its entire backing store.
+    if (nextWidth === width && nextHeight === height && ratio === pixelRatio) return;
+    width = nextWidth;
+    height = nextHeight;
+    pixelRatio = ratio;
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     draw();
   }

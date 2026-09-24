@@ -8,6 +8,7 @@ export function mountAssemblage(canvas, panel, copy, { opposite = false, singleC
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let width = 1;
   let height = 1;
+  let pixelRatio = 0;
   let exclusion = { left: 0, top: 0, right: 1, bottom: 1 };
   let fragments = [];
   let frame = 0;
@@ -77,13 +78,28 @@ export function mountAssemblage(canvas, panel, copy, { opposite = false, singleC
 
   function resize() {
     if (destroyed) return;
-    width = Math.max(panel.clientWidth, 1);
-    height = Math.max(panel.clientHeight, 1);
-    exclusion = copyExclusion(panel.getBoundingClientRect(), copy.getBoundingClientRect(), width, height);
-    fragments = cornerFragments(width, height, exclusion, opposite, singleCorner);
+    const nextWidth = Math.max(panel.clientWidth, 1);
+    const nextHeight = Math.max(panel.clientHeight, 1);
+    const nextExclusion = copyExclusion(
+      panel.getBoundingClientRect(), copy.getBoundingClientRect(), nextWidth, nextHeight,
+    );
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    const sizeChanged = nextWidth !== width || nextHeight !== height;
+    // Ignore subpixel cancellation noise when both rectangles move on scroll.
+    const copyChanged = ["left", "top", "right", "bottom"].some(
+      (edge) => Math.abs(nextExclusion[edge] - exclusion[edge]) > 0.01,
+    );
+    if (!sizeChanged && !copyChanged && ratio === pixelRatio) return;
+    width = nextWidth;
+    height = nextHeight;
+    pixelRatio = ratio;
+    exclusion = nextExclusion;
+    fragments = cornerFragments(width, height, exclusion, opposite, singleCorner);
+    // Copy reflow changes the safe drawing region without reallocating the canvas.
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     draw();
   }

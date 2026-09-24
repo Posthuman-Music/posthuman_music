@@ -133,7 +133,7 @@
     let zoomUntil = 0;
 
     const modalOpen = () => Boolean(document.querySelector('dialog[open], [aria-modal="true"]'));
-    const motionEnabled = () => !modalOpen() && !mobile.matches && !motion.matches && (viewport?.scale ?? 1) <= 1.01;
+    const motionEnabled = (hasModal = modalOpen()) => !hasModal && !mobile.matches && !motion.matches && (viewport?.scale ?? 1) <= 1.01;
     const navigationActive = () => Date.now() < navScrollUntil && navScrollTarget;
     const zoomActive = () => Date.now() < zoomUntil;
 
@@ -148,24 +148,37 @@
       snapRelease = window.setTimeout(() => { snapping = false; }, delay);
     }
 
+    function applyTransforms(heroTransform, aboutTransform) {
+      if (heroText && heroText.style.transform !== heroTransform) heroText.style.transform = heroTransform;
+      if (aboutPanel && aboutPanel.style.transform !== aboutTransform) aboutPanel.style.transform = aboutTransform;
+    }
+
     function updateScale() {
       scaleFrame = 0;
       // Keep the background still while a detail dialog owns scrolling and focus.
-      if (modalOpen()) return;
-      if (!motionEnabled()) {
-        if (heroText) heroText.style.transform = "";
-        if (aboutPanel) aboutPanel.style.transform = "";
+      const hasModal = modalOpen();
+      if (!motionEnabled(hasModal)) {
+        if (!hasModal) applyTransforms("", "");
         return;
       }
       const height = window.innerHeight || 1;
       const heroProgress = Math.min(Math.max(window.scrollY, 0), height) / height;
-      if (heroText) heroText.style.transform = `scale(${1 - 0.16 * heroProgress})`;
       const aboutProgress = Math.min(Math.max(window.scrollY - (about?.offsetTop ?? 0), 0), height) / height;
-      if (aboutPanel) aboutPanel.style.transform = `scale(${1 - 0.12 * aboutProgress})`;
+      applyTransforms(`scale(${1 - 0.16 * heroProgress})`, `scale(${1 - 0.12 * aboutProgress})`);
     }
 
     function scheduleScale() {
+      const hasModal = modalOpen();
+      if (!motionEnabled(hasModal)) {
+        if (scaleFrame) {
+          window.cancelAnimationFrame(scaleFrame);
+          scaleFrame = 0;
+        }
+        if (!hasModal) applyTransforms("", "");
+        return false;
+      }
       if (!scaleFrame) scaleFrame = window.requestAnimationFrame(updateScale);
+      return true;
     }
 
     function scrollToAbout() {
@@ -211,9 +224,9 @@
     }
 
     function handleScroll() {
-      scheduleScale();
+      const canAnimate = scheduleScale();
       window.clearTimeout(snapTimeout);
-      if (!motionEnabled() || zoomActive() || navigationActive()) return;
+      if (!canAnimate || zoomActive() || navigationActive()) return;
       if (!autoScrolled && about && !heroExceedsViewport()) {
         if (window.scrollY >= about.offsetTop - getMobileOffset() - 2) autoScrolled = true;
         else if (window.scrollY > 4) scrollToAbout();

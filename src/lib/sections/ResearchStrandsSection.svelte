@@ -11,7 +11,7 @@
   let { headingLevel = 1 } = $props();
   const instanceId = $props.id();
   const headingId = `${instanceId}-strands-heading`;
-  let track, scene, copy, storyHeading;
+  let track, scene, copy, storyHeading, viewportMetric;
   let scrollCue = $state();
   let guided = $state(false);
   let narrow = $state(false);
@@ -102,6 +102,9 @@
         const before = track.getBoundingClientRect();
         const beforeHeight = track.offsetHeight;
         const beforeScroll = window.scrollY;
+        const beforeTop = before.top + beforeScroll;
+        const oldStageHeight = stageHeight;
+        const oldStickyTop = stickyTop;
         const oldProgress = wasGuided ? progressForStory({
           top: before.top,
           height: beforeHeight,
@@ -109,9 +112,18 @@
           stickyTop,
         }) : 0;
         const wasInside = wasGuided && before.top <= stickyTop && before.bottom > stickyTop;
+        const wasReadingInside = !wasGuided && before.top <= stickyTop && before.bottom > stickyTop;
+        let previousStage = wasGuided ? storyFrame(oldProgress).strandId ?? "overview" : "overview";
+        if (wasReadingInside) {
+          for (const strand of strands) {
+            if (document.getElementById(strand.slug)?.getBoundingClientRect().top <= stickyTop + 120) previousStage = strand.id;
+          }
+        }
         const wasBelow = before.bottom <= stickyTop;
         stickyTop = mobileHeader.matches ? 72 : 16;
-        const viewportHeight = Math.min(window.innerHeight, window.visualViewport?.height ?? window.innerHeight);
+        // Safari's toolbars resize the visual viewport during scrolling. The small
+        // CSS viewport stays stable, so the story never resizes under the finger.
+        const viewportHeight = viewportMetric.clientHeight;
         stageHeight = Math.max(0, Math.floor(viewportHeight - stickyTop - 16));
         guided = !motion.matches && stageHeight >= 480 && track.clientWidth >= 250;
         narrow = track.clientWidth < 760;
@@ -162,13 +174,29 @@
         await tick();
         if (disposed) return;
 
-        // Resizing keeps the current reading position instead of jumping strands.
-        if (wasInside) {
-          const top = track.getBoundingClientRect().top + window.scrollY - stickyTop;
-          const travel = guided ? track.offsetHeight - stageHeight : 0;
-          window.scrollTo({ top: Math.max(0, top + oldProgress * travel), behavior: "auto" });
-        } else if (wasBelow && track.offsetHeight !== beforeHeight) {
-          window.scrollTo({ top: Math.max(0, beforeScroll + track.offsetHeight - beforeHeight), behavior: "auto" });
+        // Preserve the current strand on genuine layout changes. Never issue a
+        // no-op scrollTo: it can interrupt native touch/momentum scrolling.
+        const afterHeight = track.offsetHeight;
+        const afterTop = track.getBoundingClientRect().top + window.scrollY;
+        const geometryChanged = wasGuided !== guided || beforeHeight !== afterHeight
+          || oldStageHeight !== stageHeight || oldStickyTop !== stickyTop || Math.abs(afterTop - beforeTop) > 1;
+        let targetScroll;
+        if (wasInside && geometryChanged) {
+          if (guided) {
+            targetScroll = afterTop - stickyTop + oldProgress * (afterHeight - stageHeight);
+          } else {
+            const strand = strands.find((item) => item.id === previousStage);
+            const anchor = strand ? document.getElementById(strand.slug) : track;
+            targetScroll = anchor.getBoundingClientRect().top + window.scrollY - stickyTop;
+            readingStage = previousStage;
+          }
+        } else if (wasReadingInside && guided) {
+          targetScroll = afterTop - stickyTop + stageStops[previousStage] * (afterHeight - stageHeight);
+        } else if (wasBelow && geometryChanged) {
+          targetScroll = beforeScroll + afterTop - beforeTop + afterHeight - beforeHeight;
+        }
+        if (targetScroll !== undefined && Math.abs(Math.max(0, targetScroll) - window.scrollY) > 1) {
+          window.scrollTo({ top: Math.max(0, targetScroll), behavior: "auto" });
         }
         updateProgress();
       } finally {
@@ -212,8 +240,9 @@
     const observer = new ResizeObserver((entries) => {
       let changed = false;
       for (const entry of entries) {
-        // Header wrapping changes the space available for the diagram and copy.
-        const size = `${entry.contentRect.width}:${entry.target === storyHeading ? entry.contentRect.height : ""}`;
+        // Track height is controlled here; only its width is an input. The
+        // header and stable viewport also contribute their measured heights.
+        const size = `${entry.contentRect.width}:${entry.target === track ? "" : entry.contentRect.height}`;
         if (observedSizes.get(entry.target) !== size) {
           observedSizes.set(entry.target, size);
           changed = true;
@@ -223,11 +252,10 @@
     });
     observer.observe(track);
     observer.observe(storyHeading);
+    observer.observe(viewportMetric);
     refresh = measure;
     navigateStage = goToStage;
     window.addEventListener("scroll", scheduleProgress, { passive: true });
-    window.addEventListener("resize", scheduleMeasure, { passive: true });
-    window.visualViewport?.addEventListener("resize", scheduleMeasure);
     window.addEventListener("hashchange", followHash);
     motion.addEventListener("change", scheduleMeasure);
     void measure().then(followHash);
@@ -239,8 +267,6 @@
       cancelAnimationFrame(measureFrame);
       observer.disconnect();
       window.removeEventListener("scroll", scheduleProgress);
-      window.removeEventListener("resize", scheduleMeasure);
-      window.visualViewport?.removeEventListener("resize", scheduleMeasure);
       window.removeEventListener("hashchange", followHash);
       motion.removeEventListener("change", scheduleMeasure);
       refresh = async () => {};
@@ -250,6 +276,7 @@
 </script>
 
 <section class="container strands-panel section-box" class:guided class:narrow aria-labelledby={headingId}>
+  <span class="viewport-metric" bind:this={viewportMetric} aria-hidden="true"></span>
   <div
     class="story-track"
     id="research-overview"
@@ -342,6 +369,16 @@
 {/if}
 
 <style>
+  .viewport-metric {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .strands-panel {
     max-width: calc(var(--max-width) + 160px);
     padding-inline: clamp(12px, 2vw, 24px);

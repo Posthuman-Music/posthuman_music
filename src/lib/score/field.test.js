@@ -62,6 +62,14 @@ function harness(t, { reducedMotion = false, width = 640, height = 210 } = {}) {
     getContext: () => ctx,
     getBoundingClientRect: () => bounds,
   });
+  const backingWrites = [];
+  for (const [dimension, initial] of [["width", 300], ["height", 150]]) {
+    let value = initial;
+    Object.defineProperty(canvas, dimension, {
+      get: () => value,
+      set: (next) => { value = next; backingWrites.push([dimension, next]); },
+    });
+  }
   const motion = eventTarget({ matches: reducedMotion });
   const document = eventTarget({ hidden: false });
   const window = eventTarget({
@@ -113,7 +121,7 @@ function harness(t, { reducedMotion = false, width = 640, height = 210 } = {}) {
   });
 
   return {
-    canvas, controller, draws, strokes, frames, motion, document, window,
+    canvas, controller, draws, strokes, frames, motion, document, window, backingWrites,
     resizeObservers, viewObservers,
     snapshot: () => structuredClone(draws.at(-1)),
     setBounds: (value) => { bounds = value; },
@@ -375,6 +383,49 @@ test("resizing to narrow layouts keeps all canvas geometry finite", (t) => {
     }
   }
   assert.equal(h.frames.size, 0, "resizing alone must not start playback outside the viewport");
+});
+
+test("unchanged viewport and observer resizes do not rebuild an offscreen score", (t) => {
+  const h = harness(t, { width: 350, height: 172 });
+  const writes = h.backingWrites.length;
+  const draws = h.draws.length;
+  for (let i = 0; i < 100; i++) {
+    h.window.emit("resize");
+    h.resizeObservers[0].notify([{ target: h.canvas }]);
+  }
+  assert.equal(h.backingWrites.length, writes, "unchanged dimensions must never reset the canvas");
+  assert.equal(h.draws.length, draws, "offscreen resize noise must not cause new draws");
+  assert.equal(h.frames.size, 0);
+});
+
+test("real score dimensions and pixel density still update once without restarting playback", (t) => {
+  const h = harness(t, { width: 350, height: 172 });
+  const initialWrites = h.backingWrites.length;
+  const initialDraws = h.draws.length;
+  h.canvas.clientWidth = 390;
+  h.window.emit("resize");
+  h.resizeObservers[0].notify([{ target: h.canvas }]);
+  assert.equal(h.canvas.width, 780);
+  assert.equal(h.canvas.height, 344);
+  assert.deepEqual(h.backingWrites.slice(initialWrites), [["width", 780]]);
+  assert.equal(h.draws.length, initialDraws + 1, "observer notification reuses the same resize result");
+
+  h.window.devicePixelRatio = 1.5;
+  h.window.emit("resize");
+  assert.equal(h.canvas.width, 585);
+  assert.equal(h.canvas.height, 258);
+  assert.equal(h.draws.length, initialDraws + 2);
+  assert.equal(h.frames.size, 0);
+
+  h.setInView(true);
+  h.frame(1000);
+  h.frame(1064);
+  const animated = h.snapshot();
+  const animatedDraws = h.draws.length;
+  h.window.emit("resize");
+  assert.equal(h.draws.length, animatedDraws);
+  assert.deepEqual(h.snapshot(), animated, "resize noise preserves the current composition");
+  assert.equal(h.frames.size, 1, "the existing playback loop remains intact");
 });
 
 function laneBaseline(voice, height) {
