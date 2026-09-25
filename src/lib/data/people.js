@@ -159,5 +159,21 @@ export const people = [
 			'Eva Jäger is a London-based artist and curator, currently Curator of Arts Technologies and Creative AI Lead at Serpentine. She commissions artists working with advanced technologies and collaborates alongside these creators in teams that design novel approaches, workflows and philosophies for emerging tech. Most recently, she curated ‘The Call’ a project and exhibition in collaboration with the artists Holly Herndon and Mat Dryhurst. Eva also contributes to the Future Art Ecosystems project, working on annual briefings and prototypes, and serves as Co-Investigator of the Creative AI Lab (a joint initiative between Serpentine Arts Technologies and King\'s College London).',
 		photo: '/images/people/jager.jpg',
 		focus: ['Creative AI', 'Commissioning']
+	},
+	{
+		id: 'advisory-tiziano-manca',
+		name: 'Tiziano Manca',
+		role: 'Advisory Board Member',
+		bio: [
+			`Born in Squinzano (Italy) in 1970, Tiziano Manca attended the Faculty of Philosophy and the Conservatory in Florence, studying Electronic Music and Composition by Romano Pezzati and Salvatore Sciarrino. He completed his degree in Composition receiving a grant from the Foundation Federico del Vecchio. He undertook also further studies in Conducting by Piero Bellugi.`,
+			`In 2001 he was composer-in-residence in Japan (Akiyoshidai International Art Village), in 2001-2002 in Royaumont (Paris) and in 2002-2003 at the Akademie Schloss Solitude (Stuttgart).`,
+			`His works have been interpreted by various prestigious ensembles, among others, Ensemble Recherche, Klangforum Wien, musikFabrik, Neue Vocalsolisten, Ensemble Ascolta, Ensemble Mosaik, Collegium Novum Zurich.`,
+			`Manca's music has been performed among others in Lucerne (Lucerne Festival), Darmstadt (Ferienkurse), Amsterdam (Gaudeamus Music Week), Anvers (Ars Musica), Berlin (Konzerthaus, Festival Ultraschall), Huddersfield (Huddersfield Contemporary Music), Paris (Abbaye de Royaumont), Zürich (Tage für Neue Musik), Buenos Aires (Teatro San Martín) and Japan (Akiyoshidai International Art Village). In March 2004 the Neue Vocalsolisten premiered his Opera La Gabbia in Theaterhaus Stuttgart and in the Lille Opera.`,
+			`He creates both instrumental and vocal music in various formations (solo, voice and instruments, music theatre, choir a cappella).`,
+			`Tiziano Manca is currently working on artistic research projects with the conservatoires of Milan, Florence, Rome and Pescara as part of ERASMus+ mobilities.`
+		].join('\n\n'),
+		photo: '/images/people/Tiziano_Manca.jpeg',
+		website: { label: 'Website', href: 'http://www.tizianomanca.info/' },
+		focus: ['Composition', 'Artistic research']
 	}
 ];

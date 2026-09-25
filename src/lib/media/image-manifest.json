@@ -229,6 +229,20 @@
       }
     ]
   },
+  "/images/people/Tiziano_Manca.jpeg": {
+    "width": 680,
+    "height": 680,
+    "variants": [
+      {
+        "src": "/images/optimized/tiziano-manca-b0c5f66376-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/tiziano-manca-b0c5f66376-680.webp",
+        "width": 680
+      }
+    ]
+  },
   "/images/people/deassis.png": {
     "width": 880,
     "height": 503,

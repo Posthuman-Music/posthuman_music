@@ -108,22 +108,40 @@
   }
 
   .advisory-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(36px, 4cqi, 54px) clamp(20px, 2.8cqi, 36px);
+    --profile-column-gap: clamp(20px, 2.8cqi, 36px);
+    /* Three cards at the Team's four-column size, plus the two gaps between them. */
+    width: calc(75% - var(--profile-column-gap) / 4);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(36px, 4cqi, 54px) var(--profile-column-gap);
     align-items: stretch;
+  }
+
+  .advisory-grid > :global(.team-profile) {
+    flex: 0 0 calc((100% - 2 * var(--profile-column-gap)) / 3);
   }
 
   @container advisory-layout (max-width: 920px) {
     .advisory-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+    }
+  }
+
+  @container advisory-layout (max-width: 660px) {
+    .advisory-grid > :global(.team-profile) {
+      flex-basis: calc((100% - var(--profile-column-gap)) / 2);
     }
   }
 
   @container advisory-layout (max-width: 420px) {
     .advisory-grid {
-      grid-template-columns: minmax(0, 1fr);
       gap: 34px;
+    }
+
+    .advisory-grid > :global(.team-profile) {
+      flex-basis: 100%;
     }
   }
 
