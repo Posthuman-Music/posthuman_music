@@ -74,7 +74,7 @@ const doctoralResearchers = [
 			`I compose by building, running and subverting explicit procedures, never by pastiche. So far I have arranged two of Boulez's Notations for the ensemble of Le Marteau sans maître, written a study after Webern's op. 5, and composed an étude for solo guitar on Boulez's chord multiplication, whose final section Diego Castro Magas played in September 2026.`,
 			`I do not hear. I compose and judge from the score, and I treat this as a condition to study rather than a lack. My central question follows from it: what does notation fix exactly, what only loosely, and what can be known only by listening?`
 		],
-		photo: '/images/people/rhiza-01-master-image.jpg',
+		photo: '/images/people/rhiza.png',
 		focus: []
 	}
 ].map((person) => ({ ...person, bio: person.bioParagraphs.join('\n\n') }));

@@ -335,20 +335,20 @@
       }
     ]
   },
-  "/images/people/rhiza-01-master-image.jpg": {
+  "/images/people/rhiza.png": {
     "width": 1254,
     "height": 1254,
     "variants": [
       {
-        "src": "/images/optimized/rhiza-01-master-image-ef4890f051-400.webp",
+        "src": "/images/optimized/rhiza-ab9d65fbd2-400.webp",
         "width": 400
       },
       {
-        "src": "/images/optimized/rhiza-01-master-image-ef4890f051-800.webp",
+        "src": "/images/optimized/rhiza-ab9d65fbd2-800.webp",
         "width": 800
       },
       {
-        "src": "/images/optimized/rhiza-01-master-image-ef4890f051-1200.webp",
+        "src": "/images/optimized/rhiza-ab9d65fbd2-1200.webp",
         "width": 1200
       }
     ]
