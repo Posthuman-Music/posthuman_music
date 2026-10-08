@@ -872,6 +872,18 @@ li {
 		padding-top: clamp(20px, 5vw, 48px);
 	}
 
+	/* Standalone routes render a panel straight into main, without the
+	   section[data-section] wrapper that supplies the clearance above. Their
+	   own padding-block is shorter than the fixed header, so the heading would
+	   sit under it. Clear the header and leave the same breathing room the
+	   other standalone pages have. The .section-box qualifier keeps this
+	   above each component's own scoped padding-block rule. */
+	main > .section-box.events-panel,
+	main > .section-box.team-panel,
+	main > .section-box.advisory-panel {
+		padding-top: clamp(72px, 12vw, 104px);
+	}
+
 	.modal-panel .person-card,
 	.modal-panel .person-card.standard,
 	.modal-panel .person-card.advisory {
