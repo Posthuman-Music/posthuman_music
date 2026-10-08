@@ -49,7 +49,7 @@ Give new events a unique, permanent `id` (for example `creative-lab-02`). Detail
 
 The News editor supports optional `link` and `linkLabel` fields. Dates are calendar dates (`YYYY-MM-DD`) and are displayed consistently across time zones. Separate paragraphs with blank lines. Glossary search includes both terms and definitions, and each concept has a permanent entry page.
 
-Original image assets are retained. Responsive WebP copies and the lookup manifest are generated with `python3 scripts/generate-images.py` (requires Python Pillow with WebP support). Run it after changing content images; new or remote images without generated variants still display normally. Existing AVIF images use their original files. The generator never upscales images.
+Original image assets are retained. Responsive WebP copies and the lookup manifest are generated with `python3 scripts/generate-images.py` (requires Python Pillow with WebP support; AVIF sources additionally need Pillow 11.3 or newer). Run it after changing content images; new or remote images without generated variants still display normally. PNG, JPEG and AVIF sources are all resized, so a full-resolution AVIF portrait is no longer sent whole to a thumbnail; if the installed Pillow cannot read AVIF, those sources are skipped with a notice and keep using their original files. The generator never upscales images.
 
 ## Analytics preferences
 
