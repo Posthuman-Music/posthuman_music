@@ -55,8 +55,40 @@
 		return true;
 	};
 
-	const canonicalBase = 'https://posthumanmusic.eu';
+	// www is the host the TLS certificate covers and the one Netlify serves;
+	// the apex currently fails its handshake, so link previews and crawlers
+	// must be pointed here or they cannot fetch the page or the share card.
+	const canonicalBase = 'https://www.posthumanmusic.eu';
 	const canonical = $derived.by(() => `${canonicalBase}${page.url.pathname}`);
+	const SITE_NAME = 'Posthuman Music';
+	const SHARE_IMAGE = `${canonicalBase}/images/og-card.png`;
+	const SHARE_IMAGE_ALT =
+		'Posthuman Music \u2014 Creative Practices after AI and Blockchain';
+	const SITE_DESCRIPTION =
+		'Posthuman Music explores creative practices after AI and blockchain, rethinking authorship, agency, and musical ontology.';
+	// Drawn from each page's own copy, so a shared link describes what it opens
+	// rather than repeating the site blurb.
+	const routeDescriptions = {
+		'/about':
+			'Posthuman Music asks what happens to music, creativity and artistic practice when we decentre the human, embrace technological agency, and think in terms of assemblages rather than works.',
+		'/research-strands':
+			'Four research strands: posthumanism and assemblage theory, decentralised creativity and algorithmic agency, new creative practices with AI and blockchain, and the Experimental Creative Lab.',
+		'/people':
+			'The researchers behind Posthuman Music, an ERC Advanced Grant led by Paulo de Assis at the Orpheus Institute, Ghent.',
+		'/advisory-board':
+			'The Advisory Board brings expertise adjacent to the project, acting as a sounding board on key artistic, conceptual, ethical and legal questions.',
+		'/events':
+			'Conferences, study days, workshops and creative labs held by Posthuman Music at the Orpheus Institute, Ghent.',
+		'/ethics':
+			'How Posthuman Music examines the ethical implications of AI-generated composition: authorship, human and artificial agency, algorithmic bias, and the European AI Act.',
+		'/news': 'News and announcements from the Posthuman Music research project.',
+		'/foundations':
+			'Core past publications by the team members that inform the Posthuman Music project.',
+		'/glossary':
+			'A dynamic, expanding wiki of the concepts that anchor Posthuman Music, from assemblage and agency to smart contracts and digital scarcity.',
+		'/accessibility': 'How Posthuman Music approaches accessibility, and how to report a barrier.',
+	};
+
 	const routeTitles = {
 		'/about': 'About',
 		'/research-strands': 'Research Strands',
@@ -66,6 +98,21 @@
 		'/ethics': 'Ethics',
 		'/accessibility': 'Accessibility Statement',
 	};
+	const pageDescription = $derived.by(() => {
+		if (maintenanceGateActive) return SITE_DESCRIPTION;
+		const path = page.url.pathname;
+		if (path.startsWith('/glossary/') && page.data?.entry?.definition) {
+			const text = page.data.entry.definition.replace(/\s+/g, ' ').trim();
+			return text.length > 200 ? `${text.slice(0, 197).trimEnd()}\u2026` : text;
+		}
+		return routeDescriptions[path] ?? SITE_DESCRIPTION;
+	});
+
+	// A glossary entry is a definition of a concept, not another page of the site.
+	const ogType = $derived.by(() =>
+		page.url.pathname.startsWith('/glossary/') ? 'article' : 'website'
+	);
+
 	const pageTitle = $derived.by(() => {
 		if (maintenanceGateActive) return 'Posthuman Music — Website in construction';
 		const path = page.url.pathname;
@@ -103,12 +150,27 @@
 
 <svelte:head>
 	<title>{pageTitle}</title>
-	<meta
-		name="description"
-		content="Posthuman Music explores creative practices after AI and blockchain, rethinking authorship, agency, and musical ontology."
-	/>
+	<meta name="description" content={pageDescription} />
 	<meta name="robots" content={MAINTENANCE_MODE ? 'noindex, nofollow' : 'index, follow'} />
 	<link rel="canonical" href={canonical} />
+
+	<meta property="og:type" content={ogType} />
+	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:locale" content="en_GB" />
+	<meta property="og:title" content={pageTitle} />
+	<meta property="og:description" content={pageDescription} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:image" content={SHARE_IMAGE} />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={SHARE_IMAGE_ALT} />
+
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={pageTitle} />
+	<meta name="twitter:description" content={pageDescription} />
+	<meta name="twitter:image" content={SHARE_IMAGE} />
+	<meta name="twitter:image:alt" content={SHARE_IMAGE_ALT} />
 </svelte:head>
 
 {#if maintenanceGateActive}

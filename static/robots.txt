@@ -2,4 +2,4 @@
 User-agent: *
 Disallow: /admin
 Disallow:
-Sitemap: https://posthumanmusic.eu/sitemap.xml
+Sitemap: https://www.posthumanmusic.eu/sitemap.xml
