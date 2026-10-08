@@ -179,30 +179,6 @@
 	font-display: swap;
 }
 
-@font-face {
-	font-family: "Sofia Pro";
-	src: url("/fonts/sofia-pro/Sofia%20Pro%20Regular%20Az.otf") format("opentype");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Sofia Pro";
-	src: url("/fonts/sofia-pro/Sofia%20Pro%20Light%20Az.otf") format("opentype");
-	font-weight: 300;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Sofia Pro";
-	src: url("/fonts/sofia-pro/Sofia%20Pro%20Semi%20Bold%20Az.otf") format("opentype");
-	font-weight: 600;
-	font-style: normal;
-	font-display: swap;
-}
-
 :root {
 	--paper: #FDFDFD;
 	--ink: #111111;
