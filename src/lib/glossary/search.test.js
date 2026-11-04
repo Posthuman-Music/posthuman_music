@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { searchGlossary, glossaryAlphabet } from './search.js';
+import { searchGlossary, glossaryAlphabet, firstSentence } from './search.js';
 
 const entries = [
   { term: 'Agency', slug: 'agency', definition: 'Humans and artificial systems make musical decisions.' },
@@ -30,4 +30,12 @@ test('alphabet jumps only target populated letters and their first concepts', ()
   ]);
   assert.deepEqual(glossaryAlphabet([]), []);
   assert.equal(glossaryAlphabet([{ term: '3D sound', slug: '3d-sound' }])[0].id, 'glossary-letter-other');
+});
+
+test('firstSentence stops at the first real sentence end, not at abbreviations', () => {
+	assert.equal(firstSentence('An assemblage is a whole. It has parts.'), 'An assemblage is a whole.');
+	assert.equal(firstSentence('Tools, e.g. DAOs, organise work. More follows.'), 'Tools, e.g. DAOs, organise work.');
+	assert.equal(firstSentence('See cf. Deleuze. Next.'), 'See cf. Deleuze.');
+	assert.equal(firstSentence('Version 2.0 is current. Older ones exist.'), 'Version 2.0 is current.');
+	assert.equal(firstSentence('No full stop at all'), 'No full stop at all');
 });

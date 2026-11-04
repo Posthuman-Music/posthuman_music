@@ -67,3 +67,22 @@ export function prepareTimeline(events = []) {
 		.sort((a, b) => a.order - b.order || a.index - b.index)
 		.map(({ event, key, datetime }) => ({ event, key, datetime }));
 }
+
+/**
+ * Split a prepared chronology at today for the events list: upcoming entries
+ * (today on, plus undated/TBA ones) oldest first, past entries newest first.
+ * Month-only dates count as upcoming for their whole month.
+ */
+export function splitByDate(entries = [], now = new Date()) {
+	const pad = (value) => String(value).padStart(2, '0');
+	const month = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
+	const today = `${month}-${pad(now.getDate())}`;
+	const upcoming = [];
+	const past = [];
+	for (const entry of entries) {
+		const datetime = entry.datetime;
+		const ahead = !datetime || datetime >= (datetime.length === 7 ? month : today);
+		(ahead ? upcoming : past).push(entry);
+	}
+	return { upcoming, past: past.reverse() };
+}

@@ -1,11 +1,12 @@
 <script>
-  import CornerAssemblage from "$lib/components/CornerAssemblage.svelte";
+  import PageEyebrow from "$lib/components/PageEyebrow.svelte";
   import TeamProfile from "$lib/components/TeamProfile.svelte";
   import TeamProfileDialog from "$lib/components/TeamProfileDialog.svelte";
   import { people } from "$lib/data/people.js";
   import { createDetailSelection } from "$lib/navigation/detail-selection.svelte.js";
 
-  let { headingLevel = 1 } = $props();
+  // embedded: folded into the Team page under its own h2, as on the canvas.
+  let { headingLevel = 1, embedded = false } = $props();
   const instanceId = $props.id();
   const headingId = `${instanceId}-advisory-heading`;
 
@@ -20,11 +21,18 @@
   });
 </script>
 
-<section class="container advisory-panel section-box" aria-labelledby={headingId}>
-  <CornerAssemblage singleCorner="bottom-left" />
-  <div class="advisory-content" data-fragment-copy>
+<section class="container advisory-panel section-box" class:embedded id={embedded ? "advisory-board" : undefined} aria-labelledby={headingId}>
+  <div class="advisory-content">
     <header class="advisory-heading">
-      <svelte:element this={`h${headingLevel}`} class="display advisory-title" id={headingId}>Advisory Board</svelte:element>
+      <hgroup class="page-head">
+        {#if embedded}
+          <!-- The visible label repeats the heading, so it is hidden from assistive tech. -->
+          <p class="board-eyebrow" aria-hidden="true">Advisory Board</p>
+        {:else}
+          <PageEyebrow />
+        {/if}
+        <svelte:element this={`h${headingLevel}`} class={embedded ? "board-title" : "display advisory-title"} id={headingId}>Advisory Board</svelte:element>
+      </hgroup>
       <p class="advisory-text">
         The members of the Advisory Board bring expertise in topics that are
         central and/or adjacent to the Posthuman Music project. As the project
@@ -37,12 +45,10 @@
       </p>
     </header>
 
-    <div class="advisory-layout">
-      <div class="advisory-grid">
-        {#each advisoryBoard as person (person.id)}
-          <TeamProfile {person} headingLevel={headingLevel + 1} onopen={(profile) => selection.open(profile.id)} />
-        {/each}
-      </div>
+    <div class="advisory-grid">
+      {#each advisoryBoard as person (person.id)}
+        <TeamProfile {person} variant="board" headingLevel={headingLevel + 1} onopen={(profile) => selection.open(profile.id)} />
+      {/each}
     </div>
   </div>
 </section>
@@ -51,7 +57,7 @@
   {#key selection.value.id}
   <TeamProfileDialog
     person={selection.value}
-    backLabel="Back to Advisory Board"
+    backLabel={embedded ? "Back to Team" : "Back to Advisory Board"}
     onclose={selection.close}
   />
   {/key}
@@ -62,21 +68,22 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: clamp(32px, 4vw, 52px);
-    padding-block: clamp(36px, 5vw, 64px);
-    padding-bottom: clamp(96px, 10vw, 120px);
+    padding-block: 110px 96px;
     background: var(--page-bg);
     color: var(--ink);
     border-radius: 0;
     touch-action: pan-y pinch-zoom;
   }
 
+  .advisory-panel.embedded {
+    margin-top: 48px;
+    padding-block: 0;
+  }
+
   .advisory-content {
-    position: relative;
-    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: inherit;
+    gap: 40px;
     width: 100%;
     min-width: 0;
   }
@@ -84,7 +91,7 @@
   .advisory-heading {
     display: flex;
     flex-direction: column;
-    gap: clamp(20px, 3vw, 30px);
+    gap: 24px;
   }
 
   .advisory-title {
@@ -92,63 +99,49 @@
     color: var(--ink);
   }
 
-  .advisory-text {
-    max-width: 88ch;
+  .board-eyebrow {
     margin: 0;
-    color: color-mix(in srgb, var(--ink) 78%, var(--paper));
-    font-family: var(--body);
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.75;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
 
-  .advisory-layout {
-    container-type: inline-size;
-    container-name: advisory-layout;
+  .board-title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(40px, 7vw, 56px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--ink-strong);
+  }
+
+  .advisory-text {
+    max-width: 760px;
+    margin: 0;
+    color: var(--ink-muted);
+    font-family: var(--body);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.7;
   }
 
   .advisory-grid {
-    --profile-column-gap: clamp(20px, 2.8cqi, 36px);
-    /* Three cards at the Team's four-column size, plus the two gaps between them. */
-    width: calc(75% - var(--profile-column-gap) / 4);
-    margin-inline: auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: clamp(36px, 4cqi, 54px) var(--profile-column-gap);
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 40px 24px;
   }
 
-  .advisory-grid > :global(.team-profile) {
-    flex: 0 0 calc((100% - 2 * var(--profile-column-gap)) / 3);
-  }
-
-  @container advisory-layout (max-width: 920px) {
-    .advisory-grid {
-      width: 100%;
-    }
-  }
-
-  @container advisory-layout (max-width: 660px) {
-    .advisory-grid > :global(.team-profile) {
-      flex-basis: calc((100% - var(--profile-column-gap)) / 2);
-    }
-  }
-
-  @container advisory-layout (max-width: 420px) {
-    .advisory-grid {
-      gap: 34px;
-    }
-
-    .advisory-grid > :global(.team-profile) {
-      flex-basis: 100%;
-    }
-  }
-
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     .advisory-panel {
-      gap: 28px;
-      padding-inline: 12px;
+      padding-block: 56px 72px;
+    }
+
+    .advisory-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 32px 16px;
     }
   }
 </style>

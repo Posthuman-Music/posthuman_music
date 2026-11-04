@@ -29,3 +29,17 @@ export function glossaryAlphabet(entries) {
     return [{ letter, slug: entry.slug, id: `glossary-letter-${letter === '#' ? 'other' : letter.toLowerCase()}` }];
   });
 }
+
+const ABBREVIATION = /\b(?:e\.g|i\.e|cf|etc|vs|ca|c|mr|ms|dr|st|prof|eds?|vol|no|pp?)\.$/i;
+
+/** The opening sentence of a definition, for the collapsed glossary preview. */
+export function firstSentence(text = '') {
+	const source = String(text).trim();
+	const boundary = /[.!?](?=\s+["“(\[]?[A-Z]|\s*$)/g;
+	let match;
+	while ((match = boundary.exec(source))) {
+		const sentence = source.slice(0, match.index + 1);
+		if (!ABBREVIATION.test(sentence)) return sentence;
+	}
+	return source;
+}

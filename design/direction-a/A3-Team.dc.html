@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Posthuman Music — Team</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Satoshi";src:url("/_blob/5aa3b2684f4c85ad6190eba406d57a81") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+body{margin:0}
+a{color:#bdb9b0;text-decoration:none}a:hover{color:#f2efe8}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1900px; background: {{ground}}; color: #e4e1da; font-family: Satoshi, 'Avenir Next', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 48px">
+    <sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+      <div style="border-left: 1px solid rgba(228,225,218,0.07); height: 100%"></div>
+    </sc-for>
+  </div>
+  <div aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 680px; height: 520px; max-width: 100%">
+    <sc-for list="{{pts}}" as="p" hint-placeholder-count="200">
+      <div style="position: absolute; left: {{p.x}}%; top: {{p.y}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: {{p.c}}; opacity: {{p.o}}"></div>
+    </sc-for>
+  </div>
+  <header style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 48px">
+    <a href="A0-Home.dc.html" style="font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: #e4e1da">POSTHUMAN MUSIC</a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 14px; font-weight: 500">
+      <a href="A1-About.dc.html">About</a>
+      <a href="A2-Research.dc.html">Research Strands</a>
+      <a href="A3-Team.dc.html" aria-current="page" style="color: #f2efe8; border-bottom: 1px solid {{accent}}; padding-bottom: 3px">Team</a>
+      <a href="A4-Events.dc.html">Events</a>
+      <a href="A5-Ethics.dc.html">Ethics</a>
+      <a href="A6-News.dc.html">News</a>
+      <a href="A7-Foundations.dc.html">Foundations</a>
+      <a href="A8-Glossary.dc.html">Glossary</a>
+    </nav>
+  </header>
+  <main style="position: relative; flex: 1; padding: 110px 48px 0; display: flex; flex-direction: column; gap: 64px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; color: {{accent}}">03 — PEOPLE</p>
+      <h1 style="margin: 0; font-size: 96px; font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; color: #ebe8e1">Team</h1>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 48px 24px">
+      <sc-for list="{{team}}" as="m" hint-placeholder-count="8">
+        <a href="#team" style="display: flex; flex-direction: column; gap: 14px">
+          <img src="{{m.img}}" alt="{{m.name}}" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: {{imgFilter}}; background: #1d1c1a">
+          <span style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(228,225,218,0.2); padding-top: 12px">
+            <span style="font-size: 19px; font-weight: 500; color: #ebe8e1">{{m.name}}</span>
+            <span style="font-size: 13px; letter-spacing: 0.06em; color: #8d897f">{{m.role}}</span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 48px">
+      <p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; color: {{accent}}">ADVISORY BOARD</p>
+      <h2 style="margin: 0; font-size: 56px; font-weight: 300; line-height: 1; letter-spacing: -0.015em; color: #ebe8e1">Advisory Board</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 40px 24px">
+      <sc-for list="{{board}}" as="m" hint-placeholder-count="5">
+        <a href="#board" style="display: flex; flex-direction: column; gap: 12px">
+          <img src="{{m.img}}" alt="{{m.name}}" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; filter: {{imgFilter}}; background: #1d1c1a">
+          <span style="font-size: 17px; font-weight: 500; color: #ebe8e1">{{m.name}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </main>
+  <footer style="position: relative; margin-top: 96px; padding: 32px 48px 40px; border-top: 1px solid rgba(228,225,218,0.12); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+    <p style="margin: 0; font-size: 13px; color: #8d897f">Orpheus Institute · Korte Meer 12, Ghent</p>
+    <div style="display: flex; align-items: center; gap: 20px">
+      <div style="background: #f2efe8; padding: 6px 10px; display: flex"><img src="/_blob/01e09974f91316e61ccd500b6a56abaa" alt="Funded by the European Union — European Research Council" style="height: 34px; width: auto"></div>
+      <img src="/_blob/4866661c8eae7b607c7c7fd5051e5764" alt="Orpheus Instituut" style="height: 46px; width: auto">
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#e0562c","options":["#e0562c","#c9a45c","#8fb8c9","#e4e1da"]},"ground":{"editor":"color","default":"#0d0d0c","options":["#0d0d0c","#161614","#1d1c1a","#0e1420"]},"field":{"editor":"range","default":300,"min":0,"max":800,"step":20},"monochrome":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  build(n, accent, seed) {
+    let s = seed;
+    const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 2;
+    const cs = [
+      { x: 72, y: 30, sx: 10, sy: 11, w: 0.36 },
+      { x: 88, y: 60, sx: 5, sy: 8, w: 0.2 },
+      { x: 56, y: 46, sx: 3, sy: 3, w: 0.12, ember: true },
+      { x: 50, y: 16, sx: 8, sy: 5, w: 0.12 }
+    ];
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const r = rnd();
+      let x, y, ember = false;
+      if (r < 0.2) { x = rnd() * 100; y = rnd() * 100; if (rnd() > (x / 100) * (1 - y / 100) * 1.8) continue; }
+      else {
+        let acc = 0.2, k = cs[0];
+        for (const c of cs) { acc += c.w; if (r < acc) { k = c; break; } }
+        x = k.x + gauss() * k.sx * 2; y = k.y + gauss() * k.sy * 2; ember = !!k.ember;
+      }
+      if (x < 0 || x > 100 || y < 0 || y > 100) continue;
+      const sz = rnd() < 0.04 ? 3 + rnd() * 2.5 : 0.8 + rnd() * 1.7;
+      pts.push({ x: x.toFixed(2), y: y.toFixed(2), s: sz.toFixed(1), c: ember ? accent : '#d8d4cb', o: (ember ? 0.6 + rnd() * 0.4 : 0.16 + rnd() * 0.5).toFixed(2) });
+    }
+    return pts;
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#e0562c';
+    const n = this.props.field ?? 300;
+    const key = accent + n;
+    if (this._k !== key) { this._k = key; this._pts = this.build(n, accent, 71); }
+    const mono = this.props.monochrome ?? true;
+    return {
+      accent, ground: this.props.ground ?? '#0d0d0c', pts: this._pts, cols: [1, 2, 3, 4, 5, 6],
+      imgFilter: mono ? 'grayscale(1) contrast(1.06)' : 'none',
+      team: [
+        { name: 'Paulo de Assis', role: 'Principal Investigator', img: '/_blob/c55e0391cd9b4bc737331f10567f3a48' },
+        { name: 'Martin Zeilinger', role: 'Postdoctoral Researcher', img: '/_blob/765594020549d785b7f8647d48399bee' },
+        { name: 'Adam Łukawski', role: 'Postdoctoral Researcher', img: '/_blob/5422b29a6f238d1465be34f5bab5b2e3' },
+        { name: 'Massimiliano Cerioni', role: 'Doctoral Researcher', img: '/_blob/6fe993d96e60e76a724cca6ea3e4cae3' },
+        { name: 'Majella Clarke', role: 'Doctoral Researcher', img: '/_blob/9c630f0721604350a752166aef676557' },
+        { name: 'Eveline Vervliet', role: 'Doctoral Researcher', img: '/_blob/532662e03abe7308c4ba69f620c25f3a' },
+        { name: 'Alicia Reyes', role: 'Doctoral Researcher', img: '/_blob/8f3a50876807f3cec6b7851c082297f4' },
+        { name: 'Rhiza', role: 'Virtual Doctoral Fellow', img: '/_blob/6102fdf19c06419b1850b788c4b934ef' }
+      ],
+      board: [
+        { name: 'Catherine Mulligan', img: '/_blob/5d930242da2abf208910cbe0174a4fd3' },
+        { name: 'Giuseppe Torre', img: '/_blob/e2076f7d4e339f6db6d034c52fef29b8' },
+        { name: 'Victoria Ivanova', img: '/_blob/a488db9825c59e5af0e742e29aeb8676' },
+        { name: 'Eva Jäger', img: '/_blob/5e6adb932fa6c8f5bd0c078596ad7750' },
+        { name: 'Tiziano Manca', img: '/_blob/70ac6b0a9b9fdc5b0aef090bb56c5e0f' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -2,19 +2,25 @@
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
+	import ColumnLines from '$lib/components/ColumnLines.svelte';
 	import CookieBanner from '$lib/components/CookieBanner.svelte';
+	import HeroField from '$lib/components/HeroField.svelte';
 	import SurfaceRandomizer from '$lib/components/SurfaceRandomizer.svelte';
 	import ZoomCompensator from '$lib/components/ZoomCompensator.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import MaintenanceScreen from '$lib/components/MaintenanceScreen.svelte';
 	import { MAINTENANCE_MODE } from '$lib/config/site-flags.js';
+	import { frameFor } from '$lib/mineral/frames.js';
 	let { children } = $props();
 	const MAINTENANCE_UNLOCK_KEY = 'pm_maintenance_unlock_until';
 	const MAINTENANCE_UNLOCK_MS = 30 * 60 * 1000;
 	const MAINTENANCE_PASSWORD = 'assemblage';
 	let maintenanceUnlocked = $state(false);
 	let relockTimer;
+
+	// Direction A frame: column lines on every page, a corner field on inner pages.
+	const frame = $derived(frameFor(page.url.pathname));
 
 	const maintenanceGateActive = $derived.by(
 		() => MAINTENANCE_MODE && !maintenanceUnlocked
@@ -179,6 +185,14 @@
 	<ZoomCompensator />
 	<SurfaceRandomizer />
 	<div class="app-shell">
+		<ColumnLines />
+		{#if frame}
+			<div class="corner-field">
+				{#key page.url.pathname}
+					<HeroField variant="corner" {...frame.field} />
+				{/key}
+			</div>
+		{/if}
 		<div class="page-shell">
 			<a class="skip-link" href="#main-content">Skip to content</a>
 			<SiteHeader />
@@ -194,4 +208,20 @@
 {/if}
 
 <style>
-	</style>
+	.corner-field {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 680px;
+		max-width: 100%;
+		height: 520px;
+		pointer-events: none;
+	}
+
+	/* On a phone the box spans the full width; keep it above the body text. */
+	@media (max-width: 900px) {
+		.corner-field {
+			height: 300px;
+		}
+	}
+</style>

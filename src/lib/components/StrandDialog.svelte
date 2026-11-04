@@ -134,7 +134,7 @@
 
 <style>
   .strand-dialog {
-    --reading-rule: rgba(17, 17, 17, 0.17);
+    --reading-rule: var(--rule);
     position: fixed;
     inset: 0;
     width: min(960px, calc(100% - 48px));
@@ -146,8 +146,8 @@
     overflow: hidden;
     border: 1px solid var(--reading-rule);
     border-radius: 0;
-    background: var(--paper, #fdfdfd);
-    color: var(--ink, #111);
+    background: var(--panel-bg);
+    color: var(--ink);
     font-family: var(--body, "Satoshi", sans-serif);
     box-shadow: none;
   }
@@ -158,14 +158,14 @@
   }
 
   .strand-dialog::backdrop {
-    background: rgba(253, 253, 253, 0.92);
+    background: var(--backdrop, rgba(13, 13, 12, 0.88));
   }
 
   .reading-toolbar {
     flex: 0 0 auto;
     padding: 14px clamp(22px, 4vw, 44px);
     border-bottom: 1px solid var(--reading-rule);
-    background: var(--paper, #fdfdfd);
+    background: var(--panel-bg);
   }
 
   .back-link {
@@ -225,7 +225,7 @@
 
   .strand-number {
     margin: 0 0 18px;
-    color: #606060;
+    color: var(--ink-faint);
     font-size: 0.77rem;
     font-weight: 400;
     letter-spacing: 0.06em;
@@ -248,14 +248,14 @@
     display: grid;
     gap: 3px;
     margin-top: 25px;
-    color: #565656;
+    color: var(--ink-muted);
     font-size: 0.9rem;
     font-weight: 400;
     line-height: 1.6;
   }
 
   .lead-label {
-    color: #727272;
+    color: var(--ink-faint);
     font-size: 0.76rem;
   }
 
@@ -264,7 +264,7 @@
   }
 
   .research-prose p {
-    color: #303030;
+    color: var(--ink-soft);
     font-size: inherit;
     font-weight: 400;
     line-height: 1.78;
@@ -300,7 +300,7 @@
     gap: 18px;
     padding: 20px 0;
     border-top: 1px solid var(--reading-rule);
-    color: #303030;
+    color: var(--ink-soft);
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.7;
@@ -309,7 +309,7 @@
 
   .question-number {
     padding-top: 3px;
-    color: #686868;
+    color: var(--ink-faint);
     font-size: 0.73rem;
     font-variant-numeric: tabular-nums;
   }

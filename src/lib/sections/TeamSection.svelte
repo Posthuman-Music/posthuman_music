@@ -1,4 +1,7 @@
 <script>
+  import PageEyebrow from "$lib/components/PageEyebrow.svelte";
+  import AdvisoryBoardSection from "$lib/sections/AdvisoryBoardSection.svelte";
+  import { SHOW_ADVISORY_BOARD } from "$lib/config/site-flags.js";
   import TeamProfile from "$lib/components/TeamProfile.svelte";
   import TeamProfileDialog from "$lib/components/TeamProfileDialog.svelte";
   import { people } from "$lib/data/people.js";
@@ -45,28 +48,32 @@
 </script>
 
 <section class="container team-panel section-box" aria-labelledby={headingId}>
-  <svelte:element this={`h${headingLevel}`} class="display team-title" id={headingId}>Team</svelte:element>
-  <div class="team-layout">
-    <div class="team-grid">
-      {#each team as person (person.id)}
-        <TeamProfile
-          {person}
-          headingLevel={headingLevel + 1}
-          {activeStrand}
-          {selectedStrand}
-          onopen={(profile) => selection.open(profile.id)}
-          onStrandEnter={enterStrand}
-          onStrandLeave={leaveStrand}
-          onStrandSelect={selectStrand}
-        />
-      {/each}
-    </div>
+  <hgroup class="page-head">
+    <PageEyebrow />
+    <svelte:element this={`h${headingLevel}`} class="display team-title" id={headingId}>Team</svelte:element>
+  </hgroup>
+  <div class="team-grid">
+    {#each team as person (person.id)}
+      <TeamProfile
+        {person}
+        headingLevel={headingLevel + 1}
+        {activeStrand}
+        {selectedStrand}
+        onopen={(profile) => selection.open(profile.id)}
+        onStrandEnter={enterStrand}
+        onStrandLeave={leaveStrand}
+        onStrandSelect={selectStrand}
+      />
+    {/each}
   </div>
   <p class="selection-announcement" role="status">
     {selectedResearch
       ? `Highlighting researchers connected to Research Strand ${Number(selectedResearch.id)}: ${selectedResearch.title}.`
       : "All team profiles are shown."}
   </p>
+  {#if SHOW_ADVISORY_BOARD}
+    <AdvisoryBoardSection headingLevel={headingLevel + 1} embedded />
+  {/if}
 </section>
 
 {#if selection.value}
@@ -79,8 +86,8 @@
   .team-panel {
     display: flex;
     flex-direction: column;
-    gap: clamp(32px, 4vw, 52px);
-    padding-block: clamp(36px, 5vw, 64px);
+    gap: 64px;
+    padding-block: 110px 96px;
     background: var(--page-bg);
     color: var(--ink);
     border-radius: 0;
@@ -91,16 +98,11 @@
     color: var(--ink);
   }
 
-  .team-layout {
-    container-type: inline-size;
-    container-name: team-layout;
-  }
-
   .team-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(36px, 4cqi, 54px) clamp(20px, 2.8cqi, 36px);
-    align-items: stretch;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 48px 24px;
+    align-items: start;
   }
 
   .selection-announcement {
@@ -114,29 +116,15 @@
     white-space: nowrap;
   }
 
-  @container team-layout (max-width: 920px) {
-    .team-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @container team-layout (max-width: 660px) {
-    .team-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @container team-layout (max-width: 420px) {
-    .team-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 34px;
-    }
-  }
-
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     .team-panel {
-      gap: 28px;
-      padding-inline: 12px;
+      gap: 40px;
+      padding-block: 56px 72px;
+    }
+
+    .team-grid {
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 36px 16px;
     }
   }
 </style>

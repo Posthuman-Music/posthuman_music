@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { prepareTimeline } from './timeline.js';
+import { prepareTimeline, splitByDate } from './timeline.js';
 
 test('existing records become one oldest-to-newest chronology without status divisions', () => {
 	const records = [
@@ -86,4 +86,18 @@ test('preparing a timeline does not mutate its source array or records', () => {
 	assert.notEqual(result, items);
 	assert.deepEqual(prepareTimeline([]), []);
 	assert.deepEqual(prepareTimeline(), []);
+});
+
+test('the events list splits at today: upcoming oldest first, past newest first', () => {
+	const entries = prepareTimeline([
+		{ title: 'Kickoff', date: 'Feb 2026' },
+		{ title: 'This month', date: 'Oct 2026' },
+		{ title: 'Earlier today-month', startDate: '2026-10-02' },
+		{ title: 'Later this month', startDate: '2026-10-20' },
+		{ title: 'Conference', date: 'Nov 2025' },
+		{ title: 'To be announced', date: 'TBA' }
+	]);
+	const { upcoming, past } = splitByDate(entries, new Date(2026, 9, 11));
+	assert.deepEqual(upcoming.map((entry) => entry.event.title), ['This month', 'Later this month', 'To be announced']);
+	assert.deepEqual(past.map((entry) => entry.event.title), ['Earlier today-month', 'Kickoff', 'Conference']);
 });

@@ -1,5 +1,4 @@
 <script>
-  import TeamStrandScore from "$lib/components/TeamStrandScore.svelte";
   import { getResponsiveImage } from "$lib/media/images.js";
 
   let {
@@ -11,6 +10,8 @@
     onStrandSelect,
     activeStrand = null,
     selectedStrand = null,
+    // "board": the Advisory Board's square portraits, name only.
+    variant = "team",
   } = $props();
 
   const displayName = $derived(person.displayName ?? person.name);
@@ -69,37 +70,31 @@
 
 <article
   class="team-profile"
+  class:board={variant === "board"}
   class:pending={person.profilePending}
   class:connected
   aria-labelledby={`${person.id}-profile-title`}
 >
-  {#if person.profilePending}
-    <div class="profile-entry">
-      <div class="profile-portrait profile-portrait--pending" aria-hidden="true"></div>
-      <svelte:element this={`h${headingLevel}`} class="profile-name" id={`${person.id}-profile-title`}>{displayName}</svelte:element>
-    </div>
-    <div class="profile-caption">
-      <p class="profile-role">{displayRole}</p>
-      <p class="profile-status">Profile forthcoming</p>
-    </div>
-  {:else}
-    <div class="profile-entry">
-      <div class="profile-portrait">
-        {#if displayPhoto}
-          <img
-            src={portraitImage.src}
-            srcset={portraitImage.srcset}
-            sizes="(max-width: 500px) 90vw, (max-width: 900px) 45vw, 280px"
-            width={portraitImage.width}
-            height={portraitImage.height}
-            alt={`Portrait of ${displayName}`}
-            loading="lazy"
-            decoding="async"
-            style:object-position={photoPosition}
-          />
-        {/if}
-      </div>
+  <div class="profile-portrait" class:profile-portrait--pending={person.profilePending || !displayPhoto} aria-hidden={person.profilePending ? "true" : undefined}>
+    {#if !person.profilePending && displayPhoto}
+      <img
+        src={portraitImage.src}
+        srcset={portraitImage.srcset}
+        sizes="(max-width: 500px) 90vw, (max-width: 900px) 45vw, 280px"
+        width={portraitImage.width}
+        height={portraitImage.height}
+        alt={`Portrait of ${displayName}`}
+        loading="lazy"
+        decoding="async"
+        style:object-position={photoPosition}
+      />
+    {/if}
+  </div>
 
+  <div class="profile-caption">
+    {#if person.profilePending}
+      <svelte:element this={`h${headingLevel}`} class="profile-name" id={`${person.id}-profile-title`}>{displayName}</svelte:element>
+    {:else}
       <svelte:element this={`h${headingLevel}`} class="profile-name" id={`${person.id}-profile-title`}>
         <button
           class="profile-open"
@@ -107,26 +102,19 @@
           aria-haspopup="dialog"
           aria-label={`Read about ${displayName}`}
           onclick={() => onopen?.(person)}
-        >
-          <span>{displayName}</span>
-          <svg class="profile-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 18 18 6M6 6h12v12" />
-          </svg>
-        </button>
+        >{displayName}</button>
       </svelte:element>
-    </div>
-
-    <div class="profile-caption">
+    {/if}
+    {#if variant !== "board"}
       <p class="profile-role">{displayRole}</p>
-      {#if person.researchSummary}
-        <p class="profile-research">{person.researchSummary}</p>
-      {/if}
-    </div>
-  {/if}
+    {/if}
+    {#if person.profilePending}
+      <p class="profile-status">Profile forthcoming</p>
+    {/if}
+  </div>
 
-  {#if strandIds.length}
+  {#if strandIds.length && variant !== "board"}
     <div class="strand-rail">
-      <TeamStrandScore seed={person.id} active={connected} />
       {#each strandIds as id (id)}
         <button
           class="strand-indicator"
@@ -150,53 +138,68 @@
 
 <style>
   .team-profile {
+    position: relative;
     display: flex;
     min-width: 0;
     flex-direction: column;
+    gap: 14px;
     color: var(--ink);
-  }
-
-  .profile-entry {
-    position: relative;
   }
 
   .profile-portrait {
     width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
+    background: var(--panel-bg);
   }
 
+  .board .profile-portrait {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Portraits always in colour (Paulo, 2026-11-04). */
   .profile-portrait img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: filter 180ms ease;
   }
 
-  .profile-entry:has(.profile-open:hover, .profile-open:focus-visible) .profile-portrait img {
-    filter: brightness(1.1);
+  .profile-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    transition: border-color 180ms ease;
+  }
+
+  .board .profile-caption {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .connected .profile-caption {
+    border-top-color: var(--accent);
   }
 
   .profile-name {
-    margin: 17px 0 0;
-    color: inherit;
-    font-family: var(--display);
-    font-size: clamp(1.12rem, 2.1cqi, 1.4rem);
+    margin: 0;
+    color: var(--ink-strong);
+    font-family: var(--body);
+    font-size: 19px;
     font-weight: 500;
     line-height: 1.3;
-    letter-spacing: -0.025em;
+    letter-spacing: 0;
     text-transform: none;
     overflow-wrap: break-word;
-    text-wrap: balance;
+  }
+
+  .board .profile-name {
+    font-size: 17px;
   }
 
   .profile-open {
-    display: flex;
-    width: 100%;
-    gap: 10px;
-    align-items: flex-start;
-    justify-content: space-between;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -208,6 +211,7 @@
     cursor: pointer;
   }
 
+  /* The whole card opens the profile. */
   .profile-open::after {
     position: absolute;
     inset: 0;
@@ -220,120 +224,68 @@
   }
 
   .profile-open:focus-visible::after {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--accent);
     outline-offset: 5px;
   }
 
-  .profile-arrow {
-    width: 17px;
-    height: 17px;
-    margin-top: 5px;
-    flex: 0 0 auto;
-    stroke: currentColor;
-    stroke-width: 1.25;
-    transition: transform 180ms ease;
-  }
-
-  .profile-entry:has(.profile-open:hover, .profile-open:focus-visible) .profile-arrow {
-    transform: translate(2px, -2px);
-  }
-
-  .profile-caption {
-    padding-bottom: 9px;
-    flex: 1;
-  }
-
-  .team-profile .profile-role {
-    margin: 7px 0 0;
-    color: color-mix(in srgb, var(--ink) 70%, var(--paper));
+  .team-profile .profile-role,
+  .team-profile .profile-status {
+    margin: 0;
+    color: var(--ink-faint);
     font-family: var(--body);
-    font-size: var(--text-meta);
+    font-size: 13px;
     font-weight: 400;
     line-height: 1.5;
-    letter-spacing: 0;
+    letter-spacing: 0.06em;
     text-transform: none;
   }
 
-  .team-profile .profile-research,
-  .team-profile .profile-status {
-    margin: 11px 0 0;
-    max-width: 32ch;
-    color: color-mix(in srgb, var(--ink) 78%, var(--paper));
-    font-family: var(--body);
-    font-size: 1rem;
-    font-weight: 350;
-    line-height: 1.6;
-    letter-spacing: 0;
-  }
-
+  /* Above the card's open overlay so the tags stay clickable. */
   .strand-rail {
     position: relative;
+    z-index: 2;
     display: flex;
-    min-height: 64px;
-    padding-top: 20px;
-    gap: 0 10px;
-    color: color-mix(in srgb, var(--ink) 62%, var(--paper));
+    flex-wrap: wrap;
+    gap: 0 4px;
+    margin-top: -6px;
   }
 
   .strand-indicator {
-    position: relative;
     display: inline-flex;
     min-width: 44px;
     min-height: 44px;
     align-items: center;
-    justify-content: center;
-    padding: 0 8px;
+    justify-content: flex-start;
+    padding: 0 8px 0 0;
     border: 0;
     border-radius: 0;
     background: none;
-    color: inherit;
-    font-family: var(--mono);
-    font-size: var(--text-small);
-    font-weight: 400;
+    color: var(--ink-faint);
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.12em;
     cursor: pointer;
-  }
-
-  .strand-indicator::before {
-    position: absolute;
-    top: -12.5px;
-    left: calc(50% - 1px);
-    width: 2px;
-    height: 9px;
-    background: var(--ink);
-    opacity: 0.65;
-    content: "";
-    transform-origin: center;
-    transition: transform 180ms ease, opacity 180ms ease;
+    transition: color 180ms ease;
   }
 
   .strand-indicator.active,
   .strand-indicator:hover,
-  .strand-indicator:focus-visible {
-    color: var(--ink);
-  }
-
-  .strand-indicator.active::before,
-  .strand-indicator:hover::before,
-  .strand-indicator:focus-visible::before {
-    opacity: 1;
-    transform: scaleY(1.4);
+  .strand-indicator:focus-visible,
+  .strand-indicator[aria-pressed="true"] {
+    color: var(--accent);
   }
 
   .strand-indicator:focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
-  }
-
-  .profile-portrait--pending {
-    background: color-mix(in srgb, var(--ink) 4%, var(--paper));
   }
 
   @media (prefers-reduced-motion: reduce) {
     .profile-portrait img,
-    .profile-arrow,
-    .strand-indicator::before {
+    .profile-caption,
+    .strand-indicator {
       transition: none;
     }
   }
