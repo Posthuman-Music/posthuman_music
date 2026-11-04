@@ -1,5 +1,6 @@
 <script>
   import HeroField from "$lib/components/HeroField.svelte";
+  import PartnerLogos from "$lib/components/PartnerLogos.svelte";
 </script>
 
 <section id="home" class="hero" aria-labelledby="home-heading">
@@ -14,25 +15,7 @@
     </div>
 
     <div class="hero-logos" aria-label="Project partners">
-      <!-- Viewports frame the visible artwork, removing the assets' transparent margins. -->
-      <div class="logo-plate">
-        <svg
-          class="logo-erc"
-          viewBox="41 0 2866 1227"
-          role="img"
-          aria-label="Funded by the European Union — European Research Council"
-        >
-          <image href="/images/LOGO_ERC-FLAG_EU.png" width="2907" height="1252" />
-        </svg>
-      </div>
-      <svg
-        class="logo-orpheus"
-        viewBox="1533 498 1912 2679"
-        role="img"
-        aria-label="Orpheus Institute"
-      >
-        <image href="/images/logo_light.png" width="4961" height="3508" />
-      </svg>
+      <PartnerLogos unit={0.04237} orpheusHeight={57.6} />
     </div>
   </div>
 </section>
@@ -114,30 +97,6 @@
 
   .hero-logos {
     display: flex;
-    align-items: center;
-    gap: 22px;
-  }
-
-  .logo-plate {
-    display: flex;
-    padding: 8px 12px;
-    background: var(--logo-plate);
-  }
-
-  .hero-logos svg {
-    display: block;
-    /* Tight artwork viewports must not clip the lettering's antialiased edges. */
-    overflow: visible;
-  }
-
-  .logo-erc {
-    height: 44px;
-    width: calc(44px * 2866 / 1227);
-  }
-
-  .logo-orpheus {
-    height: 60px;
-    width: calc(60px * 1912 / 2679);
   }
 
   @media (max-width: 900px) {

@@ -387,9 +387,15 @@ html[data-theme="mineral-light"] {
 	color-scheme: light;
 }
 
-/* The Orpheus logo file is white; its negative is the black logo. */
-html[data-theme="mineral-light"] .logo-orpheus {
-	filter: invert(1);
+/* Partner logos (PartnerLogos.svelte): each has a light-lettered file for
+   the dark view and the original for the light view. */
+html .partner-logo.on-light,
+html[data-theme="mineral-light"] .partner-logo.on-dark {
+	display: none;
+}
+
+html[data-theme="mineral-light"] .partner-logo.on-light {
+	display: block;
 }
 
 /* Direction A page frame. The page panels go transparent so the layout's
