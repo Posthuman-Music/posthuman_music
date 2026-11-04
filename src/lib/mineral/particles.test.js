@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildField, HERO_CLUSTERS } from './particles.js';
+import { buildField, HERO_CLUSTERS, SIZE_SCALE } from './particles.js';
 import { PAGE_FRAMES, frameFor } from './frames.js';
 
 test('the same seed always draws the same field', () => {
@@ -18,7 +18,7 @@ test('points stay inside the field with the specified sizes and opacities', () =
 	assert.ok(points.length > 1400 && points.length <= 1600);
 	for (const p of points) {
 		assert.ok(p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100);
-		assert.ok(p.r >= 0.4 && p.r <= 3);
+		assert.ok(p.r >= 0.4 * SIZE_SCALE - 0.01 && p.r <= 3 * SIZE_SCALE + 0.01);
 		if (p.ember) assert.ok(p.o >= 0.6 && p.o <= 1);
 		else assert.ok(p.o >= 0.18 && p.o <= 0.73);
 	}
@@ -34,7 +34,7 @@ test('corner fields keep their own, fainter recipe', () => {
 	const points = buildField({ seed, density, clusters, variant: 'corner' });
 	assert.ok(points.length > 0 && points.length < density);
 	for (const p of points) {
-		assert.ok(p.r >= 0.4 && p.r <= 2.75);
+		assert.ok(p.r >= 0.4 * SIZE_SCALE - 0.01 && p.r <= 2.75 * SIZE_SCALE + 0.01);
 		if (!p.ember) assert.ok(p.o >= 0.16 && p.o <= 0.66);
 	}
 });

@@ -286,9 +286,10 @@ html[data-theme="light"] {
    Tweaks are one-line swaps:
    --ground  #0d0d0c · #161614 · #1d1c1a (ember drops to 4.49:1 here) · #0e1420
    --accent  #e0562c ember · #c9a45c brass · #8fb8c9 pale blue · #e4e1da none */
-html[data-theme="mineral"] {
+html[data-theme^="mineral"] {
 	--ground: #0d0d0c;
 	--accent: #e0562c;
+	--ember: var(--accent); /* the accent clusters in the particle fields */
 	--panel-bg: #161614;
 	--ink-strong: #ebe8e1;
 	--ink-bright: #f2efe8;
@@ -344,21 +345,63 @@ html[data-theme="mineral"] {
 }
 
 @media (max-width: 900px) {
-	html[data-theme="mineral"] {
+	html[data-theme^="mineral"] {
 		--side-gutter: 20px;
 	}
+}
+
+/* Mineral · light view (visitor toggle in SiteHeader). Every colour is the
+   photographic negative of the dark view: ink, particles, hairlines, and the
+   ember clusters (#e0562c → #1fa9d3). The ground is dimmed from its exact
+   negative (#f2f2f3 → #e4e4e6; Paulo finds pure white too bright). Two text
+   tokens are darkened so they still reach WCAG AA (4.5:1) on that ground and
+   on panels: --accent and --ink-faint. Photographs and the Research Strands
+   diagram are never changed. */
+html[data-theme="mineral-light"] {
+	--ground: #e4e4e6;
+	--accent: #12667e;
+	--ember: #1fa9d3;
+	--panel-bg: #dadadd;
+	--ink-strong: #14171e;
+	--ink-bright: #0d1017;
+	--ink-soft: #2b2f38;
+	--ink-muted: #42464f;
+	--ink-quiet: #565a63;
+	--ink-faint: #5a5e66;
+	--particle: #272b34;
+	--hairline: rgba(27, 30, 37, 0.07);
+	--rule: rgba(27, 30, 37, 0.2);
+	--rule-footer: rgba(27, 30, 37, 0.12);
+	--logo-plate: transparent;
+	--backdrop: rgba(228, 228, 230, 0.88);
+	--ink: #1b1e25;
+	--ink-glass: rgba(27, 30, 37, 0.9);
+	--veil: rgba(27, 30, 37, 0.08);
+	--accent-soft: rgba(18, 102, 126, 0.16);
+	--accent-soft-2: rgba(18, 102, 126, 0.16);
+	--accent-soft-3: rgba(18, 102, 126, 0.16);
+	--panel-border-strong: rgba(27, 30, 37, 0.16);
+	--panel-fill: rgba(27, 30, 37, 0.06);
+	--wave-base: rgba(39, 43, 52, 0.22);
+	--wave-sem: rgba(39, 43, 52, 0.6);
+	color-scheme: light;
+}
+
+/* The Orpheus logo file is white; its negative is the black logo. */
+html[data-theme="mineral-light"] .logo-orpheus {
+	filter: invert(1);
 }
 
 /* Direction A page frame. The page panels go transparent so the layout's
    column lines and corner field show through; titles are large and light,
    mixed case, under an accent eyebrow (PageEyebrow). */
-html[data-theme="mineral"] main .section-box {
+html[data-theme^="mineral"] main .section-box {
 	max-width: none;
 	padding-inline: 0;
 	background: transparent;
 }
 
-html[data-theme="mineral"] .display {
+html[data-theme^="mineral"] .display {
 	font-size: clamp(52px, 11vw, 96px);
 	font-weight: 300;
 	line-height: 0.95;
@@ -368,8 +411,8 @@ html[data-theme="mineral"] .display {
 }
 
 /* Buttons: hairline frame, no offset shadow; the accent marks hover. */
-html[data-theme="mineral"] .button,
-html[data-theme="mineral"] .section-box .button {
+html[data-theme^="mineral"] .button,
+html[data-theme^="mineral"] .section-box .button {
 	border: 1px solid var(--rule);
 	color: var(--ink);
 	background: transparent;
@@ -380,9 +423,9 @@ html[data-theme="mineral"] .section-box .button {
 	letter-spacing: 0.08em;
 }
 
-html[data-theme="mineral"] .button:hover,
-html[data-theme="mineral"] .section-box .button:hover,
-html[data-theme="mineral"] .section-box .button.active {
+html[data-theme^="mineral"] .button:hover,
+html[data-theme^="mineral"] .section-box .button:hover,
+html[data-theme^="mineral"] .section-box .button.active {
 	border-color: var(--accent);
 	color: var(--ink-bright);
 	background: transparent;

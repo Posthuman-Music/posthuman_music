@@ -10,6 +10,18 @@
   let navBox;
   let toggleButton;
 
+  // Dark (Mineral) is the default for every visit; the light view is its
+  // negative and lasts for the tab's session (see app.html).
+  let lightView = $state(false);
+  const toggleView = () => {
+    lightView = !lightView;
+    const theme = lightView ? "mineral-light" : "mineral";
+    document.documentElement.dataset.theme = theme;
+    try {
+      sessionStorage.setItem("pm-theme", theme);
+    } catch {}
+  };
+
   const closeMenu = async ({ returnFocus = true } = {}) => {
     const shouldRestore = menuOpen && mobileView && returnFocus;
     menuOpen = false;
@@ -37,6 +49,7 @@
 
   onMount(() => {
     mounted = true;
+    lightView = document.documentElement.dataset.theme === "mineral-light";
     const media = window.matchMedia("(max-width: 900px)");
     const syncViewport = () => {
       const leavingMobile = mobileView && !media.matches;
@@ -161,6 +174,20 @@
       {/each}
     </nav>
   </div>
+
+  <button
+    class="view-toggle"
+    type="button"
+    aria-pressed={lightView}
+    aria-label="Light view"
+    title={lightView ? "Switch to dark view" : "Switch to light view"}
+    onclick={toggleView}
+  >
+    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1" />
+      <path d="M10 1.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+    </svg>
+  </button>
 </header>
 
 {#if menuOpen}
@@ -241,6 +268,41 @@
     border-color: var(--accent);
   }
 
+  /* The nav takes the free space so the view toggle sits at the far right. */
+  .nav-box {
+    margin-left: auto;
+  }
+
+  .view-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -12px -12px -12px 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .view-toggle:hover {
+    color: var(--ink-bright);
+  }
+
+  .view-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -6px;
+  }
+
+  .view-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
   .nav-toggle {
     display: none;
     border-radius: 0;
@@ -280,7 +342,13 @@
       padding-block: 18px;
     }
 
+    .view-toggle {
+      order: 1;
+      margin: 0 0 0 auto;
+    }
+
     .nav-toggle {
+      order: 2;
       display: inline-flex;
       align-items: center;
       gap: 12px;

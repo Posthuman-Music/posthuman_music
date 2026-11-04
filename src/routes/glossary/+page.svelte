@@ -152,7 +152,7 @@
     min-width: 0;
     height: 52px;
     padding: 0 16px;
-    border: 1px solid rgba(228, 225, 218, 0.35);
+    border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
     border-radius: 0;
     background: transparent;
     color: var(--ink-strong);

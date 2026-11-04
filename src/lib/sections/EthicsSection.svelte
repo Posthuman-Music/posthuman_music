@@ -13,50 +13,45 @@
       <svelte:element this={`h${headingLevel}`} class="display" id={headingId}>Ethics</svelte:element>
     </hgroup>
 
-    <ol class="ethics-questions" aria-label="Questions the project will ask">
-      <li><span class="question-number">Q1</span>How do we attribute creativity and rights to AI-generated compositions?</li>
-      <li><span class="question-number">Q2</span>How might these technologies redefine musical creativity and human artists' roles?</li>
-      <li><span class="question-number">Q3</span>What are the implications of blockchain-based music distribution for artist autonomy and fair compensation?</li>
-    </ol>
-
-    <div class="ethics-columns">
-      <div class="ethics-column">
-        <p class="column-label">Critical examination</p>
-        <p>
-          The project will critically examine the ethical implications of
-          AI-generated compositions for authorship, creativity, human-artificial
-          agency, and the potential for algorithmic bias or discrimination. The
-          project is committed to staying up to date with developments in these
-          areas, including the European AI Act (2024), and will address these
-          questions together with the Advisory Board.
-        </p>
-      </div>
-      <div class="ethics-column">
-        <p class="column-label">Audits and guidelines</p>
-        <p>
-          The project will conduct regular ethical audits of its AI and blockchain
-          implementations, ensuring transparency and addressing potential biases.
-          The team will draft ethical guidelines for AI and blockchain use in music
-          creation and distribution, potentially serving as a model for future
-          research and industry applications. By placing ethics at the forefront of
-          its practice-based research, the project aims to advance innovation while
-          contributing to responsible frameworks for future music creation and
-          distribution in a posthuman context.
-        </p>
-      </div>
-      <div class="ethics-column">
-        <p class="column-label">Sustainability</p>
-        <p>
-          The project is also acutely aware of the environmental sustainability
-          challenges posed by AI and blockchain technologies. To reduce impact, the
-          blockchain operations will be designed to be energetically efficient,
-          utilizing low-consumption blockchain networks, preferring protocols such
-          as Liquid Proof-of-Stake (LPoS), Pure Proof-of-Stake (PPoS), and
-          Proof-of-Stake (PoS), which are much more energy-efficient and consume
-          significantly less energy (99% less) compared to conventional
-          Proof-of-Work (PoW) systems.
-        </p>
-      </div>
+    <!-- The original ethics statement, verbatim (only "Pos" → "PoS"), as one
+         statement in three paragraphs, each under an orange keyword heading
+         (Paulo, 2026-11-04): Authorship · Accountability · Sustainability. -->
+    <div class="ethics-statement">
+      <svelte:element this={`h${headingLevel + 1}`} class="keyword">Authorship</svelte:element>
+      <p>
+        The project will critically examine the ethical implications of
+        AI-generated compositions for authorship, creativity, human-artificial
+        agency, and the potential for algorithmic bias or discrimination. The
+        project is committed to staying up to date with developments in these
+        areas, including the European AI Act (2024). Together with the Advisory
+        Board the project will ask: How do we attribute creativity and rights to
+        AI-generated compositions? How might these technologies redefine musical
+        creativity and human artists' roles? What are the implications of
+        blockchain-based music distribution for artist autonomy and fair
+        compensation?
+      </p>
+      <svelte:element this={`h${headingLevel + 1}`} class="keyword">Accountability</svelte:element>
+      <p>
+        The project will conduct regular ethical audits of its AI and blockchain
+        implementations, ensuring transparency and addressing potential biases.
+        The team will draft ethical guidelines for AI and blockchain use in music
+        creation and distribution, potentially serving as a model for future
+        research and industry applications. By placing ethics at the forefront of
+        its practice-based research, the project aims to advance innovation while
+        contributing to responsible frameworks for future music creation and
+        distribution in a posthuman context.
+      </p>
+      <svelte:element this={`h${headingLevel + 1}`} class="keyword">Sustainability</svelte:element>
+      <p>
+        The project is also acutely aware of the environmental sustainability
+        challenges posed by AI and blockchain technologies. To reduce impact, the
+        blockchain operations will be designed to be energetically efficient,
+        utilizing low-consumption blockchain networks, preferring protocols such
+        as Liquid Proof-of-Stake (LPoS), Pure Proof-of-Stake (PPoS), and
+        Proof-of-Stake (PoS), which are much more energy-efficient and consume
+        significantly less energy (99% less) compared to conventional
+        Proof-of-Work (PoW) systems.
+      </p>
     </div>
   </div>
 </section>
@@ -85,64 +80,45 @@
     min-width: 0;
   }
 
-  .ethics-questions {
+  /* One statement read as a single text: large, light, one measure wide
+     (about four of the six columns), paragraphs separated by space alone. */
+  .ethics-statement {
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    max-width: 920px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ethics-questions li {
-    display: flex;
-    gap: 22px;
-    font-size: 30px;
+    gap: 1.1em;
+    max-width: 900px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+    font-size: 24px;
     font-weight: 300;
-    line-height: 1.35;
-    color: var(--ink-strong);
+    line-height: 1.6;
+    color: var(--ink-soft);
   }
 
-  .question-number {
-    flex: 0 0 auto;
-    padding-top: 12px;
-    font-size: 14px;
+  /* Explicit, so the site-wide p rule (1.08rem / 350 / --ash) doesn't win. */
+  .ethics-statement p {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  /* Keyword heading: orange, a step larger than the page eyebrow, on its
+     own line above its paragraph; the space above it separates the three. */
+  .ethics-statement .keyword {
+    margin: 1.4em 0 -0.55em;
+    font-family: var(--body);
+    font-size: 17px;
     font-weight: 500;
-    line-height: 1;
+    line-height: 1.4;
     letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--accent);
   }
 
-  .ethics-columns {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 40px;
-  }
-
-  .ethics-column {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-top: 18px;
-    border-top: 1px solid var(--rule);
-  }
-
-  .ethics-column p {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.7;
-    color: var(--ink-muted);
-  }
-
-  .ethics-column .column-label {
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
+  .ethics-statement .keyword:first-child {
+    margin-top: 0;
   }
 
   @media (max-width: 900px) {
@@ -154,17 +130,10 @@
       gap: 40px;
     }
 
-    .ethics-questions li {
-      gap: 14px;
-      font-size: clamp(21px, 5vw, 30px);
-    }
-
-    .question-number {
-      padding-top: 8px;
-    }
-
-    .ethics-columns {
-      grid-template-columns: 1fr;
+    .ethics-statement {
+      padding-top: 28px;
+      font-size: 19px;
+      line-height: 1.65;
     }
   }
 </style>

@@ -157,20 +157,12 @@
     aspect-ratio: 1 / 1;
   }
 
-  /* Greyscale by default; one-line switch via --portrait-filter. A card
-     connected to the highlighted strand regains its colour. */
+  /* Portraits always in colour (Paulo, 2026-11-04). */
   .profile-portrait img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: var(--portrait-filter, grayscale(1) contrast(1.06));
-    transition: filter 180ms ease;
-  }
-
-  .connected .profile-portrait img,
-  .team-profile:has(.profile-open:hover, .profile-open:focus-visible) .profile-portrait img {
-    filter: none;
   }
 
   .profile-caption {
