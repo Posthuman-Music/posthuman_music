@@ -1,5 +1,6 @@
 <script>
   import { page } from "$app/state";
+  import PartnerLogos from "$lib/components/PartnerLogos.svelte";
 </script>
 
 <footer class="site-footer">
@@ -23,14 +24,7 @@
   <!-- The home hero already carries the logos. -->
   {#if page.url.pathname !== "/"}
     <div class="footer-logos" aria-label="Project partners">
-      <div class="logo-plate">
-        <svg class="logo-erc" viewBox="41 0 2866 1227" role="img" aria-label="Funded by the European Union — European Research Council">
-          <image href="/images/LOGO_ERC-FLAG_EU.png" width="2907" height="1252" />
-        </svg>
-      </div>
-      <svg class="logo-orpheus" viewBox="1533 498 1912 2679" role="img" aria-label="Orpheus Institute">
-        <image href="/images/logo_light.png" width="4961" height="3508" />
-      </svg>
+      <PartnerLogos unit={0.03277} orpheusHeight={44} rowGap={6} />
     </div>
   {/if}
 </footer>
@@ -98,29 +92,5 @@
 
   .footer-logos {
     display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .logo-plate {
-    display: flex;
-    padding: 6px 10px;
-    background: var(--logo-plate);
-  }
-
-  .footer-logos svg {
-    display: block;
-    /* Tight artwork viewports must not clip the lettering's antialiased edges. */
-    overflow: visible;
-  }
-
-  .logo-erc {
-    height: 34px;
-    width: calc(34px * 2866 / 1227);
-  }
-
-  .logo-orpheus {
-    height: 46px;
-    width: calc(46px * 1912 / 2679);
   }
 </style>
