@@ -122,7 +122,7 @@
 
 <style>
   .event-dialog {
-    --reading-rule: rgba(17, 17, 17, 0.17);
+    --reading-rule: var(--rule);
     position: fixed;
     inset: 0;
     width: min(900px, calc(100% - 48px));
@@ -134,8 +134,8 @@
     overflow: hidden;
     border: 1px solid var(--reading-rule);
     border-radius: 0;
-    background: var(--paper, #fdfdfd);
-    color: var(--ink, #111);
+    background: var(--panel-bg);
+    color: var(--ink);
     font-family: var(--body, "Satoshi", sans-serif);
     box-shadow: none;
   }
@@ -145,7 +145,7 @@
     flex-direction: column;
   }
 
-  .event-dialog::backdrop { background: rgba(253, 253, 253, 0.92); }
+  .event-dialog::backdrop { background: var(--backdrop, rgba(13, 13, 12, 0.88)); }
 
   .reading-toolbar {
     display: flex;
@@ -156,7 +156,7 @@
     flex: 0 0 auto;
     padding: 14px clamp(22px, 4vw, 44px);
     border-bottom: 1px solid var(--reading-rule);
-    background: var(--paper, #fdfdfd);
+    background: var(--panel-bg);
   }
 
   .back-link {

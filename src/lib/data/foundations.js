@@ -1,6 +1,7 @@
 export const foundations = [
 	{
 		id: 'decentralized-music',
+		type: 'Edited volume',
 		year: 2024,
 		title: 'Decentralized Music: Exploring Blockchain for Artistic Research',
 		authors: 'Ed. Paulo de Assis & Adam Łukawski',
@@ -19,6 +20,7 @@ export const foundations = [
 	},
 	{
 		id: 'logic-of-experimentation',
+		type: 'Book',
 		year: 2018,
 		title: 'Logic of Experimentation: Rethinking Music Performance Through Artistic Research',
 		authors: 'Paulo de Assis',
@@ -36,6 +38,7 @@ export const foundations = [
 	},
 	{
 		id: 'tactical-entanglements',
+		type: 'Book',
 		year: 2021,
 		title: 'Tactical Entanglements: AI Art, Creative Agency, and the Limits of Intellectual Property',
 		authors: 'Martin Zeilinger',
@@ -53,6 +56,7 @@ export const foundations = [
 	},
 	{
 		id: 'performative-transactions',
+		type: 'Dissertation',
 		title: 'Performative Transactions: Worlding Compositional Ecosystems (PhD dissertation)',
 		authors: 'Adam Łukawski',
 		coverLine:
@@ -69,6 +73,7 @@ export const foundations = [
 	},
 	{
 		id: 'music-2-0',
+		type: 'Essay',
 		title: 'Music 2.0 and artistic research. Beyond a thousand years of Western art music',
 		authors: 'Paulo de Assis',
 		coverLine:
@@ -85,6 +90,7 @@ export const foundations = [
 	},
 	{
 		id: 'hypermusic',
+		type: 'Chapter',
 		title: 'Chapter: Hypermusic: New Musical Practices at the Crossroads of Music, Art and Thought',
 		authors: 'Paulo de Assis',
 		coverLine:

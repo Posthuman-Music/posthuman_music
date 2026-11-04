@@ -118,7 +118,7 @@
 
 <style>
   .foundation-dialog {
-    --reading-rule: color-mix(in srgb, var(--ink) 17%, transparent);
+    --reading-rule: var(--rule);
     position: fixed;
     inset: 0;
     width: min(960px, calc(100% - 48px));
@@ -130,14 +130,14 @@
     overflow: hidden;
     border: 1px solid var(--reading-rule);
     border-radius: 0;
-    background: var(--paper);
+    background: var(--panel-bg);
     color: var(--ink);
     font-family: var(--body);
     box-shadow: none;
   }
 
   .foundation-dialog[open] { display: flex; flex-direction: column; }
-  .foundation-dialog::backdrop { background: rgba(253, 253, 253, 0.92); }
+  .foundation-dialog::backdrop { background: var(--backdrop, rgba(13, 13, 12, 0.88)); }
 
   .reading-toolbar {
     flex: 0 0 auto;
@@ -148,7 +148,7 @@
     gap: 8px 20px;
     padding: 12px clamp(22px, 4vw, 44px);
     border-bottom: 1px solid var(--reading-rule);
-    background: var(--paper);
+    background: var(--panel-bg);
   }
 
   .back-link {
@@ -195,12 +195,12 @@
     text-wrap: balance;
   }
 
-  .publication-author { margin-top: 18px; color: #565656; font-size: 1rem; font-weight: 400; line-height: 1.55; }
-  .publication-year { margin-top: 8px; color: #686868; font-size: 0.9rem; font-weight: 400; }
+  .publication-author { margin-top: 18px; color: var(--ink-muted); font-size: 1rem; font-weight: 400; line-height: 1.55; }
+  .publication-year { margin-top: 8px; color: var(--ink-faint); font-size: 0.9rem; font-weight: 400; }
   .publication-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; }
   .publication-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 0; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 5px; }
   .publication-description { margin-top: clamp(30px, 5vw, 44px); padding-top: clamp(26px, 4vw, 36px); border-top: 1px solid var(--reading-rule); }
-  .publication-description p { margin: 0; color: #303030; font-size: inherit; font-weight: 400; line-height: 1.78; letter-spacing: 0; overflow-wrap: break-word; }
+  .publication-description p { margin: 0; color: var(--ink-soft); font-size: inherit; font-weight: 400; line-height: 1.78; letter-spacing: 0; overflow-wrap: break-word; }
   .publication-description p + p { margin-top: 1.3em; }
   .publication-description .publication-intro { font-size: 1.14rem; color: var(--ink); }
 

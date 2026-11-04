@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Posthuman Music — Glossary</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Satoshi";src:url("/_blob/5aa3b2684f4c85ad6190eba406d57a81") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+body{margin:0}
+a{color:#bdb9b0;text-decoration:none}a:hover{color:#f2efe8}
+input::placeholder{color:#8d897f}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1400px; background: {{ground}}; color: #e4e1da; font-family: Satoshi, 'Avenir Next', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 48px">
+    <sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+      <div style="border-left: 1px solid rgba(228,225,218,0.07); height: 100%"></div>
+    </sc-for>
+  </div>
+  <div aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 680px; height: 520px; max-width: 100%">
+    <sc-for list="{{pts}}" as="p" hint-placeholder-count="200">
+      <div style="position: absolute; left: {{p.x}}%; top: {{p.y}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: {{p.c}}; opacity: {{p.o}}"></div>
+    </sc-for>
+  </div>
+  <header style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 48px">
+    <a href="A0-Home.dc.html" style="font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: #e4e1da">POSTHUMAN MUSIC</a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 14px; font-weight: 500">
+      <a href="A1-About.dc.html">About</a>
+      <a href="A2-Research.dc.html">Research Strands</a>
+      <a href="A3-Team.dc.html">Team</a>
+      <a href="A4-Events.dc.html">Events</a>
+      <a href="A5-Ethics.dc.html">Ethics</a>
+      <a href="A6-News.dc.html">News</a>
+      <a href="A7-Foundations.dc.html">Foundations</a>
+      <a href="A8-Glossary.dc.html" aria-current="page" style="color: #f2efe8; border-bottom: 1px solid {{accent}}; padding-bottom: 3px">Glossary</a>
+    </nav>
+  </header>
+  <main style="position: relative; flex: 1; padding: 110px 48px 0; display: flex; flex-direction: column; gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; color: {{accent}}">08 — GLOSSARY</p>
+      <h1 style="margin: 0; font-size: 96px; font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; color: #ebe8e1">Glossary</h1>
+      <p style="margin: 6px 0 0; font-size: 18px; color: #a9a59c">59 terms across philosophy, technology and musical practice.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 48px">
+      <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 8px; max-width: 560px">
+        <label for="gloss-q" style="font-size: 13px; font-weight: 500; letter-spacing: 0.12em; color: #8d897f">SEARCH TERMS</label>
+        <input id="gloss-q" type="search" value="{{query}}" onChange="{{onQuery}}" placeholder="e.g. assemblage, agency, DAO" style="height: 52px; padding: 0 16px; background: transparent; border: 1px solid rgba(228,225,218,0.35); color: #ebe8e1; font-family: Satoshi, sans-serif; font-size: 17px; outline-color: {{accent}}">
+      </div>
+      <nav aria-label="Letters" style="display: flex; flex-wrap: wrap; gap: 4px">
+        <sc-for list="{{letters}}" as="l" hint-placeholder-count="18">
+          <a href="#{{l}}" style="width: 32px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; color: #bdb9b0">{{l}}</a>
+        </sc-for>
+      </nav>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 0 48px">
+      <sc-for list="{{terms}}" as="t" hint-placeholder-count="14">
+        <article style="display: flex; flex-direction: column; gap: 10px; padding: 24px 0 28px; border-top: 1px solid rgba(228,225,218,0.18)">
+          <h2 style="margin: 0; font-size: 22px; font-weight: 500; color: #ebe8e1">{{t.t}}</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #bdb9b0">{{t.d}}</p>
+        </article>
+      </sc-for>
+    </div>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 0; font-size: 17px; color: #a9a59c">No term matches “{{query}}”.</p>
+    </sc-if>
+  </main>
+  <footer style="position: relative; margin-top: 96px; padding: 32px 48px 40px; border-top: 1px solid rgba(228,225,218,0.12); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+    <p style="margin: 0; font-size: 13px; color: #8d897f">Orpheus Institute · Korte Meer 12, Ghent</p>
+    <div style="display: flex; align-items: center; gap: 20px">
+      <div style="background: #f2efe8; padding: 6px 10px; display: flex"><img src="/_blob/01e09974f91316e61ccd500b6a56abaa" alt="Funded by the European Union — European Research Council" style="height: 34px; width: auto"></div>
+      <img src="/_blob/4866661c8eae7b607c7c7fd5051e5764" alt="Orpheus Instituut" style="height: 46px; width: auto">
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#e0562c","options":["#e0562c","#c9a45c","#8fb8c9","#e4e1da"]},"ground":{"editor":"color","default":"#0d0d0c","options":["#0d0d0c","#161614","#1d1c1a","#0e1420"]},"field":{"editor":"range","default":260,"min":0,"max":800,"step":20},"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  build(n, accent, seed) {
+    let s = seed;
+    const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 2;
+    const cs = [
+      { x: 66, y: 38, sx: 12, sy: 12, w: 0.36 },
+      { x: 90, y: 24, sx: 5, sy: 8, w: 0.2 },
+      { x: 78, y: 58, sx: 3, sy: 3, w: 0.12, ember: true },
+      { x: 50, y: 18, sx: 7, sy: 5, w: 0.12 }
+    ];
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const r = rnd();
+      let x, y, ember = false;
+      if (r < 0.2) { x = rnd() * 100; y = rnd() * 100; if (rnd() > (x / 100) * (1 - y / 100) * 1.8) continue; }
+      else {
+        let acc = 0.2, k = cs[0];
+        for (const c of cs) { acc += c.w; if (r < acc) { k = c; break; } }
+        x = k.x + gauss() * k.sx * 2; y = k.y + gauss() * k.sy * 2; ember = !!k.ember;
+      }
+      if (x < 0 || x > 100 || y < 0 || y > 100) continue;
+      const sz = rnd() < 0.04 ? 3 + rnd() * 2.5 : 0.8 + rnd() * 1.7;
+      pts.push({ x: x.toFixed(2), y: y.toFixed(2), s: sz.toFixed(1), c: ember ? accent : '#d8d4cb', o: (ember ? 0.6 + rnd() * 0.4 : 0.16 + rnd() * 0.5).toFixed(2) });
+    }
+    return pts;
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#e0562c';
+    const n = this.props.field ?? 260;
+    const key = accent + n;
+    if (this._k !== key) { this._k = key; this._pts = this.build(n, accent, 173); }
+    const all = [
+      { t: 'Agency (human, non-human, posthuman)', d: 'Agency denotes the ability of individuals or entities - be they human, non-human, or posthuman - to operate autonomously and make independent choices. Within the human scope, it highlights the capability of individuals to impact…' },
+      { t: 'Artificial Intelligence (AI)', d: 'Artificial intelligence (AI) is a term coined in the 1950s, which has been applied to a range of different technologies. In its broadest sense, AI refers to a computer program that can perform tasks typically requiring human…' },
+      { t: 'Assemblage', d: 'The concept of assemblage within the context of artistic and philosophical discourse is complex and multifaceted. Originating from the work of Gilles Deleuze and Felix Guattari, this term derives from the English translation of…' },
+      { t: 'Blockchain', d: 'Blockchain is a system for recording transactions or data across a network of computers in a way that ensures the security, transparency, and immutability of the data. Each record, grouped into blocks, is linked sequentially to…' },
+      { t: 'ChatGPT', d: 'ChatGPT is an advanced artificial intelligence program developed by OpenAI that specializes in generating human-like text responses based on the input it receives. GPT stands for Generative Pre-trained Transformer. The Generative…' },
+      { t: 'Creative Economy', d: 'The creative economy, as discussed in the context of Web3 and blockchain technology in music, encompasses the intersection of art, culture, technology, and economics, leveraging innovations like non-fungible tokens (NFTs) and…' },
+      { t: 'Cryptocurrencies (e.g., Bitcoin, Ether)', d: 'Cryptocurrencies are digital or virtual currencies that use cryptography for security and operate on decentralized networks based on blockchain technology. Bitcoin and Ether are prominent examples, serving as digital money that…' },
+      { t: 'Cybernetics', d: 'Cybernetics is a field of study that explores the systems of control and communication in living beings and machines. It focuses on how systems self-regulate through feedback loops and how they can be controlled or made more…' },
+      { t: 'DAOs (Decentralized Autonomous Organizations)', d: 'DAOs are blockchain-based entities that operate without centralized control, governed by rules encoded as smart contracts. These digital organizations are run by a collective of members who make decisions in a democratic fashion,…' },
+      { t: 'Decentralization', d: 'Decentralization refers to the distribution of power, authority, or resources away from a central location or governing body. In the context of technology, particularly blockchain and Web3, decentralization involves spreading out…' },
+      { t: 'Decentralized Creative Networks (Lukawski)', d: 'Decentralized creative networks, introduced by Adam Lukawski in his chapter in Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis), are envisioned as blockchain-based post-human…' },
+      { t: 'Decentralized Music', d: 'Decentralized Music is a term manufactured for the title of Decentralized Music: Exploring Blockchain for Artistic Research (2024, CRC Press, Taylor&Francis) to propose an overarching conceptual and philosophical rethinking of…' },
+      { t: 'Digital Humanities', d: 'Digital humanities is an interdisciplinary domain that merges digital technologies with the diverse fields of the humanities, such as literature, history, arts, philosophy, and cultural studies. It utilizes computational…' },
+      { t: 'Digital Scarcity', d: 'Digital scarcity is the practice of deliberately limiting the availability of digital assets to create rarity and uniqueness in a realm where duplication is typically effortless and infinite. This principle plays a pivotal role…' }
+    ];
+    const q = (this.state && this.state.q) || '';
+    const ql = q.trim().toLowerCase();
+    const terms = ql ? all.filter((x) => (x.t + ' ' + x.d).toLowerCase().includes(ql)) : all;
+    return {
+      accent, ground: this.props.ground ?? '#0d0d0c', pts: this._pts, cols: [1, 2, 3, 4, 5, 6],
+      query: q, terms, empty: terms.length === 0,
+      onQuery: (e) => this.setState({ q: e.target.value }),
+      letters: 'ABCDEFGHILMNOPSTVW'.split('')
+    };
+  }
+}
+</script>
+</body>
+</html>
