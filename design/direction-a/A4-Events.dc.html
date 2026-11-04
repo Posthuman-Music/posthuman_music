@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Posthuman Music — Events</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Satoshi";src:url("/_blob/5aa3b2684f4c85ad6190eba406d57a81") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+body{margin:0}
+a{color:#bdb9b0;text-decoration:none}a:hover{color:#f2efe8}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1500px; background: {{ground}}; color: #e4e1da; font-family: Satoshi, 'Avenir Next', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 48px">
+    <sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+      <div style="border-left: 1px solid rgba(228,225,218,0.07); height: 100%"></div>
+    </sc-for>
+  </div>
+  <div aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 680px; height: 520px; max-width: 100%">
+    <sc-for list="{{pts}}" as="p" hint-placeholder-count="200">
+      <div style="position: absolute; left: {{p.x}}%; top: {{p.y}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: {{p.c}}; opacity: {{p.o}}"></div>
+    </sc-for>
+  </div>
+  <header style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 48px">
+    <a href="A0-Home.dc.html" style="font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: #e4e1da">POSTHUMAN MUSIC</a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 14px; font-weight: 500">
+      <a href="A1-About.dc.html">About</a>
+      <a href="A2-Research.dc.html">Research Strands</a>
+      <a href="A3-Team.dc.html">Team</a>
+      <a href="A4-Events.dc.html" aria-current="page" style="color: #f2efe8; border-bottom: 1px solid {{accent}}; padding-bottom: 3px">Events</a>
+      <a href="A5-Ethics.dc.html">Ethics</a>
+      <a href="A6-News.dc.html">News</a>
+      <a href="A7-Foundations.dc.html">Foundations</a>
+      <a href="A8-Glossary.dc.html">Glossary</a>
+    </nav>
+  </header>
+  <main style="position: relative; flex: 1; padding: 110px 48px 0; display: flex; flex-direction: column; gap: 56px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; color: {{accent}}">04 — EVENTS</p>
+      <h1 style="margin: 0; font-size: 96px; font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; color: #ebe8e1">Events</h1>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 24px 0; border-top: 1px solid rgba(228,225,218,0.2)">
+      <p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; color: #8d897f">UPCOMING</p>
+      <p style="margin: 0; font-size: 18px; color: #bdb9b0">No upcoming events announced yet.</p>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <p style="margin: 0 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; color: #8d897f">PAST</p>
+      <sc-for list="{{events}}" as="ev" hint-placeholder-count="4">
+        <article style="display: flex; flex-wrap: wrap; gap: 24px 40px; padding: 32px 0 40px; border-top: 1px solid rgba(228,225,218,0.2)">
+          <p style="margin: 0; flex: 0 0 170px; font-size: 30px; font-weight: 300; line-height: 1.1; color: #ebe8e1">{{ev.date}}</p>
+          <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: {{accent}}">{{ev.type}}</p>
+            <h2 style="margin: 0; font-size: 28px; font-weight: 400; line-height: 1.25; color: #ebe8e1">{{ev.title}}</h2>
+            <p style="margin: 0; font-size: 14px; color: #8d897f">{{ev.location}}</p>
+            <p style="margin: 4px 0 0; font-size: 16px; line-height: 1.65; color: #bdb9b0; max-width: 560px">{{ev.summary}}</p>
+          </div>
+          <sc-if value="{{showImages}}" hint-placeholder-val="{{ true }}">
+            <img src="{{ev.img}}" alt="" style="flex: 0 1 320px; min-width: 0; width: 320px; aspect-ratio: 16 / 10; object-fit: cover; filter: {{imgFilter}}; background: #1d1c1a">
+          </sc-if>
+        </article>
+      </sc-for>
+    </div>
+  </main>
+  <footer style="position: relative; margin-top: 64px; padding: 32px 48px 40px; border-top: 1px solid rgba(228,225,218,0.12); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+    <p style="margin: 0; font-size: 13px; color: #8d897f">Orpheus Institute · Korte Meer 12, Ghent</p>
+    <div style="display: flex; align-items: center; gap: 20px">
+      <div style="background: #f2efe8; padding: 6px 10px; display: flex"><img src="/_blob/01e09974f91316e61ccd500b6a56abaa" alt="Funded by the European Union — European Research Council" style="height: 34px; width: auto"></div>
+      <img src="/_blob/4866661c8eae7b607c7c7fd5051e5764" alt="Orpheus Instituut" style="height: 46px; width: auto">
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#e0562c","options":["#e0562c","#c9a45c","#8fb8c9","#e4e1da"]},"ground":{"editor":"color","default":"#0d0d0c","options":["#0d0d0c","#161614","#1d1c1a","#0e1420"]},"field":{"editor":"range","default":300,"min":0,"max":800,"step":20},"showImages":{"editor":"boolean","default":true},"monochrome":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  build(n, accent, seed) {
+    let s = seed;
+    const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 2;
+    const cs = [
+      { x: 64, y: 40, sx: 12, sy: 12, w: 0.36 },
+      { x: 90, y: 26, sx: 5, sy: 9, w: 0.2 },
+      { x: 76, y: 68, sx: 3, sy: 3, w: 0.12, ember: true },
+      { x: 42, y: 22, sx: 7, sy: 5, w: 0.12 }
+    ];
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const r = rnd();
+      let x, y, ember = false;
+      if (r < 0.2) { x = rnd() * 100; y = rnd() * 100; if (rnd() > (x / 100) * (1 - y / 100) * 1.8) continue; }
+      else {
+        let acc = 0.2, k = cs[0];
+        for (const c of cs) { acc += c.w; if (r < acc) { k = c; break; } }
+        x = k.x + gauss() * k.sx * 2; y = k.y + gauss() * k.sy * 2; ember = !!k.ember;
+      }
+      if (x < 0 || x > 100 || y < 0 || y > 100) continue;
+      const sz = rnd() < 0.04 ? 3 + rnd() * 2.5 : 0.8 + rnd() * 1.7;
+      pts.push({ x: x.toFixed(2), y: y.toFixed(2), s: sz.toFixed(1), c: ember ? accent : '#d8d4cb', o: (ember ? 0.6 + rnd() * 0.4 : 0.16 + rnd() * 0.5).toFixed(2) });
+    }
+    return pts;
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#e0562c';
+    const n = this.props.field ?? 300;
+    const key = accent + n;
+    if (this._k !== key) { this._k = key; this._pts = this.build(n, accent, 89); }
+    return {
+      accent, ground: this.props.ground ?? '#0d0d0c', pts: this._pts, cols: [1, 2, 3, 4, 5, 6],
+      showImages: this.props.showImages ?? true,
+      imgFilter: (this.props.monochrome ?? false) ? 'grayscale(1) contrast(1.06)' : 'none',
+      events: [
+        { date: 'May 2026', type: 'STUDY DAY', title: 'Immolable NFTs: Staging Artificial Ephemerality for Performative Digital Arts', location: 'Orpheus Institute, Ghent', summary: 'Study day with composer, computer musician, researcher Kosmas Giannoutakis on the use of smart contracts in music composition.', img: '/_blob/cd7740db8701138c0f7cdabe2b9d6444' },
+        { date: 'Apr 2026', type: 'WORKSHOP', title: 'Experimental Creative Lab 01', location: 'Orpheus Institute, Ghent', summary: 'Investigating capabilities of agential AI for re-working procedural compositional practices into generative systems for music composition.', img: '/_blob/69c8fe8d7816fbe3b61541522c15cd42' },
+        { date: 'Feb 2026', type: 'MEETING', title: 'Posthuman Music Public Kickoff', location: 'Orpheus Institute, Ghent', summary: 'First public presentation of the project for the host institution building collective momentum.', img: '/_blob/29757a3bf77d70b9ee2c9b467c0992b5' },
+        { date: 'Nov 2025', type: 'CONFERENCE', title: 'Decentralised Creativity and Agential Systems in Music', location: 'Orpheus Institute, Ghent', summary: 'The conference fostered an interdisciplinary dialogue around the transformative role of agential systems in music and sound art, offering a platform to share innovative practices, critical perspectives, and creative insights.', img: '/_blob/789d54dab2feed549500d8e54c5dada6' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

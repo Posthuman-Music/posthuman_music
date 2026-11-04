@@ -1,5 +1,5 @@
 <script>
-  import CornerAssemblage from "$lib/components/CornerAssemblage.svelte";
+  import PageEyebrow from "$lib/components/PageEyebrow.svelte";
 
   let { headingLevel = 1 } = $props();
   const instanceId = $props.id();
@@ -7,10 +7,17 @@
 </script>
 
 <section class="container ethics-hero section-box anim-surface" aria-labelledby={headingId}>
-  <CornerAssemblage opposite />
-  <div class="ethics-content" data-fragment-copy>
-    <svelte:element this={`h${headingLevel}`} class="display" id={headingId}>Ethics</svelte:element>
-    <div class="intro-text">
+  <div class="ethics-content">
+    <hgroup class="page-head">
+      <PageEyebrow />
+      <svelte:element this={`h${headingLevel}`} class="display" id={headingId}>Ethics</svelte:element>
+    </hgroup>
+
+    <!-- The original ethics statement, verbatim (only "Pos" → "PoS"), as one
+         statement in three paragraphs, each under an orange keyword heading
+         (Paulo, 2026-11-04): Authorship · Accountability · Sustainability. -->
+    <div class="ethics-statement">
+      <svelte:element this={`h${headingLevel + 1}`} class="keyword">Authorship</svelte:element>
       <p>
         The project will critically examine the ethical implications of
         AI-generated compositions for authorship, creativity, human-artificial
@@ -23,6 +30,7 @@
         blockchain-based music distribution for artist autonomy and fair
         compensation?
       </p>
+      <svelte:element this={`h${headingLevel + 1}`} class="keyword">Accountability</svelte:element>
       <p>
         The project will conduct regular ethical audits of its AI and blockchain
         implementations, ensuring transparency and addressing potential biases.
@@ -33,13 +41,14 @@
         contributing to responsible frameworks for future music creation and
         distribution in a posthuman context.
       </p>
+      <svelte:element this={`h${headingLevel + 1}`} class="keyword">Sustainability</svelte:element>
       <p>
         The project is also acutely aware of the environmental sustainability
         challenges posed by AI and blockchain technologies. To reduce impact, the
         blockchain operations will be designed to be energetically efficient,
         utilizing low-consumption blockchain networks, preferring protocols such
         as Liquid Proof-of-Stake (LPoS), Pure Proof-of-Stake (PPoS), and
-        Proof-of-Stake (Pos), which are much more energy-efficient and consume
+        Proof-of-Stake (PoS), which are much more energy-efficient and consume
         significantly less energy (99% less) compared to conventional
         Proof-of-Work (PoW) systems.
       </p>
@@ -51,14 +60,10 @@
   .ethics-hero {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    max-width: var(--max-width);
-    min-height: 100vh;
-    justify-content: center;
-    padding-block: clamp(95px, 12vh, 110px);
+    padding-block: 110px 96px;
     background: var(--page-bg);
     background-image: none;
-    color: #000000;
+    color: var(--ink);
     touch-action: pan-y pinch-zoom;
   }
 
@@ -68,36 +73,67 @@
   }
 
   .ethics-content {
-    position: relative;
-    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 64px;
     width: 100%;
     min-width: 0;
   }
 
-  .intro-text {
-    display: grid;
-    gap: 18px;
-    padding: 0;
-    color: #000000;
+  /* One statement read as a single text: large, light, one measure wide
+     (about four of the six columns), paragraphs separated by space alone. */
+  .ethics-statement {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1em;
+    max-width: 900px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink-soft);
   }
 
-  .intro-text p {
-    font-size: 1.3rem;
-    color: #000000;
+  /* Explicit, so the site-wide p rule (1.08rem / 350 / --ash) doesn't win. */
+  .ethics-statement p {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  /* Keyword heading: orange, a step larger than the page eyebrow, on its
+     own line above its paragraph; the space above it separates the three. */
+  .ethics-statement .keyword {
+    margin: 1.4em 0 -0.55em;
+    font-family: var(--body);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .ethics-statement .keyword:first-child {
+    margin-top: 0;
   }
 
   @media (max-width: 900px) {
-    :global(#ethics) > .ethics-hero.section-box {
-      padding-top: clamp(95px, 12vh, 110px);
+    .ethics-hero {
+      padding-block: 56px 72px;
     }
-  }
 
-  @media (max-width: 700px) {
-    .intro-text p {
-      font-size: 1.12rem;
+    .ethics-content {
+      gap: 40px;
+    }
+
+    .ethics-statement {
+      padding-top: 28px;
+      font-size: 19px;
+      line-height: 1.65;
     }
   }
 </style>

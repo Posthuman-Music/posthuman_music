@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Generate responsive WebP copies; never alter original content images.
 
-Run: python3 scripts/generate-images.py (requires Pillow with WebP support).
-Sources are collected from the content data, so newly added PNG/JPEG images are
-included on the next run. Already-efficient AVIF files and remote URLs retain
-their original sources through the client helper's fallback.
+Run: python3 scripts/generate-images.py (requires Pillow with WebP support;
+AVIF sources additionally need Pillow 11.3 or newer).
+Sources are collected from the content data, so newly added PNG/JPEG/AVIF
+images are included on the next run. Remote URLs retain their original sources
+through the client helper's fallback, as do AVIF files when the installed
+Pillow cannot read them.
+
+AVIF is an efficient format, but that does not make a full-resolution AVIF a
+reasonable thing to send to a portrait thumbnail: these sources are resized
+like any other, so the browser fetches a copy that matches the slot.
 """
 
 import hashlib
@@ -13,7 +19,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, features
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +27,7 @@ STATIC = ROOT / "static"
 OUTPUT = STATIC / "images" / "optimized"
 MANIFEST = ROOT / "src" / "lib" / "media" / "image-manifest.json"
 WIDTHS = (400, 800, 1200)
+SOURCE_SUFFIXES = (".png", ".jpg", ".jpeg", ".avif")
 
 
 def content_sources():
@@ -58,7 +65,11 @@ def generate():
             continue
         source = "/" + source.removeprefix("static/").lstrip("/")
         path = STATIC / source.lstrip("/")
-        if path.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+        suffix = path.suffix.lower()
+        if suffix not in SOURCE_SUFFIXES:
+            continue
+        if suffix == ".avif" and not features.check("avif"):
+            print(f"Skipping {source}: this Pillow cannot read AVIF (needs 11.3+).")
             continue
         if not path.is_file():
             raise FileNotFoundError(f"Referenced content image missing: {path}")

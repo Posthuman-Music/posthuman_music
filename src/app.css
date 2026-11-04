@@ -179,30 +179,6 @@
 	font-display: swap;
 }
 
-@font-face {
-	font-family: "Sofia Pro";
-	src: url("/fonts/sofia-pro/Sofia%20Pro%20Regular%20Az.otf") format("opentype");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Sofia Pro";
-	src: url("/fonts/sofia-pro/Sofia%20Pro%20Light%20Az.otf") format("opentype");
-	font-weight: 300;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Sofia Pro";
-	src: url("/fonts/sofia-pro/Sofia%20Pro%20Semi%20Bold%20Az.otf") format("opentype");
-	font-weight: 600;
-	font-style: normal;
-	font-display: swap;
-}
-
 :root {
 	--paper: #FDFDFD;
 	--ink: #111111;
@@ -288,6 +264,187 @@ html[data-theme="light"] {
 	--surface-radial-2: rgba(17, 31, 51, 0.14);
 	--surface-radial-3: rgba(17, 17, 17, 0.08);
 	--surface-conic: rgba(17, 31, 51, 0.12);
+	/* Direction A tokens mapped onto the light palette, so the old theme
+	   still renders when compared side by side. */
+	--ground: #FDFDFD;
+	--panel-bg: #FDFDFD;
+	--ink-strong: #111111;
+	--ink-bright: #111111;
+	--ink-soft: #111111;
+	--ink-muted: #3a3a3a;
+	--ink-quiet: #3a3a3a;
+	--ink-faint: #555555;
+	--particle: #111111;
+	--hairline: rgba(17, 17, 17, 0.07);
+	--rule: rgba(17, 17, 17, 0.2);
+	--rule-footer: rgba(17, 17, 17, 0.12);
+	--logo-plate: transparent;
+	--backdrop: rgba(253, 253, 253, 0.92);
+}
+
+/* Direction A · "Mineral" (default, set in app.html).
+   Tweaks are one-line swaps:
+   --ground  #0d0d0c · #161614 · #1d1c1a (ember drops to 4.49:1 here) · #0e1420
+   --accent  #e0562c ember · #c9a45c brass · #8fb8c9 pale blue · #e4e1da none */
+html[data-theme^="mineral"] {
+	--ground: #0d0d0c;
+	--accent: #e0562c;
+	--ember: var(--accent); /* the accent clusters in the particle fields */
+	--panel-bg: #161614;
+	--ink-strong: #ebe8e1;
+	--ink-bright: #f2efe8;
+	--ink-soft: #d4d0c7;
+	--ink-muted: #bdb9b0;
+	--ink-quiet: #a9a59c;
+	--ink-faint: #8d897f;
+	--particle: #d8d4cb;
+	--hairline: rgba(228, 225, 218, 0.07);
+	--rule: rgba(228, 225, 218, 0.2);
+	--rule-footer: rgba(228, 225, 218, 0.12);
+	--logo-plate: #f2efe8;
+	--backdrop: rgba(13, 13, 12, 0.88);
+
+	/* Existing roles, inverted: --paper is the ground, so the components'
+	   color-mix(var(--ink) N%, var(--paper)) muted text stays correct. */
+	--paper: var(--ground);
+	--ink: #e4e1da;
+	--ink-glass: rgba(228, 225, 218, 0.9);
+	--ash: var(--ink-muted);
+	--line: var(--rule);
+	--veil: rgba(228, 225, 218, 0.08);
+	--accent-2: var(--accent);
+	--accent-3: var(--accent);
+	--accent-soft: rgba(224, 86, 44, 0.16);
+	--accent-soft-2: rgba(224, 86, 44, 0.16);
+	--accent-soft-3: rgba(224, 86, 44, 0.16);
+	--panel-text: var(--ink);
+	--panel-muted: var(--ink-muted);
+	--panel-muted-2: var(--ink-quiet);
+	--panel-border: var(--rule);
+	--panel-border-strong: rgba(228, 225, 218, 0.16);
+	--panel-fill: rgba(228, 225, 218, 0.06);
+	--panel-contrast: var(--ground);
+	--nav-border: var(--rule);
+	--page-bg: var(--ground);
+	--wave-bg: var(--ground);
+	--wave-base: rgba(216, 212, 203, 0.22);
+	--wave-sem: rgba(216, 212, 203, 0.6);
+	--surface-bg: var(--ground);
+	/* No washes: the ground stays flat. */
+	--surface-grad-a: transparent;
+	--surface-grad-b: transparent;
+	--surface-grad-c: transparent;
+	--surface-radial-1: transparent;
+	--surface-radial-2: transparent;
+	--surface-radial-3: transparent;
+	--surface-conic: transparent;
+	--shadow-soft: none;
+	--shadow-hard: none;
+	--side-gutter: 48px;
+	color-scheme: dark;
+}
+
+@media (max-width: 900px) {
+	html[data-theme^="mineral"] {
+		--side-gutter: 20px;
+	}
+}
+
+/* Mineral · light view (visitor toggle in SiteHeader). Every colour is the
+   photographic negative of the dark view: ink, particles, hairlines, and the
+   ember clusters (#e0562c → #1fa9d3). The ground is dimmed from its exact
+   negative (#f2f2f3 → #e4e4e6; Paulo finds pure white too bright). Two text
+   tokens are darkened so they still reach WCAG AA (4.5:1) on that ground and
+   on panels: --accent and --ink-faint. Photographs and the Research Strands
+   diagram are never changed. */
+html[data-theme="mineral-light"] {
+	--ground: #e4e4e6;
+	--accent: #12667e;
+	--ember: #1fa9d3;
+	--panel-bg: #dadadd;
+	--ink-strong: #14171e;
+	--ink-bright: #0d1017;
+	--ink-soft: #2b2f38;
+	--ink-muted: #42464f;
+	--ink-quiet: #565a63;
+	--ink-faint: #5a5e66;
+	--particle: #272b34;
+	--hairline: rgba(27, 30, 37, 0.07);
+	--rule: rgba(27, 30, 37, 0.2);
+	--rule-footer: rgba(27, 30, 37, 0.12);
+	--logo-plate: transparent;
+	--backdrop: rgba(228, 228, 230, 0.88);
+	--ink: #1b1e25;
+	--ink-glass: rgba(27, 30, 37, 0.9);
+	--veil: rgba(27, 30, 37, 0.08);
+	--accent-soft: rgba(18, 102, 126, 0.16);
+	--accent-soft-2: rgba(18, 102, 126, 0.16);
+	--accent-soft-3: rgba(18, 102, 126, 0.16);
+	--panel-border-strong: rgba(27, 30, 37, 0.16);
+	--panel-fill: rgba(27, 30, 37, 0.06);
+	--wave-base: rgba(39, 43, 52, 0.22);
+	--wave-sem: rgba(39, 43, 52, 0.6);
+	color-scheme: light;
+}
+
+/* Partner logos (PartnerLogos.svelte): each has a light-lettered file for
+   the dark view and the original for the light view. */
+html .partner-logo.on-light,
+html[data-theme="mineral-light"] .partner-logo.on-dark {
+	display: none;
+}
+
+html[data-theme="mineral-light"] .partner-logo.on-light {
+	display: block;
+}
+
+/* Direction A page frame. The page panels go transparent so the layout's
+   column lines and corner field show through; titles are large and light,
+   mixed case, under an accent eyebrow (PageEyebrow). */
+html[data-theme^="mineral"] main .section-box {
+	max-width: none;
+	padding-inline: 0;
+	background: transparent;
+}
+
+html[data-theme^="mineral"] .display {
+	font-size: clamp(52px, 11vw, 96px);
+	font-weight: 300;
+	line-height: 0.95;
+	letter-spacing: -0.02em;
+	text-transform: none;
+	color: var(--ink-strong);
+}
+
+/* Buttons: hairline frame, no offset shadow; the accent marks hover. */
+html[data-theme^="mineral"] .button,
+html[data-theme^="mineral"] .section-box .button {
+	border: 1px solid var(--rule);
+	color: var(--ink);
+	background: transparent;
+	box-shadow: none;
+	font-family: var(--body);
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+}
+
+html[data-theme^="mineral"] .button:hover,
+html[data-theme^="mineral"] .section-box .button:hover,
+html[data-theme^="mineral"] .section-box .button.active {
+	border-color: var(--accent);
+	color: var(--ink-bright);
+	background: transparent;
+	box-shadow: none;
+	transform: none;
+	opacity: 1;
+}
+
+.page-head {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
 }
 
 * {
@@ -622,11 +779,12 @@ html[data-perf="low"] .button:hover {
 	position: relative;
 	z-index: 1;
 	display: grid;
-	grid-template-columns: calc(var(--nav-inset) + var(--nav-width)) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr);
 	align-items: start;
 }
 
 .app-shell {
+	position: relative;
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
@@ -640,9 +798,8 @@ main {
 	display: flex;
 	flex-direction: column;
 	gap: clamp(45px, 6.75vw, 105px);
-	padding: 0 calc(var(--gutter) + 16px) clamp(30px, 6vw, 90px)
-		var(--gutter);
-	grid-column: 2;
+	padding: 0 var(--side-gutter, var(--gutter)) clamp(30px, 6vw, 90px);
+	grid-column: 1;
 }
 
 .site-footer {
@@ -774,7 +931,8 @@ li {
 	color: var(--panel-text);
 }
 
-.section-box :is(.eyebrow, .display, .title, .subtitle, p, li) {
+/* :where keeps this a default that component styles always override. */
+.section-box :where(.eyebrow, .display, .title, .subtitle, p, li) {
 	color: var(--panel-text);
 }
 
@@ -871,6 +1029,7 @@ li {
 	section[data-section]:not(#home) .section-box {
 		padding-top: clamp(20px, 5vw, 48px);
 	}
+
 
 	.modal-panel .person-card,
 	.modal-panel .person-card.standard,

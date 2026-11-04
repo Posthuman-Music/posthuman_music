@@ -1,8 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="mineral">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// Every visit starts dark. A light view chosen with the toggle lasts for
+			// this tab's session (reloads included), applied before first paint.
+			try {
+				if (sessionStorage.getItem('pm-theme') === 'mineral-light') {
+					document.documentElement.dataset.theme = 'mineral-light';
+				}
+			} catch (e) {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

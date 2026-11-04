@@ -50,14 +50,14 @@
 <style>
   .cookie-banner {
     position: fixed;
-    right: var(--gutter);
-    bottom: calc(var(--gutter) + 6px);
+    right: var(--side-gutter, var(--gutter));
+    bottom: var(--side-gutter, calc(var(--gutter) + 6px));
     z-index: 60;
-    max-width: min(620px, calc(100vw - var(--gutter) * 2));
+    max-width: min(620px, calc(100vw - var(--side-gutter, var(--gutter)) * 2));
     padding: 20px 24px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--rule);
     color: var(--panel-text);
-    background: var(--surface-bg);
+    background: var(--panel-bg);
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -68,8 +68,9 @@
 
   .cookie-banner p {
     margin: 0;
-    color: var(--panel-text);
-    font-size: 0.92rem;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   .cookie-actions {
@@ -82,19 +83,24 @@
   .cookie-button {
     min-height: 44px;
     padding: 8px 14px;
-    border: 1px solid var(--ink);
+    border: 1px solid var(--rule);
     font: inherit;
-    font-size: var(--text-meta);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     background: transparent;
-    color: var(--panel-text);
+    color: var(--ink);
     cursor: pointer;
   }
-  .cookie-button:hover { background: var(--ink); color: var(--paper); }
+  /* Accept and decline stay equally prominent. */
+  .cookie-button:hover { border-color: var(--accent); color: var(--ink-bright); }
+  .cookie-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   @media (max-width: 720px) {
     .cookie-banner {
-      left: var(--gutter);
-      right: var(--gutter);
+      left: var(--side-gutter, var(--gutter));
+      right: var(--side-gutter, var(--gutter));
       flex-direction: column;
       align-items: flex-start;
     }

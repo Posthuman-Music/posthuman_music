@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Posthuman Music — Ethics</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Satoshi";src:url("/_blob/5aa3b2684f4c85ad6190eba406d57a81") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+body{margin:0}
+a{color:#bdb9b0;text-decoration:none}a:hover{color:#f2efe8}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1200px; background: {{ground}}; color: #e4e1da; font-family: Satoshi, 'Avenir Next', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 48px">
+    <sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+      <div style="border-left: 1px solid rgba(228,225,218,0.07); height: 100%"></div>
+    </sc-for>
+  </div>
+  <div aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 680px; height: 520px; max-width: 100%">
+    <sc-for list="{{pts}}" as="p" hint-placeholder-count="200">
+      <div style="position: absolute; left: {{p.x}}%; top: {{p.y}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: {{p.c}}; opacity: {{p.o}}"></div>
+    </sc-for>
+  </div>
+  <header style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 48px">
+    <a href="A0-Home.dc.html" style="font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: #e4e1da">POSTHUMAN MUSIC</a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 14px; font-weight: 500">
+      <a href="A1-About.dc.html">About</a>
+      <a href="A2-Research.dc.html">Research Strands</a>
+      <a href="A3-Team.dc.html">Team</a>
+      <a href="A4-Events.dc.html">Events</a>
+      <a href="A5-Ethics.dc.html" aria-current="page" style="color: #f2efe8; border-bottom: 1px solid {{accent}}; padding-bottom: 3px">Ethics</a>
+      <a href="A6-News.dc.html">News</a>
+      <a href="A7-Foundations.dc.html">Foundations</a>
+      <a href="A8-Glossary.dc.html">Glossary</a>
+    </nav>
+  </header>
+  <main style="position: relative; flex: 1; padding: 110px 48px 0; display: flex; flex-direction: column; gap: 64px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; color: {{accent}}">05 — ETHICS</p>
+      <h1 style="margin: 0; font-size: 96px; font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; color: #ebe8e1">Ethics</h1>
+    </div>
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px; max-width: 920px">
+      <li style="display: flex; gap: 22px; font-size: 30px; font-weight: 300; line-height: 1.35; color: #ebe8e1"><span style="flex: 0 0 auto; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; color: {{accent}}; padding-top: 12px">Q1</span>How do we attribute creativity and rights to AI-generated compositions?</li>
+      <li style="display: flex; gap: 22px; font-size: 30px; font-weight: 300; line-height: 1.35; color: #ebe8e1"><span style="flex: 0 0 auto; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; color: {{accent}}; padding-top: 12px">Q2</span>How might these technologies redefine musical creativity and human artists’ roles?</li>
+      <li style="display: flex; gap: 22px; font-size: 30px; font-weight: 300; line-height: 1.35; color: #ebe8e1"><span style="flex: 0 0 auto; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; color: {{accent}}; padding-top: 12px">Q3</span>What are the implications of blockchain-based music distribution for artist autonomy and fair compensation?</li>
+    </ol>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid rgba(228,225,218,0.2); padding-top: 18px">
+        <p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; color: #8d897f">CRITICAL EXAMINATION</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #bdb9b0">The project will critically examine the ethical implications of AI-generated compositions for authorship, creativity, human-artificial agency, and the potential for algorithmic bias or discrimination. The project is committed to staying up to date with developments in these areas, including the European AI Act (2024), and will address these questions together with the Advisory Board.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid rgba(228,225,218,0.2); padding-top: 18px">
+        <p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; color: #8d897f">AUDITS AND GUIDELINES</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #bdb9b0">The project will conduct regular ethical audits of its AI and blockchain implementations, ensuring transparency and addressing potential biases. The team will draft ethical guidelines for AI and blockchain use in music creation and distribution, potentially serving as a model for future research and industry applications. By placing ethics at the forefront of its practice-based research, the project aims to advance innovation while contributing to responsible frameworks for future music creation and distribution in a posthuman context.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid rgba(228,225,218,0.2); padding-top: 18px">
+        <p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; color: #8d897f">SUSTAINABILITY</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #bdb9b0">The project is also acutely aware of the environmental sustainability challenges posed by AI and blockchain technologies. To reduce impact, the blockchain operations will be designed to be energetically efficient, utilizing low-consumption blockchain networks, preferring protocols such as Liquid Proof-of-Stake (LPoS), Pure Proof-of-Stake (PPoS), and Proof-of-Stake (PoS), which consume significantly less energy (99% less) compared to conventional Proof-of-Work (PoW) systems.</p>
+      </div>
+    </div>
+  </main>
+  <footer style="position: relative; margin-top: 96px; padding: 32px 48px 40px; border-top: 1px solid rgba(228,225,218,0.12); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+    <p style="margin: 0; font-size: 13px; color: #8d897f">Orpheus Institute · Korte Meer 12, Ghent</p>
+    <div style="display: flex; align-items: center; gap: 20px">
+      <div style="background: #f2efe8; padding: 6px 10px; display: flex"><img src="/_blob/01e09974f91316e61ccd500b6a56abaa" alt="Funded by the European Union — European Research Council" style="height: 34px; width: auto"></div>
+      <img src="/_blob/4866661c8eae7b607c7c7fd5051e5764" alt="Orpheus Instituut" style="height: 46px; width: auto">
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#e0562c","options":["#e0562c","#c9a45c","#8fb8c9","#e4e1da"]},"ground":{"editor":"color","default":"#0d0d0c","options":["#0d0d0c","#161614","#1d1c1a","#0e1420"]},"field":{"editor":"range","default":300,"min":0,"max":800,"step":20},"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  build(n, accent, seed) {
+    let s = seed;
+    const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 2;
+    const cs = [
+      { x: 70, y: 44, sx: 11, sy: 12, w: 0.36 },
+      { x: 88, y: 18, sx: 6, sy: 6, w: 0.2 },
+      { x: 84, y: 54, sx: 3, sy: 3, w: 0.12, ember: true },
+      { x: 52, y: 26, sx: 7, sy: 5, w: 0.12 }
+    ];
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const r = rnd();
+      let x, y, ember = false;
+      if (r < 0.2) { x = rnd() * 100; y = rnd() * 100; if (rnd() > (x / 100) * (1 - y / 100) * 1.8) continue; }
+      else {
+        let acc = 0.2, k = cs[0];
+        for (const c of cs) { acc += c.w; if (r < acc) { k = c; break; } }
+        x = k.x + gauss() * k.sx * 2; y = k.y + gauss() * k.sy * 2; ember = !!k.ember;
+      }
+      if (x < 0 || x > 100 || y < 0 || y > 100) continue;
+      const sz = rnd() < 0.04 ? 3 + rnd() * 2.5 : 0.8 + rnd() * 1.7;
+      pts.push({ x: x.toFixed(2), y: y.toFixed(2), s: sz.toFixed(1), c: ember ? accent : '#d8d4cb', o: (ember ? 0.6 + rnd() * 0.4 : 0.16 + rnd() * 0.5).toFixed(2) });
+    }
+    return pts;
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#e0562c';
+    const n = this.props.field ?? 300;
+    const key = accent + n;
+    if (this._k !== key) { this._k = key; this._pts = this.build(n, accent, 103); }
+    return { accent, ground: this.props.ground ?? '#0d0d0c', pts: this._pts, cols: [1, 2, 3, 4, 5, 6] };
+  }
+}
+</script>
+</body>
+</html>

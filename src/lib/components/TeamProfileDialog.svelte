@@ -139,6 +139,9 @@
         <div class="profile-identity">
           <h2 id={`team-profile-title-${person.id}`}>{displayName}</h2>
           <p class="profile-role">{displayRole}</p>
+          {#if person.researchSummary}
+            <p class="profile-research">{person.researchSummary}</p>
+          {/if}
           {#if focus.length}
             <p class="profile-focus">{focus.join(" · ")}</p>
           {/if}
@@ -167,7 +170,7 @@
 
 <style>
   .team-profile-dialog {
-    --reading-rule: rgba(17, 17, 17, 0.17);
+    --reading-rule: var(--rule);
     position: fixed;
     inset: 0;
     width: min(960px, calc(100% - 48px));
@@ -179,8 +182,8 @@
     overflow: hidden;
     border: 1px solid var(--reading-rule);
     border-radius: 0;
-    background: var(--paper, #fdfdfd);
-    color: var(--ink, #111);
+    background: var(--panel-bg);
+    color: var(--ink);
     font-family: var(--body, "Satoshi", sans-serif);
     box-shadow: none;
   }
@@ -191,7 +194,7 @@
   }
 
   .team-profile-dialog::backdrop {
-    background: rgba(253, 253, 253, 0.92);
+    background: var(--backdrop, rgba(13, 13, 12, 0.88));
   }
 
   .reading-toolbar {
@@ -203,7 +206,7 @@
     flex: 0 0 auto;
     padding: 14px clamp(22px, 4vw, 44px);
     border-bottom: 1px solid var(--reading-rule);
-    background: var(--paper, #fdfdfd);
+    background: var(--panel-bg);
   }
 
   .back-link {
@@ -286,7 +289,7 @@
 
   .portrait-block figcaption {
     margin-top: 8px;
-    color: #686868;
+    color: var(--ink-faint);
     font-size: var(--text-small);
     font-weight: 400;
     line-height: 1.4;
@@ -310,15 +313,24 @@
 
   .profile-role {
     margin-top: 12px;
-    color: #565656;
+    color: var(--ink-muted);
     font-size: 0.94rem;
     font-weight: 400;
     line-height: 1.5;
   }
 
+  .profile-research {
+    margin-top: 16px;
+    max-width: 40ch;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
   .profile-focus {
     margin-top: 22px;
-    color: #686868;
+    color: var(--ink-faint);
     font-size: 0.86rem;
     font-weight: 400;
     line-height: 1.65;
@@ -334,7 +346,7 @@
     font-size: 0.87rem;
     text-decoration: underline;
     text-underline-offset: 4px;
-    text-decoration-color: #a5a5a5;
+    text-decoration-color: var(--accent);
     transition: text-decoration-color 160ms ease;
   }
 
@@ -351,7 +363,7 @@
 
   .biography p {
     margin: 0;
-    color: #303030;
+    color: var(--ink-soft);
     font-size: inherit;
     font-weight: 400;
     line-height: 1.78;

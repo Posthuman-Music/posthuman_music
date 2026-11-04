@@ -243,6 +243,24 @@
       }
     ]
   },
+  "/images/people/alicia.avif": {
+    "width": 1536,
+    "height": 1910,
+    "variants": [
+      {
+        "src": "/images/optimized/alicia-36d9922860-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/alicia-36d9922860-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/alicia-36d9922860-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
   "/images/people/deassis.png": {
     "width": 880,
     "height": 503,
@@ -258,6 +276,24 @@
       {
         "src": "/images/optimized/deassis-2acbfbfd16-880.webp",
         "width": 880
+      }
+    ]
+  },
+  "/images/people/eveline.avif": {
+    "width": 1536,
+    "height": 1910,
+    "variants": [
+      {
+        "src": "/images/optimized/eveline-a559010987-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/eveline-a559010987-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/eveline-a559010987-1200.webp",
+        "width": 1200
       }
     ]
   },
@@ -318,6 +354,42 @@
       {
         "src": "/images/optimized/lukawski-c9da97bae4-886.webp",
         "width": 886
+      }
+    ]
+  },
+  "/images/people/majella.avif": {
+    "width": 1536,
+    "height": 1910,
+    "variants": [
+      {
+        "src": "/images/optimized/majella-a2673546de-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/majella-a2673546de-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/majella-a2673546de-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/people/massimiliano.avif": {
+    "width": 1536,
+    "height": 1910,
+    "variants": [
+      {
+        "src": "/images/optimized/massimiliano-3a160ec30a-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/massimiliano-3a160ec30a-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/massimiliano-3a160ec30a-1200.webp",
+        "width": 1200
       }
     ]
   },
