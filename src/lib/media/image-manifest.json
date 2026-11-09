@@ -297,6 +297,20 @@
       }
     ]
   },
+  "/images/people/ilpo.jpeg": {
+    "width": 680,
+    "height": 680,
+    "variants": [
+      {
+        "src": "/images/optimized/ilpo-d0ff2e9050-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/ilpo-d0ff2e9050-680.webp",
+        "width": 680
+      }
+    ]
+  },
   "/images/people/ivanova.jpeg": {
     "width": 637,
     "height": 638,

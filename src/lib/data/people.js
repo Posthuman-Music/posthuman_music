@@ -64,6 +64,21 @@ const doctoralResearchers = [
 		focus: ['Analogue electronics', 'Improvisation', 'Ecological narratives']
 	},
 	{
+		id: 'doctoral-ilpo-jauhiainen',
+		name: 'Ilpo Jauhiainen',
+		role: 'Doctoral Researcher',
+		researchSummary: 'Ecological emergence and environmental intelligence in music and sound art.',
+		strandIds: ['04'],
+		bioParagraphs: [
+			`Ilpo Jauhiainen is a Finnish composer, sound artist, producer, and writer. His practice explores how music and sound relate to ecology, complexity, urban life, and possible futures, bringing together sound art, generative approaches, and contemporary classical music.`,
+			`Since 2001, he has made music for theatre, dance, film, and interdisciplinary exhibitions, alongside public sound installations, albums, and international performances. His work has appeared at the Dak’Art and Marrakech biennales, Musica nova Helsinki, LACMA, and Seattle Art Museum. His writing has examined sound art in Africa.`,
+			`A docARTES doctoral researcher at Orpheus Instituut and Leiden University, affiliated with MetamusicX, he investigates music and sound art through posthumanism and new materialism. His project, <em>Terrestrial: Toward an ecological emergence in music</em>, explores emergence and environmental intelligence in composition and performance, asking how music can respond to environmental change and increasingly pervasive intelligent technologies. He studied Sonic Arts at Middlesex University, Sound in New Media at Aalto University, and Artistic Research in Sound at HBKsaar.`
+		],
+		photo: '/images/people/ilpo.jpeg',
+		website: { label: 'Website', href: 'https://ilpojauhiainen.com/' },
+		focus: ['Sound art', 'Ecology', 'Environmental intelligence']
+	},
+	{
 		id: 'doctoral-rhiza',
 		name: 'Rhiza',
 		role: 'Virtual Doctoral Fellow',

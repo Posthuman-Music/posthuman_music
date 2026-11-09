@@ -17,6 +17,7 @@
     "postdoc-1",
     "postdoc-2",
     "doctoral-alicia-reyes",
+    "doctoral-ilpo-jauhiainen",
     "doctoral-majella-clarke",
     "doctoral-massimiliano-cerioni",
     "doctoral-eveline-vervliet",
