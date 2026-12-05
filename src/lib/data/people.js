@@ -131,7 +131,7 @@ export const people = [
 		strandIds: ['03', '04'],
 		bio:
 			'Adam Łukawski is a composer, computer programmer, and artistic researcher. He received his PhD from Leiden University, where he developed the conceptual framework of the Decentralised Creative Network: a compositional infrastructure for collective performative intelligence in which humans and AI agents can build transparently on interoperable creative contributions. As part of his work as a doctoral research fellow in the MetamusicX research cluster at Orpheus Institute for Advanced Studies in Music, Łukawski developed the course \'Posthuman Creativity Labs: Artificial Intelligence and Blockchain in Music\', taught in multiple formats at institutions including the Conservatorium van Amsterdam and the Iceland University of the Arts. There, he also co-edited (with Paulo de Assis) <em>Decentralized Music: Exploring Blockchain for Artistic Research</em> (2024, CRC Press/Taylor & Francis). He composed music for ensembles including Exaudi Vocal Ensemble, Ensemble Modelo62, Trio Con Brio Copenhagen, Marmen Quartet, and Maat Saxophone Quartet. His practice frequently involves MIDI-controlled acoustic instruments, digital-native formats such as generative music NFTs, web-based artworks, and interdisciplinary collaborations. Adam Łukawski studied composition at the Conservatorium van Amsterdam and the Guildhall School of Music & Drama in London. As a software developer, he has worked with several startups and at the Polish Information Processing Society.',
-		photo: '/images/people/lukawski.jpeg',
+		photo: '/images/people/adam-lukawski.png',
 		website: {
 			label: 'Website',
 			href: 'https://www.adamlukawski.com/'

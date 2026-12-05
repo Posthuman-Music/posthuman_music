@@ -243,6 +243,24 @@
       }
     ]
   },
+  "/images/people/adam-lukawski.png": {
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "src": "/images/optimized/adam-lukawski-71556c4649-400.webp",
+        "width": 400
+      },
+      {
+        "src": "/images/optimized/adam-lukawski-71556c4649-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/images/optimized/adam-lukawski-71556c4649-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
   "/images/people/alicia.avif": {
     "width": 1536,
     "height": 1910,
@@ -350,24 +368,6 @@
       {
         "src": "/images/optimized/kosmas-71a8553d23-1024.webp",
         "width": 1024
-      }
-    ]
-  },
-  "/images/people/lukawski.jpeg": {
-    "width": 886,
-    "height": 886,
-    "variants": [
-      {
-        "src": "/images/optimized/lukawski-c9da97bae4-400.webp",
-        "width": 400
-      },
-      {
-        "src": "/images/optimized/lukawski-c9da97bae4-800.webp",
-        "width": 800
-      },
-      {
-        "src": "/images/optimized/lukawski-c9da97bae4-886.webp",
-        "width": 886
       }
     ]
   },
