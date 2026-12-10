@@ -1,5 +1,4 @@
 # allow crawling everything by default
 User-agent: *
-Disallow: /admin
 Disallow:
 Sitemap: https://www.posthumanmusic.eu/sitemap.xml

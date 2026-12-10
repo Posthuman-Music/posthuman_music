@@ -21,7 +21,7 @@ function parseDate(value) {
   return date;
 }
 
-/** CMS dates describe a calendar day, independent of the reader's time zone. */
+/** News dates describe a calendar day, independent of the reader's time zone. */
 export function formatNewsDate(value) {
   const date = parseDate(value);
   return date ? dateFormatter.format(date) : typeof value === 'string' ? value : '';

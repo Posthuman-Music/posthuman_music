@@ -37,7 +37,7 @@ You can preview the production build with `npm run preview`.
 
 ## Maintaining events
 
-Add or edit records in `src/lib/data/events.js`; the site CMS does not currently manage events. Keep the existing title, display date, location, type, summary, image and link fields. The horizontal timeline automatically orders all records from oldest to newest and keeps undated/TBA events visible at the end. The legacy `status` field does not split or hide records, so events need no manual move when their date passes.
+Add or edit records in `src/lib/data/events.js`. Keep the existing title, display date, location, type, summary, image and link fields. The horizontal timeline automatically orders all records from oldest to newest and keeps undated/TBA events visible at the end. The legacy `status` field does not split or hide records, so events need no manual move when their date passes.
 
 Existing dates such as `Nov 2025` work as they are. For a precise date or a range, optionally supply `startDate: '2027-05-12'` and `endDate: '2027-05-14'`, retaining a readable display `date` such as `12–14 May 2027`. A month-only `startDate: '2027-05'` is also supported. Ordering uses the start date; omit it until known rather than guessing a day. The complete timeline and its future branches always fit the available width. New records are positioned automatically. When space becomes tight, consecutive events share a compact marker; selecting it opens all their details. No manual grouping, navigation or layout updates are needed as the archive grows.
 
@@ -45,11 +45,17 @@ Timeline thumbnails use the existing `image` field. Titles wrap in full, with th
 
 Give new events a unique, permanent `id` (for example `creative-lab-02`). Detail links use that ID, so keep it unchanged when updating the title or date. Older entries without an ID still work using a generated date/title key. Profiles, events and publications offer Copy link; their detail windows reopen from the URL and support browser Back/Forward. Directly opened links close within the platform.
 
-## Content and images
+## Maintaining news and glossary entries
 
-The News editor supports optional `link` and `linkLabel` fields. Dates are calendar dates (`YYYY-MM-DD`) and are displayed consistently across time zones. Separate paragraphs with blank lines. Glossary search includes both terms and definitions, and each concept has a permanent entry page.
+News and glossary entries are maintained directly in the repository, including through team members' AI agents. The former login and browser editor at `/admin/` have been removed; existing entries and uploaded images are retained.
 
-Glossary entry pages and `sitemap.xml` are generated during the build from the same glossary data. Adding or editing a term in `src/lib/data/glossary.json`, including through the Glossary editor, takes effect on the next build. All term pages are served as static HTML; the sitemap includes them alongside the existing public pages, without a separate manual list of terms to maintain.
+Edit `src/lib/data/news.json` for news and `src/lib/data/glossary.json` for glossary entries, keeping each file's existing JSON structure. Preserve existing entries when adding new ones. Changes merged or pushed to `main` are published by Netlify on the next successful build.
+
+News supports optional `link` and `linkLabel` fields. Dates are calendar dates (`YYYY-MM-DD`) and are displayed consistently across time zones. Separate paragraphs with blank lines. Put news images in `static/images/news/` and reference them with `/images/news/` URLs.
+
+Glossary search includes both terms and definitions, and each concept has a permanent entry page. Glossary entry pages and `sitemap.xml` are generated during the build from the same glossary data. Adding or editing a term in `src/lib/data/glossary.json` takes effect on the next build. All term pages are served as static HTML; the sitemap includes them alongside the existing public pages, without a separate manual list of terms to maintain.
+
+## Content images
 
 Original image assets are retained. Responsive WebP copies and the lookup manifest are generated with `python3 scripts/generate-images.py` (requires Python Pillow with WebP support; AVIF sources additionally need Pillow 11.3 or newer). Run it after changing content images; new or remote images without generated variants still display normally. PNG, JPEG and AVIF sources are all resized, so a full-resolution AVIF portrait is no longer sent whole to a thumbnail; if the installed Pillow cannot read AVIF, those sources are skipped with a notice and keep using their original files. The generator never upscales images.
 
